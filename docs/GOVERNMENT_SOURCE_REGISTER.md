@@ -43,6 +43,13 @@
 | SRC-026 | Delhi Traffic Police | Website | `https://delhitrafficpolice.gov.in` | Portal | Delhi | n/a | Not reachable; URL unconfirmed | Unresolved | M3 |
 | SRC-027 | Delhi State Election Commission | Final individual maps index | `https://sec.delhi.gov.in/sec/final-individual-maps-newly-delimited-wards` | Index page | 240 wards listed | One-off | Retrieved and read | Verified | M1 |
 
+## 2a. Verification scope notes (review)
+
+- "Verified" in this register means: the document came from an official host and the content was read within the scope stated in the row. It does not mean that a human has second-reviewed it, and it does not mean the document's claims are true beyond what it records.
+- SRC-004 and SRC-002 are the same order (same origin). SRC-004 is reproduced on the SEC site; its identity with the Gazette text was not independently checked against the printed Gazette.
+- SRC-007 links wards to zones by ward name; SRC-009 lists zone names only.
+- SRC-011 is a billing-office directory; its footer date is unclear.
+
 ## 3. Datasets actually retrieved
 
 | Dataset | Source | What was extracted | Stored in repo? |

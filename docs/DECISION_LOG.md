@@ -59,4 +59,5 @@ These are findings from official sources, pending human second review. They do n
 | Q-021 | SRID for stored geometry and projected CRS for measurements. |
 | Q-022 | Parallel units (assembly constituency, police district) in one table or separate tables. |
 | Q-023 | Polymorphic references versus per-entity link tables. |
-| Q-024 | The TSS-001 pull request was not yet merged when TSS-002 began; TSS-002 is stacked on the TSS-001 branch. Confirm merge order. |
+| Q-025 | Proposal to separate private reporter information from public complaint content (`reporter_profile`, visibility and redacted fields; `DATABASE_SCHEMA.md` section 18). Approve, change or reject. |
+| Q-024 | Resolved: TSS-001 (PR #1) was merged into `main`; PR #2 now targets `main`. Q-024 can be closed on owner confirmation. |

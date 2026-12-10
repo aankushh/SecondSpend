@@ -2,7 +2,7 @@
 
 An AI-assisted civic intelligence and governance platform, in early foundation stage.
 
-> **Project status:** Foundation only (milestone TSS-001). No application, API, database, AI agent or government dataset exists yet. Everything below describes **proposed** direction unless explicitly marked otherwise. See [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md).
+> **Project status:** TSS-001 (foundation) is merged. TSS-002 (Shastri Nagar civic data research) is drafted and **pending owner review**. There is no application, API, database, AI agent, ingested government dataset or filed RTI. Everything described as architecture or capability below is **proposed**, not implemented. The research documents record what official sources say and what remains **unresolved**: Ward 70's boundary geometry, streets and most authority responsibilities are **not** established, and no research fact has yet had human second review. See [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md).
 
 ## What it is
 
@@ -51,7 +51,7 @@ docs/            Project documentation
 
 [Charter](docs/PROJECT_CHARTER.md) · [PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_SCHEMA.md) · [API](docs/API_SPECIFICATION.md) · [Agents](docs/AGENT_ARCHITECTURE.md) · [Data governance](docs/DATA_GOVERNANCE.md) · [Security](docs/SECURITY.md) · [Legal](docs/LEGAL_FRAMEWORK.md) · [Decisions](docs/DECISION_LOG.md) · [Status](docs/IMPLEMENTATION_STATUS.md) · [Roadmap](docs/ROADMAP.md)
 
-Research (TSS-002): [Geography](docs/GEOGRAPHY_AND_JURISDICTION.md) · [Departments](docs/DEPARTMENT_DIRECTORY.md) · [Sources](docs/GOVERNMENT_SOURCE_REGISTER.md) · [Issue taxonomy](docs/CIVIC_ISSUE_TAXONOMY.md) · [Evidence model](docs/EVIDENCE_VERIFICATION_MODEL.md) · [Gap register](docs/RESEARCH_GAP_REGISTER.md)
+Research (TSS-002, draft, pending review; not fully verified): [Geography](docs/GEOGRAPHY_AND_JURISDICTION.md) · [Departments](docs/DEPARTMENT_DIRECTORY.md) · [Sources](docs/GOVERNMENT_SOURCE_REGISTER.md) · [Issue taxonomy](docs/CIVIC_ISSUE_TAXONOMY.md) · [Evidence model](docs/EVIDENCE_VERIFICATION_MODEL.md) · [Gap register](docs/RESEARCH_GAP_REGISTER.md)
 
 ## Roadmap
 

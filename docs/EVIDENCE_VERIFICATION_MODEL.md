@@ -35,13 +35,13 @@ Counter-example: "Road X was resurfaced" supported by a work order (A authentic,
 
 ## 5. AI-extracted information
 
-AI output (including text extraction and any model summary) is class F in `DATA_GOVERNANCE.md` and carries `verification_status = unverified` until a named human reviewer approves it. Reviewers see the source page beside the extraction. Disagreements are preserved, not deleted. Models never set verification status.
+AI output (including text extraction and any model summary) is class F in `DATA_GOVERNANCE.md` and carries a `captured` or `parsed` status (not human verified) until a named human reviewer approves it. Reviewers see the source page beside the extraction. Disagreements are preserved, not deleted. Models never set verification status.
 
 ## 6. Proposed verification lifecycle
 
-`captured` > `parsed` (machine extraction, unverified) > `under_review` > `verified_as_recorded` (the document says this) > `corroborated` (D satisfied) > `physically_verified` (E satisfied)
+`captured` > `parsed` (machine extraction, not human verified) > `under_review` > `verified_as_recorded` (the document says this) > `corroborated` (D satisfied) > `physically_verified` (E satisfied)
 
-Side states: `disputed` (F unresolved), `superseded` (newer version exists), `rejected` (not authentic or not relevant), `withdrawn`.
+Side states: `disputed` (F unresolved), `superseded` (newer version exists), `rejected` (not authentic or not relevant), `withdrawn`. These match the shared enum in `DATABASE_SCHEMA.md` section 14.
 
 Rules: a state can only advance by a human action that is audited; moving to `verified_as_recorded` requires a second person for claims that appear in a public report (two-person rule, proposed; Q-017); `physically_verified` requires a field inspection record.
 

@@ -37,7 +37,7 @@ See the relationship list in section 13.
 
 ## 7. Entities carried over from TSS-001
 
-`user`, `role`, `user_role`, `authority`, `authority_responsibility`, `complaint`, `issue`, `issue_category`, `complaint_event`, `evidence_item`, `source`, `document`, `document_version`, `claim`, `claim_evidence`, `budget_item`, `tender`, `expenditure_record`, `rti_request`, `report`, `agent_run`, `approval`, `audit_log`. TSS-002 refines or renames several: `document`/`document_version` become `source_document`/`source_document_version`; `complaint_event` is detailed below; finance tables remain as placeholders (no data collected, no schema detail yet).
+`user`, `role`, `user_role`, `authority`, `authority_responsibility`, `complaint`, `issue`, `issue_category`, `complaint_event`, `evidence_item`, `source`, `document`, `document_version`, `claim`, `claim_evidence`, `budget_item`, `tender`, `expenditure_record`, `rti_request`, `report`, `agent_run`, `approval`, `audit_log`. TSS-002 refines or renames several: `document` and `document_version` are replaced by `source_document`, with versions linked through `supersedes_id`; `complaint_event` is detailed below; finance tables remain as placeholders (no data collected, no schema detail yet).
 
 ## 8. Open questions carried over
 
@@ -57,10 +57,11 @@ Anonymous complaints, retention periods, multilingual text storage, embedding st
 | official_code | text | e.g. ward number as a string; nullable |
 | valid_from | date | start of legal validity |
 | valid_to | date | nullable; open-ended if current |
+| source_document_id | uuid | FK -> source_document.id; the document that establishes the unit (required for official units) |
 | verification_status | enum | see section 14 |
 | created_at, updated_at | timestamptz | |
 
-Unique: (`unit_type`, `official_code`, `valid_from`) where `official_code` is not null.
+Unique: (`unit_type`, `official_code`, `valid_from`) where `official_code` is not null. Exclusion constraint: validity ranges (`daterange(valid_from, valid_to)`) must not overlap for the same (`unit_type`, `official_code`).
 
 ### admin_unit_relation
 
@@ -70,7 +71,7 @@ Unique: (`unit_type`, `official_code`, `valid_from`) where `official_code` is no
 | parent_id | uuid | FK -> admin_unit.id |
 | child_id | uuid | FK -> admin_unit.id |
 | relation_type | enum | `contains`, `overlaps`, `supersedes`, `adjacent_to`, `alias_of` |
-| source_document_id | uuid | FK -> source_document.id; required for any relation not `alias_of` |
+| source_document_id | uuid | FK -> source_document.id; nullable only when `relation_type` = `alias_of` (CHECK) |
 | valid_from, valid_to | date | |
 
 Index: (`parent_id`), (`child_id`), (`relation_type`).
@@ -127,8 +128,9 @@ Unique: (`source_document_id`, `ward_unit_id`, `eb_number`). Note: one printed r
 | name | text | as recorded |
 | local_body_id | uuid | FK -> admin_unit.id |
 | geom | geometry(MultiLineString,4326) | nullable; requires source |
-| source_document_id | uuid | FK -> source_document.id |
+| source_document_id | uuid | FK -> source_document.id; NOT NULL |
 | verification_status | enum | section 14 |
+| valid_from, valid_to | date | |
 
 **street_admin_unit** links a street to the wards/localities it passes through (many to many): `street_id` FK -> street.id, `admin_unit_id` FK -> admin_unit.id, PK (`street_id`, `admin_unit_id`).
 
@@ -142,7 +144,8 @@ Unique: (`source_document_id`, `ward_unit_id`, `eb_number`). Note: one printed r
 | geom | geometry(Point,4326) | nullable |
 | admin_unit_id | uuid | FK -> admin_unit.id |
 | owner_authority_id | uuid | FK -> authority.id; nullable until ownership is evidenced |
-| ownership_source_document_id | uuid | FK -> source_document.id |
+| ownership_source_document_id | uuid | FK -> source_document.id; CHECK: required whenever `owner_authority_id` is set |
+| valid_from, valid_to | date | ownership can change over time |
 
 No coordinates are to be invented: `geom` stays null until a source supports it.
 
@@ -216,7 +219,7 @@ Unique: (`source_id`, `sha256`). Rows are insert-only.
 | Column | Type | Key / notes |
 | --- | --- | --- |
 | id | uuid | PK |
-| reporter_user_id | uuid | FK -> user.id; nullable (anonymity policy pending) |
+| reporter_profile_id | uuid | FK -> reporter_profile.id; nullable (anonymity policy pending); see section 18 |
 | issue_category_id | uuid | FK -> issue_category.id |
 | issue_id | uuid | FK -> issue.id; nullable |
 | description | text | personal data classified and minimised |
@@ -304,16 +307,19 @@ Index: (`entity_type`, `entity_id`, `occurred_at`).
 
 ## 13. Relationships (list)
 
-- admin_unit 1-N admin_unit_relation (as parent and as child); admin_unit 1-N boundary; admin_unit 1-N enumeration_block; admin_unit 1-N admin_unit_name.
+- admin_unit 1-N admin_unit_relation (as parent and as child); admin_unit 1-N boundary; admin_unit 1-N enumeration_block; admin_unit 1-N admin_unit_name; admin_unit N-1 source_document.
+- complaint N-1 admin_unit (set by a human or an approved rule); complaint N-1 reporter_profile (restricted, section 18).
 - street N-M admin_unit (street_admin_unit); place N-1 admin_unit; place N-1 authority (owner, evidenced).
-- authority 1-N authority (parent); authority 1-N authority_responsibility; authority_responsibility N-1 issue_category, admin_unit, evidence_item.
+- authority 1-N authority (parent); authority 1-N authority_responsibility; authority_responsibility N-1 issue_category, admin_unit, evidence_item, and optionally N-1 place and street.
 - source 1-N source_document; source_document 1-N evidence_item; source_document 1-N boundary / enumeration_block / admin_unit_relation.
 - complaint N-1 issue_category; complaint N-1 issue; complaint N-M evidence_item; issue 1-N investigation; investigation 1-N field_inspection; investigation N-M claim.
 - claim N-M evidence_item (claim_evidence); verification_event N-1 any verifiable entity.
 
 ## 14. Verification status values (shared enum, proposed)
 
-`unverified`, `under_review`, `verified_as_recorded`, `corroborated`, `physically_verified`, `disputed`, `superseded`, `rejected`. Meanings are in `EVIDENCE_VERIFICATION_MODEL.md` section 6.
+`captured`, `parsed`, `under_review`, `verified_as_recorded`, `corroborated`, `physically_verified`, `disputed`, `superseded`, `rejected`, `withdrawn`. This list matches the lifecycle in `EVIDENCE_VERIFICATION_MODEL.md` section 6 (the earlier draft's `unverified` is replaced by `captured` and `parsed`; both mean "not human verified").
+
+Consistency rules (proposed CHECKs on `evidence_item`): `corroborated` requires `corroboration_level` of `independent_one` or higher; `physically_verified` requires `physical_verification` = `observed_consistent` and a `field_inspection_id`; any `verified_as_recorded` or later state requires a `verification_event` by a human.
 
 ## 15. Historical versioning
 
@@ -321,7 +327,7 @@ Temporal validity (`valid_from`, `valid_to`) is used on `admin_unit`, `boundary`
 
 ## 16. Provenance requirements
 
-1. No row in `boundary`, `enumeration_block`, `admin_unit_relation`, `street` or `authority_responsibility` without a `source_document_id` or `evidence_item_id` (database NOT NULL or CHECK constraints).
+1. No row in `admin_unit` (official units), `boundary`, `enumeration_block`, `admin_unit_relation` (except `alias_of`), `street`, `place` ownership or `authority_responsibility` without a `source_document_id` or `evidence_item_id` (database NOT NULL or CHECK constraints).
 2. `source_document` rows are insert-only and carry hash, URL and retrieval time.
 3. Machine-extracted rows are tagged and cannot hold a `verified_*` status without a `verification_event` by a human.
 4. Reports resolve every statement through `claim_evidence` to a source document.
@@ -330,9 +336,34 @@ Temporal validity (`valid_from`, `valid_to`) is used on `admin_unit`, `boundary`
 
 GiST on all geometry columns; B-tree on foreign keys; partial unique indexes for "current" rows (`valid_to is null`); GIN trigram for name search (if approved); `pgvector` index for duplicate detection only when required.
 
-## 18. Review notes and open questions
+## 18. Privacy separation of reporter information (proposal)
+
+TSS-001 listed `complaint.reporter_user_id` directly. To keep public complaint content separate from private reporter information, this review proposes (for owner approval, Q-025):
+
+### reporter_profile (restricted)
+
+| Column | Type | Key / notes |
+| --- | --- | --- |
+| id | uuid | PK; the only reporter key that appears on `complaint` |
+| user_id | uuid | FK -> user.id |
+| contact_encrypted | bytea | contact details, encrypted; readable only by an authorised role |
+| consent_recorded_at | timestamptz | consent to contact and to publication, as per policy pending Q-005 |
+
+`complaint` then holds `reporter_profile_id` (nullable if anonymous complaints are allowed) and these publication fields:
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| visibility | enum | `private`, `internal`, `public_redacted` (default `private`) |
+| public_summary | text | reviewed, redacted text; the only complaint text eligible for public reports |
+| public_location | geometry(Point,4326) | generalised location (for example snapped to a street or block); the exact `location` stays internal |
+
+`evidence_item` gains `contains_personal_data` (boolean) and `visibility`. Reports and public views read only `public_summary`, `public_location` and `public_redacted` items. Access to `reporter_profile` is audited.
+
+## 19. Review notes and open questions
 
 - SRID and projected CRS for area/length calculations (Q-021).
 - Whether parallel units (assembly constituency, police district) share `admin_unit` or get their own tables (Q-022).
 - Polymorphic references in `claim` and `verification_event` trade referential integrity for flexibility; the architecture lead may prefer per-entity link tables (Q-023).
 - Anonymous complaints, retention, multilingual text, embedding storage (see `DECISION_LOG.md`).
+- The privacy-separation design in section 18 is a **proposal** (Q-025).
+- Tables `user`, `role`, `user_role`, `report`, `agent_run`, `approval`, `rti_request`, budget and tender tables are carried over by name only and are not yet specified.

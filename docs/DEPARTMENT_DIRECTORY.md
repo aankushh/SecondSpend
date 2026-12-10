@@ -15,7 +15,7 @@ Each authority below records: official name, parent, civic responsibilities (as 
 | Field | Content | Status |
 | --- | --- | --- |
 | Parent | Local self-government body in NCT of Delhi under the Delhi Municipal Corporation Act, 1957 | Act text unverified |
-| Ward 70 mapping | Ward 70 Shastri Nagar is in **City S.P. Zone** (SRC-007) | Verified |
+| Ward 70 mapping | Colonies in the ward named Shastri Nagar are in **City S.P. Zone** (SRC-007, matched by ward name) | Verified for the name-to-zone link |
 | Possible civic responsibilities | Sanitation, local roads, drainage, parks, primary education, public health, licensing, property tax. **Which of these MCD actually holds for specific assets in Ward 70 is not verified** | Research needed |
 | Website | `https://mcdonline.nic.in` (reachable) | Verified reachable |
 | Grievance mechanism | Existence of an MCD complaint facility is not yet confirmed from a primary page | Unresolved |
@@ -29,13 +29,15 @@ Note: the councillor elected for the ward is a matter of election records and is
 
 | Field | Content | Status |
 | --- | --- | --- |
-| Parent | Government of NCT of Delhi (constituted under the Delhi Jal Board Act, 1998, per the DJB website banner; Act text unverified) | Partial |
+| Parent | Government of NCT of Delhi (a search excerpt of the DJB site mentions the Delhi Jal Board Act 1998; not confirmed from the primary page or Act text) | Lead |
 | Ward 70 mapping | DJB's contact PDF (SRC-011) lists **ZRO 14 (Pratap Nagar)**, under JDR/DDR (Old Delhi), as covering "Shastri Nagar", "Inderlok", "Anand parvat", "West Moti Bagh" among others, with ACs Chandni Chowk and Sadar Bazar. The column is headed "FOR ONLY WATER BILL ISSUES". The PDF carries a footer date printed as "23/11/26" (format unclear) | Partial: billing office only |
 | Possible civic responsibilities | Water supply, sewerage, related billing. Responsibility for specific sewer lines and water mains in Ward 70 **not verified** | Research needed |
 | Website | `https://delhijalboard.delhi.gov.in` (reachable) | Verified reachable |
 | Grievance mechanism | Customer care "1916" (Water/Sewer option 1; Billing option 3); billing grievance line printed in SRC-011 | Verified (as printed) |
 | RTI information | Not retrieved | Unresolved |
 | Public datasets | "Revenue zones according to assembly constituencies" page with map PDFs per AC, including Sadar Bazar (SRC-010); PDFs not read | Lead |
+
+**Billing jurisdiction versus operational responsibility.** SRC-011 is headed "FOR ONLY WATER BILL ISSUES". It shows which office handles **bills** for listed localities. It does not show which DJB office operates or maintains the water mains, sewers or pumping for those localities, or who is responsible for a given leak or overflow. It also lists "Shastri Nagar" by name only; it does not prove that this is the Ward 70 locality (see the ambiguity table in `GEOGRAPHY_AND_JURISDICTION.md`). Do not use it for water or sewerage routing.
 
 ### AUTH-003: Public Works Department (PWD), Government of NCT of Delhi
 
