@@ -57,9 +57,13 @@ Anonymous complaints, retention periods, multilingual text storage, embedding st
 | official_code | text | e.g. ward number as a string; nullable |
 | valid_from | date | start of legal validity |
 | valid_to | date | nullable; open-ended if current |
-| source_document_id | uuid | FK -> source_document.id; the document that establishes the unit (required for official units) |
+| is_official | boolean | true if the unit is asserted to exist in law or official records; false only for internal groupings (for example a project-defined study area) |
+| source_document_id | uuid | FK -> source_document.id; the preserved document that establishes the unit |
+| evidence_item_id | uuid | FK -> evidence_item.id; optional alternative or addition, for a unit established through an evidence item (for example an RTI reply) |
 | verification_status | enum | see section 14 |
 | created_at, updated_at | timestamptz | |
+
+Provenance CHECK: `is_official` = false OR `source_document_id` is not null OR `evidence_item_id` is not null. A row cannot be created as a placeholder for an official unit whose source has not been found; it is simply not created until a source exists.
 
 Unique: (`unit_type`, `official_code`, `valid_from`) where `official_code` is not null. Exclusion constraint: validity ranges (`daterange(valid_from, valid_to)`) must not overlap for the same (`unit_type`, `official_code`).
 
@@ -71,10 +75,11 @@ Unique: (`unit_type`, `official_code`, `valid_from`) where `official_code` is no
 | parent_id | uuid | FK -> admin_unit.id |
 | child_id | uuid | FK -> admin_unit.id |
 | relation_type | enum | `contains`, `overlaps`, `supersedes`, `adjacent_to`, `alias_of` |
-| source_document_id | uuid | FK -> source_document.id; nullable only when `relation_type` = `alias_of` (CHECK) |
+| source_document_id | uuid | FK -> source_document.id |
+| evidence_item_id | uuid | FK -> evidence_item.id; optional alternative |
 | valid_from, valid_to | date | |
 
-Index: (`parent_id`), (`child_id`), (`relation_type`).
+Provenance CHECK: `source_document_id` or `evidence_item_id` is not null, except for `alias_of`, whose provenance comes from the linked `admin_unit_name` rows. Index: (`parent_id`), (`child_id`), (`relation_type`).
 
 ### admin_unit_name (alternate and historical names, e.g. "Anand Parvat")
 
@@ -85,7 +90,7 @@ Index: (`parent_id`), (`child_id`), (`relation_type`).
 | name | text | |
 | language | text | BCP 47 tag |
 | name_kind | enum | `official`, `former`, `colloquial`, `spelling_variant` |
-| source_document_id | uuid | FK -> source_document.id |
+| source_document_id | uuid | FK -> source_document.id; CHECK: required when `name_kind` is `official` or `former`; optional for `colloquial` and `spelling_variant` (which are recorded as user-supplied) |
 
 Index: GIN trigram on `name` for fuzzy lookups (requires `pg_trgm`; to be approved).
 
@@ -114,7 +119,7 @@ Index: GiST on `geom`; (`admin_unit_id`, `valid_from`). Constraint: `ST_IsValid(
 | census_ward_no | text | as printed |
 | locality_text | text | as printed |
 | population, sc_population | integer | as printed, nullable |
-| source_document_id | uuid | FK -> source_document.id |
+| source_document_id | uuid | FK -> source_document.id; **NOT NULL** (rows transcribe a preserved official document) |
 
 Unique: (`source_document_id`, `ward_unit_id`, `eb_number`). Note: one printed row can list many EBs; they are split into rows here.
 
@@ -143,11 +148,14 @@ Unique: (`source_document_id`, `ward_unit_id`, `eb_number`). Note: one printed r
 | place_type | enum | `school`, `park`, `health_facility`, `public_toilet`, `streetlight`, `other` |
 | geom | geometry(Point,4326) | nullable |
 | admin_unit_id | uuid | FK -> admin_unit.id |
+| is_official | boolean | true if the place is asserted from an official register or record; false for an unofficial reporter-supplied landmark |
+| source_document_id | uuid | FK -> source_document.id; the document or register listing the place |
+| evidence_item_id | uuid | FK -> evidence_item.id; optional alternative |
 | owner_authority_id | uuid | FK -> authority.id; nullable until ownership is evidenced |
 | ownership_source_document_id | uuid | FK -> source_document.id; CHECK: required whenever `owner_authority_id` is set |
 | valid_from, valid_to | date | ownership can change over time |
 
-No coordinates are to be invented: `geom` stays null until a source supports it.
+Provenance CHECK: `is_official` = false OR `source_document_id` or `evidence_item_id` is not null. Ownership has its own source (`ownership_source_document_id`). No coordinates are to be invented: `geom` stays null until a source supports it.
 
 ## 11. Authorities, responsibilities, sources and documents
 
@@ -327,10 +335,26 @@ Temporal validity (`valid_from`, `valid_to`) is used on `admin_unit`, `boundary`
 
 ## 16. Provenance requirements
 
-1. No row in `admin_unit` (official units), `boundary`, `enumeration_block`, `admin_unit_relation` (except `alias_of`), `street`, `place` ownership or `authority_responsibility` without a `source_document_id` or `evidence_item_id` (database NOT NULL or CHECK constraints).
-2. `source_document` rows are insert-only and carry hash, URL and retrieval time.
-3. Machine-extracted rows are tagged and cannot hold a `verified_*` status without a `verification_event` by a human.
-4. Reports resolve every statement through `claim_evidence` to a source document.
+1. **Official assertions must be traceable.** An *official assertion* is any row that states a fact attributed to law, a government body or an official record: an official administrative unit, a relation between units (except `alias_of`), a boundary, an enumeration block, a street, an official place and its ownership, an official or former name, and an authority responsibility. Each must reference a preserved `source_document` or an `evidence_item` that itself resolves to a source document or field inspection. Enforcement is by NOT NULL or CHECK constraints, as listed in this section.
+2. **Traceable does not mean verified.** Provenance records where a fact came from. Its `verification_status` says how far humans have checked it.
+3. **No invented records.** A row for an official unit, relation, boundary, street, place or responsibility is not created until its source exists. Placeholders with null provenance are rejected, not tolerated.
+4. **Internal system records need no source.** Users, roles, audit and verification events, complaints and their reporter-supplied text, drafts, internal groupings (`is_official` = false) and unofficial landmarks are not official assertions.
+
+| Table | Provenance columns | Rule |
+| --- | --- | --- |
+| admin_unit | `source_document_id`, `evidence_item_id` | One required when `is_official` |
+| admin_unit_relation | `source_document_id`, `evidence_item_id` | One required, except `alias_of` |
+| admin_unit_name | `source_document_id` | Required for `official` and `former` names |
+| boundary | `source_document_id` | NOT NULL, including approximate or digitised boundaries |
+| enumeration_block | `source_document_id` | NOT NULL |
+| street | `source_document_id` | NOT NULL |
+| place | `source_document_id`, `evidence_item_id`; `ownership_source_document_id` | One required when `is_official`; ownership source required when an owner is set |
+| authority_responsibility | `evidence_item_id` | NOT NULL |
+
+Every `evidence_item` has a source document or field inspection (section 12), so the chain from any official assertion ends in a preserved original or an inspection record.
+5. Machine-extracted rows are tagged and cannot hold a `verified_*` status without a `verification_event` by a human.
+6. Reports resolve every statement through `claim_evidence` to a source document.
+7. `source_document` rows are insert-only and carry hash, URL and retrieval time.
 
 ## 17. Indexing summary
 
