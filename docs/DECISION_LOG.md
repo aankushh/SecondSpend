@@ -77,7 +77,7 @@ These are findings from official sources, pending human second review. They do n
 | Q-026 | Map tile provider for Leaflet that costs nothing and respects the provider's usage terms (options include self-hosted tiles or serving static official ward maps). Undecided; no tile provider is approved. |
 | Q-027 | Nginx or Caddy. |
 | Q-028 | Background job approach without a hosted queue (PostgreSQL-backed jobs or a local scheduler). |
-| Q-029 | Off-host backup location that does not require a paid service. |
+| Q-029 | Off-host backup solution. It must be genuinely free or self-hosted; paid backup services, including hosting add-ons, are excluded (D-009). |
 | Q-030 | VPS specification (RAM, CPU, GPU, disk): needed before judging local model inference. |
 | Q-031 | Whether LangGraph is still wanted at the agent phase, and whether its tracing features stay disabled. |
 | Q-032 | Whether continued use of GitHub Actions is acceptable given its free allowance is not guaranteed (checks also run locally). |

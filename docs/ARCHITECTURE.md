@@ -33,7 +33,7 @@ This list supersedes the original React-based list (D-002 amended). It is a prop
 - Nginx or Caddy serves the built Vue app and reverse-proxies FastAPI on the same host.
 - PostgreSQL/PostGIS runs on the same host initially.
 - Uploaded and retrieved documents live on persistent local disk (preserved originals are insert-only; see `DATABASE_SCHEMA.md`).
-- Logs are local. Backups are scheduled database and document backups to local disk; an off-host backup location is undecided and must not be a paid service (Q-029).
+- Logs are local. Backups are scheduled database and document backups to local disk; an off-host backup solution is undecided and must be genuinely free or self-hosted, never a paid service or hosting add-on (Q-029).
 - HTTPS uses Let's Encrypt.
 - Excluded: managed cloud databases, paid object storage, hosted monitoring, hosted queues. Background work uses a PostgreSQL-backed job table or a local scheduler (Q-028).
 - Capacity (RAM, CPU, GPU, disk) of the VPS is **not yet known**. It governs whether any local model can run (Q-030).

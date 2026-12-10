@@ -14,10 +14,23 @@ The application must **never** use paid API keys, commercial LLM APIs, metered A
 
 ## 1a. Cost assumptions
 
-- **Hosting is the only planned production expense.** Nothing else is budgeted.
-- Costs that **may arise around hosting itself** (these are hosting-plan costs, not application services, and are the owner's decision) and need the owner's explicit approval before they are incurred: domain registration and renewal, additional disk, bandwidth or traffic overage, backups and snapshots offered by the host, hosting add-ons (managed databases, firewalls, monitoring, extra IPs, support plans), and any off-host backup storage.
-- **No free trial or free quota is assumed permanent.** This covers free tiers of any service, free CI minutes, free certificates' rate limits, free map tiles and free hosting credits. Anything that depends on one is optional, replaceable and documented as such.
-- A dependency that is free to use but needs paid infrastructure to run (for example a model that needs a larger server) is a cost and needs approval.
+**Two different things must not be confused:** hosting infrastructure costs and paid external services.
+
+**Hosting infrastructure costs (the owner's decision).** The owner's hosting plan is the only planned production expense. A small set of costs belongs to running that VPS itself. Each needs the owner's **explicit approval before it is incurred**, and none is budgeted:
+
+- domain registration and renewal;
+- VPS disk expansion;
+- VPS bandwidth or traffic overage;
+- host-native backups or snapshots of the VPS, where the hosting provider charges for them;
+- a VPS plan upgrade (for example more RAM for a local model), which counts as hosting cost, not as a dependency cost.
+
+These are costs of the machine the application runs on. They are not application dependencies, and approving one does not approve any external service.
+
+**Paid external services (prohibited, no exception).** The following remain prohibited **even when the hosting provider sells them as add-ons** or bundles them into a plan: paid managed databases, hosted monitoring, paid object storage, hosted queues, external paid backup services, and any other paid or metered service the application would call or depend on. Buying the hosting plan does not make an add-on of this kind permissible. Only the owner explicitly changing D-009 could change that (`DECISION_LOG.md`).
+
+**Off-host backups** must use a genuinely free or self-hosted solution (for example a second machine the owner already controls, or free storage with no billing path). A paid backup service, including a hosting add-on, is excluded. This matches Q-029.
+
+**No free trial or free quota is assumed permanent.** This covers free tiers of any service, free CI minutes, free certificates' rate limits, free map tiles and free hosting credits. Anything that depends on one is optional, replaceable and documented as such.
 
 ## 2. Record format
 
@@ -116,10 +129,10 @@ Rules: official downloads, public datasets, official APIs and manual uploads com
 | Let's Encrypt | Free HTTPS certificates | Free public service, not software | Needs outbound access to the CA | No account key to a paid service | None today; service terms and rate limits can change | Domain names appear in public certificate logs | Mandatory for HTTPS; certificates can also come from the host if it ever changes |
 | Local logs | Operational logging | n/a | Yes | No | Disk | May contain personal data; retention to be set (Q-004) | Mandatory |
 | Scheduled backups to local disk | Database and document backups | Tools to be chosen (for example `pg_dump`, standard archive tools) | Yes | No | Disk | Backups contain personal data and must be protected | Mandatory |
-| Off-host backup location | Protects against losing the VPS | **Undecided** | n/a | Possibly | **Unknown** | Personal data would leave the host | **Not approved** (Q-029) |
+| Off-host backup location | Protects against losing the VPS | **Undecided**; must be self-hosted or genuinely free | Yes, or free storage with no billing path | No billable account | A paid backup service, including a hosting add-on, is excluded | Personal data would leave the host; must be encrypted | **Not approved** (Q-029) |
 | Docker Engine and Compose | Packaging and local development | Apache-2.0 (Engine, expected). Docker Desktop has separate commercial terms for some organisations | Yes | No | None for Engine | None | Optional; prefer Engine |
 | GitHub Actions | CI for Markdown and structure checks | Hosted service; free allowances depend on repository visibility and plan and may change | No | Repo permissions only | **Free allowance not guaranteed** | Code and logs processed by GitHub | Dev only, **never a runtime dependency**. All checks are plain scripts that also run locally |
-| Hosted monitoring, hosted queues, paid object storage | n/a | n/a | n/a | n/a | n/a | n/a | **Excluded** |
+| Managed databases, hosted monitoring, hosted queues, paid object storage, external paid backup services | n/a | n/a | n/a | n/a | n/a | n/a | **Excluded**, even when offered as hosting add-ons |
 
 Background work, if needed, uses PostgreSQL-backed jobs or a local scheduler (Q-028). No hosted queue.
 
