@@ -6,11 +6,18 @@
 
 The deployed application must not require a paid API, usage-billed service, commercial LLM API or mandatory recurring SaaS. External services may exist only as **optional adapters**; the application must keep working when they are unavailable. A mandatory paid service without the owner's written approval **fails architecture review**. Free tiers and trials are never assumed to stay free. The owner's Claude Pro subscription is a manual development aid, not an application API entitlement.
 
+## 1a. Cost assumptions
+
+- **Hosting is the only planned production expense.** Nothing else is budgeted.
+- Costs that **may arise around hosting** and need the owner's explicit approval before they are incurred: domain registration and renewal, additional disk, bandwidth or traffic overage, backups and snapshots offered by the host, hosting add-ons (managed databases, firewalls, monitoring, extra IPs, support plans), and any off-host backup storage.
+- **No free trial or free quota is assumed permanent.** This covers free tiers of any service, free CI minutes, free certificates' rate limits, free map tiles and free hosting credits. Anything that depends on one is optional, replaceable and documented as such.
+- A dependency that is free to use but needs paid infrastructure to run (for example a model that needs a larger server) is a cost and needs approval.
+
 ## 2. Record format
 
 | Field | Meaning |
 | --- | --- |
-| Licence | Licence identifier. "Checked" = read from the package registry metadata on 2026-12-11. "Expected" = recalled, **must be checked against the project's own licence file before adoption** |
+| Licence | Licence identifier. "Verified (licence file)" = read from the project's own licence file on 2026-12-11. "Checked" = read from package registry metadata on 2026-12-11 (not the licence file). "Expected" = recalled, **must be checked against the project's own licence file before adoption** |
 | Self-host | Can run on the project's own host without a vendor account |
 | API key | Whether a key or account is needed |
 | Cost | Recurring or usage-based cost |
@@ -39,6 +46,9 @@ The deployed application must not require a paid API, usage-billed service, comm
 | Pydantic | Validation and schemas | MIT (checked) | Yes | No | None | None | Mandatory |
 | SQLAlchemy | ORM and SQL toolkit | MIT (checked) | Yes | No | None | None | Mandatory |
 | Alembic | Database migrations | MIT (checked) | Yes | No | None | None; no migrations exist yet | Mandatory |
+| pydantic-settings | Environment-based configuration (reads `SS_*` variables) | MIT (verified, licence file `LICENSE` in `pydantic/pydantic-settings`; PyPI metadata agrees) | Yes | No | None | Reads local environment and `.env` files only; `.env` must stay out of Git | Mandatory |
+| psycopg 3 (`psycopg`, optionally `psycopg[binary]`) | PostgreSQL driver | **LGPL-3.0-only** (verified, `LICENSE.txt` in `psycopg/psycopg`; PyPI metadata agrees) | Yes | No | None | Talks only to the local database | Mandatory. The LGPL is a weak copyleft licence; using the unmodified library is the intended case, but redistributing a bundled application would carry LGPL obligations that need review. Do not modify or vendor it without checking |
+| uv | Python environment and dependency manager, lockfile (`uv.lock`) | MIT OR Apache-2.0 (verified, `LICENSE-MIT` and `LICENSE-APACHE` in `astral-sh/uv`; PyPI metadata agrees). The MIT file's copyright lines name Astral Software Inc. and OpenAI; licence terms are unchanged | Yes | No | None | Downloads packages from the Python package index; no account | Dev tooling only; replaceable by `venv` and `pip`. Not a runtime dependency |
 
 ## 5. Database
 
@@ -141,4 +151,4 @@ AI is optional everywhere: the application must run with no AI service present. 
 5. Is it mandatory at runtime? If so, what happens if it disappears?
 6. Entry added here in the same PR. If any answer implies cost, stop and obtain written owner approval.
 
-The repository check `.github/scripts/check-dependencies.sh` is a tripwire for a short list of known paid-service packages in dependency manifests. It is not a substitute for this review.
+The repository check `.github/scripts/check-dependencies.sh` is a **partial denylist** of known paid-service packages (package manifests and lockfiles, including `package-lock.json`, `pnpm-lock.yaml`, `uv.lock`, `poetry.lock`, `pyproject.toml` and requirements files). It does not detect unknown or renamed packages, direct HTTP calls to paid services, or services reached without a package, and it gives no guarantee that no paid service is used. It is tested by `tests/dependency-check/run-tests.sh`. It is not a substitute for this review.
