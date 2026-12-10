@@ -24,3 +24,7 @@
 2. Summarise provisions factually, separate from interpretation.
 3. Counsel review.
 4. Record outcomes in `DECISION_LOG.md` and update this table.
+
+## TSS-002 note
+
+Where TSS-002 documents refer to the Delhi Municipal Corporation Act, 1957 (and its 2022 amendment), the Delhi Jal Board Act, 1998 or the RTI Act, 2005, they repeat only what an official document recites about itself (for example the recitals of the 2022 delimitation order). None of these has been read from its primary text or verified by this project. The Delhi Jal Board Act, 1998 is added to L-3 as an instrument to identify and verify.
