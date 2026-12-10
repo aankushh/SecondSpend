@@ -16,7 +16,11 @@
 
 ## 2. Orchestrator role
 
-Plans tasks, assigns them to agents, tracks state, enforces approval gates and budget/time limits, and refuses to proceed when evidence is missing. The orchestrator is the only component allowed to invoke agents. Framework direction: LangGraph.
+Plans tasks, assigns them to agents, tracks state, enforces approval gates and budget/time limits, and refuses to proceed when evidence is missing. The orchestrator is the only component allowed to invoke agents. Framework: to be re-evaluated when agents are scoped (LangGraph was the initial direction; Q-031). The orchestrator is a library inside the application, not a hosted service.
+
+## 2a. Cost and availability constraints
+
+Under the owner's zero-paid-dependency rule (`DECISION_LOG.md` D-009, D-013): agents are an **optional** layer; no agent may call a paid or commercial LLM API in the deployed application; no production API key is required; the application and every manual workflow must work when no AI is available. Model access goes through a provider-independent interface with a null default. Local open-source inference is considered only after the VPS capacity is known (Q-030), and each model's licence is reviewed. Nothing here is implemented, and TSS-003 builds no LLM integration.
 
 ## 3. Communication contract (proposed)
 

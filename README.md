@@ -32,7 +32,7 @@ Citizens and resident groups, elected representatives and their offices, governm
 
 ## Proposed architecture
 
-Modular monolith: React/TypeScript/Vite frontend; Python/FastAPI/Pydantic backend; PostgreSQL with PostGIS (pgvector when required); LLM-agnostic AI layer with LangGraph orchestration; Docker and GitHub Actions. Details in [ARCHITECTURE](docs/ARCHITECTURE.md).
+Modular monolith on a single VPS: Vue 3/TypeScript/Vite/Vuetify frontend; Python/FastAPI/Pydantic/SQLAlchemy backend; PostgreSQL with PostGIS; open-source document processing (pypdf, pdfplumber, Tesseract) and geospatial tools (Shapely, GeoPandas). **Zero paid API and SaaS dependency**: the application must run without paid keys or commercial AI services, and any AI is an optional, provider-independent adapter. See [DEPENDENCY_REGISTER](docs/DEPENDENCY_REGISTER.md). Details in [ARCHITECTURE](docs/ARCHITECTURE.md).
 
 ## Repository structure
 

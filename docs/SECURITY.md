@@ -13,7 +13,7 @@ Deny by default. Roles per `PRD.md`. Checks enforced server-side on every reques
 ## 3. Secrets management
 
 - No secrets in Git. `.env` is ignored; `.env.example` holds placeholders only.
-- Production secrets come from a managed secret store (choice TBD).
+- Production secrets live on the VPS itself (for example a root-owned environment file with restricted permissions, or a self-hosted open-source secret tool, choice TBD). A paid managed secret store is not assumed (D-009). The application needs no paid API keys, so the secret set stays small: database credentials, session/signing keys, and any optional adapter configuration.
 - Rotate on suspected exposure; CI should include secret scanning once the backend exists.
 
 ## 4. Audit logging

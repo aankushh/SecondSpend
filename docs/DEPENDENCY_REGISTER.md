@@ -1,0 +1,144 @@
+# Dependency and External Service Register
+
+> **Status:** Proposal register under the owner's **Zero Paid API and SaaS Dependency** rule (`DECISION_LOG.md` D-009). **Nothing in this register is installed.** No manifest (`package.json`, `pyproject.toml`) exists yet. Every new dependency or external service must be added here in the same pull request that introduces it.
+
+## 1. The rule (summary)
+
+The deployed application must not require a paid API, usage-billed service, commercial LLM API or mandatory recurring SaaS. External services may exist only as **optional adapters**; the application must keep working when they are unavailable. A mandatory paid service without the owner's written approval **fails architecture review**. Free tiers and trials are never assumed to stay free. The owner's Claude Pro subscription is a manual development aid, not an application API entitlement.
+
+## 2. Record format
+
+| Field | Meaning |
+| --- | --- |
+| Licence | Licence identifier. "Checked" = read from the package registry metadata on 2026-12-11. "Expected" = recalled, **must be checked against the project's own licence file before adoption** |
+| Self-host | Can run on the project's own host without a vendor account |
+| API key | Whether a key or account is needed |
+| Cost | Recurring or usage-based cost |
+| Privacy | Data leaving the host, telemetry, other implications |
+| Role | Mandatory (runtime), Dev (build/test only), Optional adapter, or Future (not before approval) |
+
+## 3. Frontend
+
+| Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Vue 3 | UI framework | MIT (checked) | Yes | No | None | None | Mandatory |
+| TypeScript | Typed JavaScript | Apache-2.0 (checked) | Yes | No | None | None | Dev |
+| Vite | Build tool and dev server | MIT (checked) | Yes | No | None | None; dev server is local only | Dev |
+| Vuetify | UI component library | MIT (checked) | Yes | No | None | None; fonts and icons must be bundled locally, not loaded from a CDN, to avoid third-party requests | Mandatory |
+| Pinia | State management | MIT (checked) | Yes | No | None | None | Mandatory |
+| Vue Router | Routing | MIT (checked) | Yes | No | None | None | Mandatory |
+| Leaflet | Map rendering only | BSD-2-Clause (checked) | Yes | No (library) | None for the library | Map **tiles** are a separate dependency; a tile request reveals user IP and viewed area to the tile host | Mandatory (library) |
+| Map tile provider | Background map imagery | **Undecided** | Possible but resource-heavy | Often (provider-dependent) | **Unknown; must be evaluated** | Third-party tile hosts see user requests | **Not approved** (Q-026) |
+
+## 4. Backend
+
+| Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Python | Language runtime | PSF licence (expected) | Yes | No | None | None | Mandatory |
+| FastAPI | Web API framework | MIT (checked) | Yes | No | None | None | Mandatory |
+| Pydantic | Validation and schemas | MIT (checked) | Yes | No | None | None | Mandatory |
+| SQLAlchemy | ORM and SQL toolkit | MIT (checked) | Yes | No | None | None | Mandatory |
+| Alembic | Database migrations | MIT (checked) | Yes | No | None | None; no migrations exist yet | Mandatory |
+
+## 5. Database
+
+| Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PostgreSQL | Primary database | PostgreSQL Licence (expected) | Yes, same host initially | No | None | Data stays on host | Mandatory |
+| PostGIS | Spatial extension | GPL-2.0-or-later (expected; check obligations if ever redistributed) | Yes | No | None | None | Mandatory |
+| pgvector | Vector similarity (duplicate detection) | PostgreSQL Licence (expected) | Yes | No | None | Embeddings require a **locally run** model; none planned yet | Future, only when required |
+| pg_trgm | Fuzzy name search | Ships with PostgreSQL contrib (expected) | Yes | No | None | None | Optional |
+
+Managed cloud databases are **excluded**.
+
+## 6. Document processing
+
+| Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pypdf | PDF reading | BSD-3-Clause (checked) | Yes | No | None | Documents processed locally | Mandatory |
+| pdfplumber | PDF text and table extraction | MIT (checked, classifier) | Yes | No | None | Local | Mandatory |
+| Tesseract OCR | Scanned-document OCR | Apache-2.0 (expected) | Yes | No | None | Local; language data (for example Hindi) is a separate download whose licence must be checked (Q-006) | Mandatory |
+
+OCR output is machine-extracted and stays unverified until human review (`EVIDENCE_VERIFICATION_MODEL.md`). Paid OCR services are **excluded**.
+
+## 7. Geospatial
+
+| Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Shapely | Geometry operations | BSD-3-Clause (checked) | Yes | No | None | None | Mandatory |
+| GeoPandas | Geospatial dataframes | BSD-3-Clause (checked) | Yes | No | None | None | Mandatory |
+
+Geocoding services and paid map APIs are **excluded**. No geocoder is planned; locations are chosen on a map or taken from source documents.
+
+## 8. Data acquisition
+
+| Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Python HTTP clients | Single-document downloads from permitted sources | Varies by library; choose at adoption | Yes | No | None | Requests identify the project; use a generic client name | Mandatory |
+| Scrapy | Crawling framework | BSD-3-Clause (checked) | Yes | No | None | Only for sources whose terms permit it | Optional, per-source approval |
+| Playwright (Python) | Browser automation when unavoidable | Apache-2.0 (checked) | Yes | No | None | Downloads browser binaries (their licences to be checked) | Optional, per-source approval |
+
+Rules: official downloads, public datasets, official APIs and manual uploads come first. Paid proxy networks, paid CAPTCHA solvers and paid scraping platforms are **excluded**. Protections are never bypassed. Each automated source needs a recorded terms review in `GOVERNMENT_SOURCE_REGISTER.md` before use.
+
+## 9. Testing and quality
+
+| Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pytest | Python tests | MIT (checked) | Yes | No | None | None | Dev |
+| Vitest | Frontend unit tests | MIT (checked) | Yes | No | None | None | Dev |
+| Playwright Test | End-to-end tests | Apache-2.0 (checked) | Yes | No | None | None | Dev |
+| Ruff | Python lint and format | MIT (checked) | Yes | No | None | None | Dev |
+| ESLint | JavaScript/TypeScript lint | MIT (checked) | Yes | No | None | None | Dev |
+| markdownlint-cli2 | Markdown lint (already used) | MIT (expected) | Yes | No | None | None | Dev |
+
+## 10. Hosting and operations
+
+| Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| VPS (owner's hosting plan) | Runs everything | n/a | n/a | Account with host | **The only planned production cash cost** | Host provider can access the machine | Mandatory |
+| Nginx **or** Caddy | Serve the Vue build, reverse proxy | BSD-2-Clause (Nginx, expected); Apache-2.0 (Caddy, expected) | Yes | No | None | Local logs only | Mandatory (one of the two; choice open, Q-027) |
+| Let's Encrypt | Free HTTPS certificates | Free public service, not software | Needs outbound access to the CA | No account key to a paid service | None today; service terms and rate limits can change | Domain names appear in public certificate logs | Mandatory for HTTPS; certificates can also come from the host if it ever changes |
+| Local logs | Operational logging | n/a | Yes | No | Disk | May contain personal data; retention to be set (Q-004) | Mandatory |
+| Scheduled backups to local disk | Database and document backups | Tools to be chosen (for example `pg_dump`, standard archive tools) | Yes | No | Disk | Backups contain personal data and must be protected | Mandatory |
+| Off-host backup location | Protects against losing the VPS | **Undecided** | n/a | Possibly | **Unknown** | Personal data would leave the host | **Not approved** (Q-029) |
+| Docker Engine and Compose | Packaging and local development | Apache-2.0 (Engine, expected). Docker Desktop has separate commercial terms for some organisations | Yes | No | None for Engine | None | Optional; prefer Engine |
+| GitHub Actions | CI for Markdown and structure checks | Hosted service; free allowances depend on repository visibility and plan and may change | No | Repo permissions only | **Free allowance not guaranteed** | Code and logs processed by GitHub | Dev only, **never a runtime dependency**. All checks are plain scripts that also run locally |
+| Hosted monitoring, hosted queues, paid object storage | n/a | n/a | n/a | n/a | n/a | n/a | **Excluded** |
+
+Background work, if needed, uses PostgreSQL-backed jobs or a local scheduler (Q-028). No hosted queue.
+
+## 11. AI
+
+| Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Provider-independent AI interface | Internal Python interface; no vendor SDK required | Project code | Yes | **No** | None | None | Future (TSS-003 does not implement any LLM integration) |
+| Local inference runtime (Ollama or another open-source runtime) | Optional local models | Ollama: MIT (expected) | Yes | No | None, but needs RAM/CPU/GPU | Data stays on host | Future, **only after** measuring the VPS (Q-030) |
+| Local model weights | Used by the runtime | **Each model has its own licence**, some restrict use | Yes | No | Disk, compute | Local | Future; licence review per model |
+| LangGraph | Possible orchestration library | MIT (checked) | Yes as a library | No | None for the library. Hosted LangGraph/LangSmith products are **excluded** | Telemetry and tracing settings must be off by default | Future, re-evaluate at agent phase (Q-031) |
+| Commercial LLM APIs (OpenAI, Anthropic, Google Gemini, others) | n/a | n/a | No | Yes | Usage-based | Data leaves host | **Excluded** from the deployed application. May exist only as an optional, off-by-default adapter if the owner approves in writing |
+| Claude Pro (owner's subscription) | Manual development and research assistance | n/a | No | Not an application API | Owner's own subscription | Owner's responsibility | **Not an application dependency** |
+
+AI is optional everywhere: the application must run with no AI service present. AI output remains unverified until human review.
+
+## 12. Other services
+
+| Service | Decision |
+| --- | --- |
+| Paid email or SMS APIs | Excluded. No notifications beyond in-app are planned. Any future email path must use a self-hosted or host-provided SMTP server as an optional adapter |
+| Paid geocoding and map APIs | Excluded |
+| Paid OCR | Excluded |
+| Paid scraping, proxy or CAPTCHA services | Excluded |
+| Authentication providers | Must be self-hostable or first-party; no mandatory hosted identity service (Q-002) |
+| Analytics and error-tracking SaaS | Excluded |
+| Third-party CDNs for fonts, scripts, icons | Avoided; bundle assets locally |
+
+## 13. Review checklist for any new dependency
+
+1. Is it free and open source with a licence compatible with the project? (Read the licence file.)
+2. Does it run on the single VPS without a vendor account or key?
+3. Does it send data or telemetry off the host? Is that disabled by default?
+4. Does it have an optional paid tier, and could the code path silently use it?
+5. Is it mandatory at runtime? If so, what happens if it disappears?
+6. Entry added here in the same PR. If any answer implies cost, stop and obtain written owner approval.
+
+The repository check `.github/scripts/check-dependencies.sh` is a tripwire for a short list of known paid-service packages in dependency manifests. It is not a substitute for this review.
