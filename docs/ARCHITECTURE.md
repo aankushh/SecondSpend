@@ -4,7 +4,7 @@
 
 ## 0. Cost constraint (permanent)
 
-The owner can pay for project hosting only. The deployed application therefore must not require paid API keys, pay-per-token LLM usage, paid scraping, OCR, geocoding or map APIs, paid email/SMS, paid cloud databases or object storage, or any mandatory recurring SaaS. External services may exist only as **optional adapters**, and the application must keep working when they are unavailable. A mandatory paid service without the owner's written approval fails architecture review. Every dependency is recorded in `DEPENDENCY_REGISTER.md`. The owner's Claude Pro subscription is a manual development aid, not an application API.
+The owner can pay for project hosting only. The application must **never** use paid API keys, commercial LLM APIs, metered AI services or paid SaaS integrations (including paid scraping, OCR, geocoding or map APIs, email/SMS, cloud databases, object storage, queues or monitoring), **not even as optional adapters**. The rule is absolute and permanent (`DECISION_LOG.md` D-009); only the owner explicitly changing it could create an exception. A design that includes a paid or metered service fails architecture review. Every dependency is recorded in `DEPENDENCY_REGISTER.md`. The owner's Claude Pro subscription is a manual development aid, not an application API.
 
 Acceptance criterion: TSS-003 must build and run locally from open-source dependencies without any paid API credentials.
 
@@ -33,14 +33,14 @@ This list supersedes the original React-based list (D-002 amended). It is a prop
 - Nginx or Caddy serves the built Vue app and reverse-proxies FastAPI on the same host.
 - PostgreSQL/PostGIS runs on the same host initially.
 - Uploaded and retrieved documents live on persistent local disk (preserved originals are insert-only; see `DATABASE_SCHEMA.md`).
-- Logs are local. Backups are scheduled database and document backups to local disk; an off-host backup location is undecided and must not be a mandatory paid service (Q-029).
+- Logs are local. Backups are scheduled database and document backups to local disk; an off-host backup location is undecided and must not be a paid service (Q-029).
 - HTTPS uses Let's Encrypt.
 - Excluded: managed cloud databases, paid object storage, hosted monitoring, hosted queues. Background work uses a PostgreSQL-backed job table or a local scheduler (Q-028).
 - Capacity (RAM, CPU, GPU, disk) of the VPS is **not yet known**. It governs whether any local model can run (Q-030).
 
 ## 2b. Optional-adapter principle
 
-Anything that could cost money or depend on a vendor sits behind an internal interface with a null or local default: AI inference, map tiles, geocoding, email, off-host backup. If an adapter is missing or fails, the feature degrades and the rest of the application works. Adapters are off by default and need no key to build, test or run locally.
+Anything that depends on an external or optional component (AI inference, map tiles, geocoding, email, off-host backup) sits behind an internal interface with a null or local default. An adapter may be **local, self-hosted or genuinely free only**: no payment method attached, no usage-based or overage billing path, no key tied to a billable account. A free tier of a metered service does not qualify. If an adapter is missing or fails, the feature degrades and the rest of the application works. Adapters are off by default and need no key to build, test or run locally. Paid and metered services are not adapters; they are excluded.
 
 ## 3. Frontend/backend boundaries
 
@@ -60,7 +60,7 @@ Anything that could cost money or depend on a vendor sits behind an internal int
 
 ## 5. Future agent orchestration (proposed)
 
-An orchestrator coordinates specialised agents via structured messages, with human approval gates. See `AGENT_ARCHITECTURE.md`. Agents are an optional layer: every feature must be usable manually without them. No LLM integration is built in TSS-003, and no commercial LLM API is ever a required dependency. Orchestration library (LangGraph was the initial direction) is to be re-evaluated when agents are scoped (Q-031).
+An orchestrator coordinates specialised agents via structured messages, with human approval gates. See `AGENT_ARCHITECTURE.md`. Agents are an optional layer: every feature must be usable manually without them. No LLM integration is built in TSS-003, and no commercial LLM API or metered AI service is ever used, required or optional. Orchestration library (LangGraph was the initial direction) is to be re-evaluated when agents are scoped (Q-031).
 
 ## 6. Cross-cutting concerns
 

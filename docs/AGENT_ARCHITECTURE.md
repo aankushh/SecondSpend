@@ -20,7 +20,7 @@ Plans tasks, assigns them to agents, tracks state, enforces approval gates and b
 
 ## 2a. Cost and availability constraints
 
-Under the owner's zero-paid-dependency rule (`DECISION_LOG.md` D-009, D-013): agents are an **optional** layer; no agent may call a paid or commercial LLM API in the deployed application; no production API key is required; the application and every manual workflow must work when no AI is available. Model access goes through a provider-independent interface with a null default. Local open-source inference is considered only after the VPS capacity is known (Q-030), and each model's licence is reviewed. Nothing here is implemented, and TSS-003 builds no LLM integration.
+Under the owner's zero-paid-dependency rule (`DECISION_LOG.md` D-009, D-013): agents are an **optional** layer; no agent may call a commercial LLM API or any metered AI service in the deployed application, even as an optional adapter; no production API key is required; the application and every manual workflow must work when no AI is available. Model access goes through a provider-independent interface with a null default. Local open-source inference is considered only after the VPS capacity is known (Q-030), and each model's licence is reviewed. Nothing here is implemented, and TSS-003 builds no LLM integration.
 
 ## 3. Communication contract (proposed)
 

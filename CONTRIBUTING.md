@@ -31,7 +31,7 @@ Prefix `SS_`, upper snake case (`SS_DB_HOST`). Add every new variable to `.env.e
 
 ## Dependencies and cost
 
-The project has a permanent **zero paid API and SaaS dependency** rule (`docs/DECISION_LOG.md` D-009). Do not add a dependency or external service without adding its entry to [DEPENDENCY_REGISTER](docs/DEPENDENCY_REGISTER.md) in the same pull request (licence, self-hosting, key requirement, cost, privacy). Never add a package or service that needs a paid key, usage-based billing or a mandatory recurring subscription without the project owner's written approval. External services must be optional adapters; the application and its tests must run without them. Do not use paid proxies, CAPTCHA solvers or scraping platforms, and do not bypass access protections.
+The project has a permanent **zero paid API and SaaS dependency** rule (`docs/DECISION_LOG.md` D-009). Do not add a dependency or external service without adding its entry to [DEPENDENCY_REGISTER](docs/DEPENDENCY_REGISTER.md) in the same pull request (licence, self-hosting, key requirement, cost, privacy). Never add a package or service that needs a paid key, usage-based billing, metering or a recurring subscription, and never add a commercial LLM API, even as an optional adapter. There is no reviewer or engineering exception; only the project owner explicitly changing D-009 could create one. Optional adapters are allowed only if local, self-hosted or genuinely free (no billing path), off by default, and the application and its tests must run without them. Do not use paid proxies, CAPTCHA solvers or scraping platforms, and do not bypass access protections.
 
 ## Secrets
 
