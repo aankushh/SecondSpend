@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Verifies the required repository structure exists.
+set -u
+missing=0
+required=(
+  README.md CONTRIBUTING.md .gitignore .editorconfig .env.example
+  docs/PROJECT_CHARTER.md docs/PRD.md docs/ARCHITECTURE.md docs/DATABASE_SCHEMA.md
+  docs/API_SPECIFICATION.md docs/AGENT_ARCHITECTURE.md docs/DATA_GOVERNANCE.md
+  docs/SECURITY.md docs/LEGAL_FRAMEWORK.md docs/DECISION_LOG.md
+  docs/IMPLEMENTATION_STATUS.md docs/ROADMAP.md
+  apps/README.md services/README.md agents/README.md packages/README.md
+  infrastructure/docker/README.md infrastructure/database/README.md
+  infrastructure/monitoring/README.md tests/README.md
+  .github/workflows
+)
+for p in "${required[@]}"; do
+  if [ ! -e "$p" ]; then echo "MISSING: $p"; missing=1; fi
+done
+# Guard against committed secrets-style files.
+if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '^\.env\.example$' | grep -q .; then
+  echo "ERROR: a .env file is tracked"; missing=1
+fi
+[ "$missing" -eq 0 ] && echo "Repository structure OK"
+exit "$missing"

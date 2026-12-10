@@ -1,1 +1,67 @@
-# SecondSpend
+# The Second Spend
+
+An AI-assisted civic intelligence and governance platform, in early foundation stage.
+
+> **Project status:** Foundation only (milestone TSS-001). No application, API, database, AI agent or government dataset exists yet. Everything below describes **proposed** direction unless explicitly marked otherwise. See [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md).
+
+## What it is
+
+The Second Spend aims to help citizens, elected representatives and government institutions collect and investigate civic grievances, identify responsible departments, verify government records, analyse public budgets and tenders, understand applicable law and RTI procedure, and compare official records with independently verified conditions on the ground.
+
+## Why
+
+Public money is spent and public services are delivered through records that are hard to find, hard to compare and hard to check against reality. The aim is evidence-backed, traceable civic information that anyone can inspect.
+
+## Pilot
+
+Shastri Nagar, Delhi (MCD Ward 70, as stated by the project owner). The ward boundary is **not yet verified** against official records and must be before any jurisdiction-based feature is built. The long-term goal is reusable infrastructure for other wards, municipalities and districts.
+
+## Intended users
+
+Citizens and resident groups, elected representatives and their offices, government officials, and researchers or journalists. See [PRD](docs/PRD.md).
+
+## Proposed core capabilities
+
+- Grievance intake and routing to responsible authorities
+- Source-grounded records and evidence management
+- Budget, tender and expenditure analysis
+- Legal and RTI information and drafting aids
+- Ground-truth verification
+- Coordinated AI agents under human approval
+- Evidence-backed reports and improvement plans
+
+## Proposed architecture
+
+Modular monolith: React/TypeScript/Vite frontend; Python/FastAPI/Pydantic backend; PostgreSQL with PostGIS (pgvector when required); LLM-agnostic AI layer with LangGraph orchestration; Docker and GitHub Actions. Details in [ARCHITECTURE](docs/ARCHITECTURE.md).
+
+## Repository structure
+
+```text
+apps/            Future user-facing applications
+services/        Future backend services
+agents/          Future AI agents
+packages/        Future shared libraries
+infrastructure/  Docker, database and monitoring (placeholders)
+tests/           Cross-cutting tests
+docs/            Project documentation
+.github/         CI workflows and scripts
+```
+
+## Documentation
+
+[Charter](docs/PROJECT_CHARTER.md) · [PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_SCHEMA.md) · [API](docs/API_SPECIFICATION.md) · [Agents](docs/AGENT_ARCHITECTURE.md) · [Data governance](docs/DATA_GOVERNANCE.md) · [Security](docs/SECURITY.md) · [Legal](docs/LEGAL_FRAMEWORK.md) · [Decisions](docs/DECISION_LOG.md) · [Status](docs/IMPLEMENTATION_STATUS.md) · [Roadmap](docs/ROADMAP.md)
+
+## Roadmap
+
+Six proposed phases and a 90-day pilot plan are in [ROADMAP](docs/ROADMAP.md).
+
+## Engineering principles
+
+1. Evidence integrity, privacy and maintainability before speed.
+2. Every claim traceable to a source; no invented records.
+3. Humans approve consequential and external actions.
+4. Document decisions; separate proposed from implemented.
+5. Small dependencies, deliberately chosen.
+6. Tested, reviewed changes only; no secrets in Git.
+
+See [CONTRIBUTING](CONTRIBUTING.md).
