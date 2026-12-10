@@ -51,6 +51,8 @@ docs/            Project documentation
 
 [Charter](docs/PROJECT_CHARTER.md) · [PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_SCHEMA.md) · [API](docs/API_SPECIFICATION.md) · [Agents](docs/AGENT_ARCHITECTURE.md) · [Data governance](docs/DATA_GOVERNANCE.md) · [Security](docs/SECURITY.md) · [Legal](docs/LEGAL_FRAMEWORK.md) · [Decisions](docs/DECISION_LOG.md) · [Status](docs/IMPLEMENTATION_STATUS.md) · [Roadmap](docs/ROADMAP.md)
 
+Research (TSS-002): [Geography](docs/GEOGRAPHY_AND_JURISDICTION.md) · [Departments](docs/DEPARTMENT_DIRECTORY.md) · [Sources](docs/GOVERNMENT_SOURCE_REGISTER.md) · [Issue taxonomy](docs/CIVIC_ISSUE_TAXONOMY.md) · [Evidence model](docs/EVIDENCE_VERIFICATION_MODEL.md) · [Gap register](docs/RESEARCH_GAP_REGISTER.md)
+
 ## Roadmap
 
 Six proposed phases and a 90-day pilot plan are in [ROADMAP](docs/ROADMAP.md).

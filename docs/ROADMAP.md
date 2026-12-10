@@ -19,3 +19,9 @@
 | 16-45 | Schema, auth, audit, and basic grievance intake for the pilot ward (internal users). |
 | 46-75 | Authority routing, source registry, first lawfully obtained records, verification workflow. |
 | 76-90 | Pilot review: first evidence-backed report, privacy/security review, decision on next phase. |
+
+## Update after TSS-002
+
+- Phase 2 (jurisdiction and data model) now has concrete preconditions from the research: obtain the Ward 70 map and enumeration-block extents (GAP-001, GAP-003), resolve what "Shastri Nagar" means for the pilot (Q-014), and decide how geometry is created and reviewed (Q-013).
+- Days 0-15 of the 90-day plan should also include human second review of the TSS-002 findings and legal review of draft RTI questions (Q-020).
+- No dates have changed; no commitments are implied.
