@@ -79,7 +79,7 @@ Unique: (`unit_type`, `official_code`, `valid_from`) where `official_code` is no
 | evidence_item_id | uuid | FK -> evidence_item.id; optional alternative |
 | valid_from, valid_to | date | |
 
-Provenance CHECK: `source_document_id` or `evidence_item_id` is not null, except for `alias_of`, whose provenance comes from the linked `admin_unit_name` rows. Index: (`parent_id`), (`child_id`), (`relation_type`).
+Provenance CHECK: `source_document_id` or `evidence_item_id` is not null for **every** `relation_type`, including `alias_of`. An `alias_of` relation asserts that two official units are the same thing (for example a pre-2022 ward and its successor name), so it needs its own explicit source, such as the document listing both names. Informal or colloquial equivalence is not recorded as a relation; it is stored as an `admin_unit_name` with `name_kind` = `colloquial` (no source required). Index: (`parent_id`), (`child_id`), (`relation_type`).
 
 ### admin_unit_name (alternate and historical names, e.g. "Anand Parvat")
 
@@ -137,7 +137,31 @@ Unique: (`source_document_id`, `ward_unit_id`, `eb_number`). Note: one printed r
 | verification_status | enum | section 14 |
 | valid_from, valid_to | date | |
 
-**street_admin_unit** links a street to the wards/localities it passes through (many to many): `street_id` FK -> street.id, `admin_unit_id` FK -> admin_unit.id, PK (`street_id`, `admin_unit_id`).
+### street_admin_unit
+
+Links a street to the administrative units it lies in or passes through (many to many). A row is an assertion about which ward or locality a street belongs to, so it must be source-backed or reproducibly derived. It is never inferred silently.
+
+| Column | Type | Key / notes |
+| --- | --- | --- |
+| street_id | uuid | PK part; FK -> street.id |
+| admin_unit_id | uuid | PK part; FK -> admin_unit.id |
+| valid_from | date | PK part; mapping validity (units and streets change) |
+| valid_to | date | nullable |
+| basis | enum | `stated_in_source`, `derived_from_geometry` |
+| source_document_id | uuid | FK -> source_document.id; document that states the mapping (basis `stated_in_source`) |
+| evidence_item_id | uuid | FK -> evidence_item.id; optional alternative for `stated_in_source` |
+| boundary_id | uuid | FK -> boundary.id; the unit boundary used (basis `derived_from_geometry`) |
+| derivation_method | text | reproducible method and parameters, e.g. "ST_Intersects of street geometry and boundary; minimum overlap length 50 m; tool and version" (basis `derived_from_geometry`) |
+| derived_by, reviewed_by | uuid | FK -> user.id; reviewer must differ from the person who derived it |
+| derived_at | timestamptz | |
+| verification_status | enum | section 14 |
+
+Constraints (proposed CHECKs):
+
+- `basis` = `stated_in_source`: `source_document_id` or `evidence_item_id` is not null.
+- `basis` = `derived_from_geometry`: `boundary_id` and `derivation_method` are not null; the street must have a non-null `geom` (which already requires a `street.source_document_id`); the boundary must carry its own source (`boundary.source_document_id` is NOT NULL).
+- A derived mapping is an inference from two source-backed inputs. Its status cannot exceed the weaker input's status, it is tagged as derived in reports, and it is recomputed (new row) when either input changes. It is never created from an approximate geometry without the boundary's `derivation` being shown.
+- Primary key: (`street_id`, `admin_unit_id`, `valid_from`).
 
 ### place (named points: schools, parks, landmarks)
 
@@ -164,12 +188,21 @@ Provenance CHECK: `is_official` = false OR `source_document_id` or `evidence_ite
 | Column | Type | Key / notes |
 | --- | --- | --- |
 | id | uuid | PK |
-| name | text | official name |
+| name | text | official name as printed (for a candidate: the name as found) |
+| is_official | boolean | true = identity asserted from a preserved source; false = **internal candidate** (a research lead, unverified, not source-backed) |
+| source_document_id | uuid | FK -> source_document.id; document establishing the authority's name and existence |
+| evidence_item_id | uuid | FK -> evidence_item.id; optional alternative |
 | parent_authority_id | uuid | FK -> authority.id; nullable |
+| parent_source_document_id | uuid | FK -> source_document.id; document establishing the parent relationship |
+| parent_evidence_item_id | uuid | FK -> evidence_item.id; optional alternative |
 | website_url | text | |
 | rti_info | text | |
 | grievance_info | text | |
 | valid_from, valid_to | date | |
+
+Provenance CHECKs: `is_official` = false OR `source_document_id` or `evidence_item_id` is not null; `parent_authority_id` is null OR `is_official` = false OR `parent_source_document_id` or `parent_evidence_item_id` is not null. Trigger rules: an official authority's parent must also be official; `authority_responsibility.authority_id` and `place.owner_authority_id` must reference an authority with `is_official` = true.
+
+**Candidates versus source-backed records.** An authority discovered during research starts as `is_official` = false (a candidate). Candidates need no source, are excluded from routing, responsibility mappings and public output, and are visibly different in every query (the flag is part of the row, not a separate status). Promotion to `is_official` = true is allowed only once a source document is attached, and is a `verification_event`. This mirrors the register in `DEPARTMENT_DIRECTORY.md`.
 
 ### authority_responsibility (versioned; never assumed from category)
 
@@ -194,11 +227,14 @@ Index: (`admin_unit_id`, `issue_category_id`, `valid_from`).
 | --- | --- | --- |
 | id | uuid | PK |
 | source_code | text | e.g. `SRC-002`, unique |
-| organisation_authority_id | uuid | FK -> authority.id |
+| publisher_name | text | publisher as printed on the site or document; always present |
+| organisation_authority_id | uuid | FK -> authority.id; **nullable**, linked after the authority is registered (see bootstrap below) |
 | name, url | text | |
 | data_type, access_method, licence_note | text | |
 | last_checked | date | |
 | retrieval_state | enum | `identified`, `reachable`, `retrieved`, `not_retrievable` |
+
+**Registration order (no circular dependency).** `source` and `source_document` do not require an `authority` row; they carry the publisher as text. The order is: (1) insert `source` with `publisher_name` and no authority link; (2) insert `source_document`, which preserves the original with hash and URL; (3) insert `authority` with `is_official` = true, referencing that document; (4) set `source.organisation_authority_id` (an audited update, the only mutable link on `source`). The same document may establish both the publisher and the authority. A source is a registry entry for where data comes from; it is not itself an official assertion.
 
 ### source_document (preserved original)
 
@@ -317,9 +353,9 @@ Index: (`entity_type`, `entity_id`, `occurred_at`).
 
 - admin_unit 1-N admin_unit_relation (as parent and as child); admin_unit 1-N boundary; admin_unit 1-N enumeration_block; admin_unit 1-N admin_unit_name; admin_unit N-1 source_document.
 - complaint N-1 admin_unit (set by a human or an approved rule); complaint N-1 reporter_profile (restricted, section 18).
-- street N-M admin_unit (street_admin_unit); place N-1 admin_unit; place N-1 authority (owner, evidenced).
-- authority 1-N authority (parent); authority 1-N authority_responsibility; authority_responsibility N-1 issue_category, admin_unit, evidence_item, and optionally N-1 place and street.
-- source 1-N source_document; source_document 1-N evidence_item; source_document 1-N boundary / enumeration_block / admin_unit_relation.
+- street N-M admin_unit (street_admin_unit, each row source-backed or derived from a street geometry and a boundary: street_admin_unit N-1 source_document / evidence_item / boundary); place N-1 admin_unit; place N-1 authority (owner, evidenced, authority must be official).
+- authority 1-N authority (parent, with `parent_source_document_id` or `parent_evidence_item_id`); authority N-1 source_document / evidence_item (identity); source N-1 authority (nullable, linked after registration); authority 1-N authority_responsibility; authority_responsibility N-1 issue_category, admin_unit, evidence_item, and optionally N-1 place and street.
+- source 1-N source_document; source_document 1-N evidence_item; source_document 1-N admin_unit / admin_unit_relation / admin_unit_name / boundary / enumeration_block / street / street_admin_unit / place / authority (each by its provenance column; evidence_item may stand in where the matrix in section 16 allows).
 - complaint N-1 issue_category; complaint N-1 issue; complaint N-M evidence_item; issue 1-N investigation; investigation 1-N field_inspection; investigation N-M claim.
 - claim N-M evidence_item (claim_evidence); verification_event N-1 any verifiable entity.
 
@@ -331,25 +367,29 @@ Consistency rules (proposed CHECKs on `evidence_item`): `corroborated` requires 
 
 ## 15. Historical versioning
 
-Temporal validity (`valid_from`, `valid_to`) is used on `admin_unit`, `boundary`, `authority`, `authority_responsibility` and relations. Rows are not updated to reflect change; a new row is inserted and the old row's `valid_to` is closed in the same transaction. Queries ask "as of date". Pre-2022 MCD wards (for example "Anand Parvat") are recorded as former units, linked by `supersedes` or `alias_of`.
+Temporal validity (`valid_from`, `valid_to`) is used on `admin_unit`, `boundary`, `authority`, `authority_responsibility`, `street`, `street_admin_unit`, place ownership and relations. Rows are not updated to reflect change; a new row is inserted and the old row's `valid_to` is closed in the same transaction. Queries ask "as of date". Pre-2022 MCD wards (for example "Anand Parvat") are recorded as former units, linked by `supersedes` or `alias_of`.
 
 ## 16. Provenance requirements
 
-1. **Official assertions must be traceable.** An *official assertion* is any row that states a fact attributed to law, a government body or an official record: an official administrative unit, a relation between units (except `alias_of`), a boundary, an enumeration block, a street, an official place and its ownership, an official or former name, and an authority responsibility. Each must reference a preserved `source_document` or an `evidence_item` that itself resolves to a source document or field inspection. Enforcement is by NOT NULL or CHECK constraints, as listed in this section.
+1. **Official assertions must be traceable.** An *official assertion* is any row that states a fact attributed to law, a government body or an official record: an official administrative unit, a relation between units (including `alias_of`), a boundary, an enumeration block, a street, a street-to-unit mapping, an official place and its ownership, an official or former name, an official authority and its parent relationship, and an authority responsibility. Each must reference a preserved `source_document` or an `evidence_item` that itself resolves to a source document or field inspection. Enforcement is by NOT NULL or CHECK constraints, as listed in this section.
 2. **Traceable does not mean verified.** Provenance records where a fact came from. Its `verification_status` says how far humans have checked it.
-3. **No invented records.** A row for an official unit, relation, boundary, street, place or responsibility is not created until its source exists. Placeholders with null provenance are rejected, not tolerated.
+3. **No invented records.** A row for an official unit, relation, boundary, street, place or responsibility is not created until its source exists. Placeholders with null provenance are rejected, not tolerated. The one sanctioned unsourced form of an authority is an internal candidate (`is_official` = false), which is never used in routing or public output.
 4. **Internal system records need no source.** Users, roles, audit and verification events, complaints and their reporter-supplied text, drafts, internal groupings (`is_official` = false) and unofficial landmarks are not official assertions.
 
 | Table | Provenance columns | Rule |
 | --- | --- | --- |
 | admin_unit | `source_document_id`, `evidence_item_id` | One required when `is_official` |
-| admin_unit_relation | `source_document_id`, `evidence_item_id` | One required, except `alias_of` |
+| admin_unit_relation | `source_document_id`, `evidence_item_id` | One required for every relation type, including `alias_of` |
 | admin_unit_name | `source_document_id` | Required for `official` and `former` names |
 | boundary | `source_document_id` | NOT NULL, including approximate or digitised boundaries |
 | enumeration_block | `source_document_id` | NOT NULL |
 | street | `source_document_id` | NOT NULL |
+| street_admin_unit | `source_document_id`, `evidence_item_id`; or `boundary_id` + `derivation_method` | `stated_in_source`: one source reference required. `derived_from_geometry`: boundary, method and a street geometry required; reviewer differs from deriver |
+| authority | `source_document_id`, `evidence_item_id`; `parent_source_document_id`, `parent_evidence_item_id` | Identity source required when `is_official`; parent source required when a parent is set on an official authority; candidates (`is_official` = false) exempt |
 | place | `source_document_id`, `evidence_item_id`; `ownership_source_document_id` | One required when `is_official`; ownership source required when an owner is set |
 | authority_responsibility | `evidence_item_id` | NOT NULL |
+
+Records deliberately **not** in the matrix because they are not official assertions: `source` (a publisher registry entry; it points to preserved documents but asserts nothing official itself), `source_document` (the preserved original, the root of the chain), `evidence_item` (has its own source-or-inspection CHECK), `complaint` and its reporter-supplied text, `complaint.admin_unit_id` and `issue.primary_admin_unit_id` (internal assignments recorded with `assignment_basis`), `place` rows with `is_official` = false, `admin_unit` rows with `is_official` = false, colloquial `admin_unit_name` rows, `claim`, `investigation`, `field_inspection`, `verification_event`, `audit_log`, `reporter_profile`.
 
 Every `evidence_item` has a source document or field inspection (section 12), so the chain from any official assertion ends in a preserved original or an inspection record.
 5. Machine-extracted rows are tagged and cannot hold a `verified_*` status without a `verification_event` by a human.
