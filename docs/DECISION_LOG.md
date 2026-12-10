@@ -7,13 +7,27 @@ Decisions are recorded here. Only the project owner and architecture lead approv
 | ID | Date | Decision | Source |
 | --- | --- | --- | --- |
 | D-001 | 2026-12-11 | Initial pilot: Shastri Nagar, Delhi, MCD Ward 70, subject to boundary verification (Q-001). | TSS-001 assignment |
-| D-002 | 2026-12-11 | Initial frontend direction: React, TypeScript, Vite. | TSS-001 assignment |
+| D-002 | 2026-12-11 | Initial frontend direction: React, TypeScript, Vite. **Superseded by D-010.** | TSS-001 assignment |
 | D-003 | 2026-12-11 | Initial backend direction: Python, FastAPI, Pydantic. | TSS-001 assignment |
 | D-004 | 2026-12-11 | Initial data direction: PostgreSQL, PostGIS, pgvector when required. | TSS-001 assignment |
-| D-005 | 2026-12-11 | AI: LLM-agnostic; LangGraph for future orchestration; source-grounded retrieval; structured agent communication. | TSS-001 assignment |
-| D-006 | 2026-12-11 | Infrastructure: Docker, GitHub Actions, environment-based configuration, automated testing. | TSS-001 assignment |
+| D-005 | 2026-12-11 | AI: LLM-agnostic; LangGraph for future orchestration; source-grounded retrieval; structured agent communication. **Amended by D-013** (AI optional, no required commercial LLM; LangGraph to be re-evaluated). | TSS-001 assignment |
+| D-006 | 2026-12-11 | Infrastructure: Docker, GitHub Actions, environment-based configuration, automated testing. **Amended by D-012** (single VPS; Docker optional; GitHub Actions development-only). | TSS-001 assignment |
 | D-007 | 2026-12-11 | Architecture style: modular monolith (as listed in the assignment's ARCHITECTURE.md scope). | TSS-001 assignment |
 | D-008 | 2026-12-11 | Work on feature branches; no direct pushes to `main`; changes land via pull request. | TSS-001 assignment |
+
+## Decisions from the owner's cost rule (2026-12-11)
+
+Source for all rows: project owner directive "TSS Project Rule: Zero Paid API and SaaS Dependency", 2026-12-11. Recorded by engineering; the architecture lead should review.
+
+| ID | Decision |
+| --- | --- |
+| D-009 | **Zero paid API and SaaS dependency (permanent, absolute).** The application must **never** use paid API keys, commercial LLM APIs, metered AI services or paid SaaS integrations, **not even as optional adapters**. The owner's rule is absolute and permanent. An exception exists only if the project owner explicitly changes this rule by recording a new decision in this log; engineering and reviewers cannot grant one. Optional adapters are allowed only if they are local or self-hosted, or genuinely free, and only if they cannot silently incur charges (no payment method attached, no usage-based or overage billing path, no key tied to a billable account). The application must work without any adapter. No free trial, free tier or free quota is assumed permanent. A violation fails architecture review. The only planned production cash cost is the owner's hosting plan. Claude Pro is a manual development tool, not an application dependency. |
+| D-010 | **Frontend: Vue 3, TypeScript, Vite, Vuetify, Pinia, Vue Router; Leaflet for map rendering** (tile provider separately evaluated). Supersedes D-002. |
+| D-011 | **Backend and data:** Python, FastAPI, Pydantic, SQLAlchemy, Alembic; PostgreSQL and PostGIS (pgvector only if required); pypdf, pdfplumber, Tesseract; GeoPandas, Shapely; Python HTTP clients, Scrapy, Playwright when necessary; pytest, Vitest, Playwright, Ruff, ESLint. Extends D-003 and D-004. |
+| D-012 | **Hosting:** single VPS with Nginx or Caddy, same-host FastAPI and PostgreSQL/PostGIS, local disk for documents, local logs, scheduled local backups, Let's Encrypt. No managed cloud database, paid object storage, hosted monitoring or hosted queue. Amends D-006. |
+| D-013 | **AI:** no LLM integration in TSS-003. Future AI sits behind a provider-independent interface, is optional, local/self-hosted only (never a commercial or metered AI service, even as an adapter), and needs no production API key. Local inference (Ollama or another open-source runtime) is investigated only after actual VPS RAM, CPU and GPU are known. Claude Pro is a manual development aid, not an application API. Amends D-005. |
+| D-014 | **Scraping:** official downloads, public datasets, official APIs and manual uploads first. Automation must follow each source's terms, licence and law. No paid proxies, CAPTCHA solvers or scraping platforms, and no bypassing of protections. |
+| D-015 | **Dependency control:** `DEPENDENCY_REGISTER.md` records name, purpose, licence, self-hosting, key requirement, cost and privacy for every dependency and external service. TSS-003 must build and run locally from open-source dependencies without paid credentials. |
 
 ## Unresolved questions (need project-owner / architecture-lead decision)
 
@@ -29,8 +43,8 @@ Decisions are recorded here. Only the project owner and architecture lead approv
 | Q-008 | Python/Node version targets, package managers and linters. |
 | Q-009 | Git branching model beyond feature branches; required reviewers / CODEOWNERS handles. |
 | Q-010 | Evidence classification scheme in `DATA_GOVERNANCE.md` (A-F is a proposal). |
-| Q-011 | LLM provider(s) and data-handling terms. |
-| Q-012 | Task queue and object storage choices. |
+| Q-011 | ~~LLM provider(s) and data-handling terms~~ **Closed by D-009 and D-013:** no commercial LLM API or metered AI service is used, not even as an optional adapter. Nothing remains to decide about providers. Only local inference stays open: feasibility on the VPS (Q-030) and the licence terms of any local model. A commercial provider could be considered again only if the owner explicitly changes D-009. |
+| Q-012 | ~~Task queue and object storage choices~~ Narrowed by D-012: no hosted queue or paid object storage. Remaining: see Q-028. |
 
 ## Research findings recorded in TSS-002 (not decisions)
 
@@ -60,4 +74,11 @@ These are findings from official sources, pending human second review. They do n
 | Q-022 | Parallel units (assembly constituency, police district) in one table or separate tables. |
 | Q-023 | Polymorphic references versus per-entity link tables. |
 | Q-025 | Proposal to separate private reporter information from public complaint content (`reporter_profile`, visibility and redacted fields; `DATABASE_SCHEMA.md` section 18). Approve, change or reject. |
+| Q-026 | Map tile provider for Leaflet that costs nothing and respects the provider's usage terms (options include self-hosted tiles or serving static official ward maps). Undecided; no tile provider is approved. |
+| Q-027 | Nginx or Caddy. |
+| Q-028 | Background job approach without a hosted queue (PostgreSQL-backed jobs or a local scheduler). |
+| Q-029 | Off-host backup solution. It must be genuinely free or self-hosted; paid backup services, including hosting add-ons, are excluded (D-009). |
+| Q-030 | VPS specification (RAM, CPU, GPU, disk): needed before judging local model inference. |
+| Q-031 | Whether LangGraph is still wanted at the agent phase, and whether its tracing features stay disabled. |
+| Q-032 | Whether continued use of GitHub Actions is acceptable given its free allowance is not guaranteed (checks also run locally). |
 | Q-024 | Resolved: TSS-001 (PR #1) was merged into `main`; PR #2 now targets `main`. Q-024 can be closed on owner confirmation. |

@@ -25,3 +25,7 @@
 - Phase 2 (jurisdiction and data model) now has concrete preconditions from the research: obtain the Ward 70 map and enumeration-block extents (GAP-001, GAP-003), resolve what "Shastri Nagar" means for the pilot (Q-014), and decide how geometry is created and reviewed (Q-013).
 - Days 0-15 of the 90-day plan should also include human second review of the TSS-002 findings and legal review of draft RTI questions (Q-020).
 - No dates have changed; no commitments are implied.
+
+## Update: cost constraint
+
+All phases are bound by the owner's zero-paid-dependency rule (`DECISION_LOG.md` D-009). Phase 5 (agents) is therefore optional-AI work: it starts only after the VPS capacity is known, uses no commercial LLM API or metered AI service (not even optionally), and every earlier phase must work without it. TSS-003 must build and run locally without paid credentials.

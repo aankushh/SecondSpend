@@ -1,0 +1,8 @@
+{
+  "name": "fixture-scoped-paid-npm",
+  "private": true,
+  "dependencies": {
+    "vue": "^3.5.0",
+    "@anthropic-ai/sdk": "^1.0.0"
+  }
+}

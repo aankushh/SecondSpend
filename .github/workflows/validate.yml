@@ -15,6 +15,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check repository structure
         run: bash .github/scripts/check-structure.sh
+      - name: Test the dependency tripwire
+        run: bash tests/dependency-check/run-tests.sh
+      - name: Check dependency manifests for paid-service packages (partial denylist)
+        run: bash .github/scripts/check-dependencies.sh
       - name: Lint Markdown
         uses: DavidAnson/markdownlint-cli2-action@v16
         with:

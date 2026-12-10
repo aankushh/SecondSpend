@@ -11,6 +11,8 @@ required=(
   docs/GEOGRAPHY_AND_JURISDICTION.md docs/DEPARTMENT_DIRECTORY.md
   docs/GOVERNMENT_SOURCE_REGISTER.md docs/CIVIC_ISSUE_TAXONOMY.md
   docs/EVIDENCE_VERIFICATION_MODEL.md docs/RESEARCH_GAP_REGISTER.md
+  docs/DEPENDENCY_REGISTER.md .github/scripts/check-dependencies.sh
+  tests/dependency-check/run-tests.sh
   apps/README.md services/README.md agents/README.md packages/README.md
   infrastructure/docker/README.md infrastructure/database/README.md
   infrastructure/monitoring/README.md tests/README.md

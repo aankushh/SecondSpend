@@ -1,0 +1,12 @@
+[project]
+name = "fixture-clean"
+version = "0.0.0"
+dependencies = [
+  "fastapi>=0.100",
+  "pydantic>=2",
+  "pydantic-settings>=2",
+  "sqlalchemy>=2",
+  "psycopg[binary]>=3",
+  "shapely>=2",
+  "pypdf>=4",
+]

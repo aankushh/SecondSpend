@@ -23,7 +23,7 @@ See `ROADMAP.md`.
 
 ## Milestone: TSS-002 Shastri Nagar Civic Data Foundation
 
-**State:** Research and documentation drafted; **pending owner review and approval** (PR #2, branch `feature/TSS-002-civic-data-foundation`, targeting `main`). Not merged.
+**State:** Merged into `main` (PR #2, merge commit e7d8533). The research content remains a **draft pending owner review**; human second review of research facts is still **pending**.
 
 | Item | Status |
 | --- | --- |
@@ -39,3 +39,15 @@ See `ROADMAP.md`.
 | Research accuracy review (post-review corrections) | Done; corrections are listed in `GEOGRAPHY_AND_JURISDICTION.md` section 8 |
 
 Not done in TSS-002 by design: code, migrations, scraping, agents, complaints, budgets, tenders, RTI submission, contact with officials.
+
+## Milestone: TSS-003 (planned) and the zero-cost architecture rules
+
+**State:** The owner's *Zero Paid API and SaaS Dependency* rule was recorded as D-009 to D-015 and the architecture documents were revised (branch `feature/TSS-003-zero-cost-architecture`, documentation only).
+
+| Item | Status |
+| --- | --- |
+| Dependency register | Drafted (`DEPENDENCY_REGISTER.md`); licences of npm and PyPI packages checked against registry metadata on 2026-12-11; non-package software licences are "expected" and must be checked at adoption |
+| Architecture and decision log updated to the Vue-based stack, single-VPS hosting, optional-AI policy | Drafted, pending architecture review |
+| Dependency tripwire check in CI | Added (denylist of known paid-service packages in manifests; not a full review) |
+| TSS-003 implementation | **Not started.** No frontend, backend, migrations or LLM integration exists |
+| TSS-003 acceptance criterion | Must build and run locally from open-source dependencies without paid API credentials |
