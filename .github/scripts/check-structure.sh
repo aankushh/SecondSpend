@@ -16,13 +16,16 @@ required=(
   apps/README.md services/README.md agents/README.md packages/README.md
   infrastructure/docker/README.md infrastructure/database/README.md
   infrastructure/monitoring/README.md tests/README.md
+  apps/web/README.md apps/web/package.json apps/web/package-lock.json apps/web/src/main.ts
+  services/api/README.md services/api/pyproject.toml services/api/uv.lock services/api/app/main.py
+  infrastructure/docker/compose.yaml infrastructure/docker/.env.example infrastructure/database/init/01-postgis.sql
   .github/workflows
 )
 for p in "${required[@]}"; do
   if [ ! -e "$p" ]; then echo "MISSING: $p"; missing=1; fi
 done
 # Guard against committed secrets-style files.
-if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '^\.env\.example$' | grep -q .; then
+if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' | grep -q .; then
   echo "ERROR: a .env file is tracked"; missing=1
 fi
 [ "$missing" -eq 0 ] && echo "Repository structure OK"

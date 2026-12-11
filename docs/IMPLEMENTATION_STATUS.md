@@ -1,6 +1,6 @@
 # Implementation Status
 
-Last updated: 2026-12-11 (TSS-002)
+Last updated: 2026-12-11 (TSS-003 application foundation, pending review)
 
 ## Milestone: TSS-001 Project Foundation
 
@@ -40,14 +40,44 @@ See `ROADMAP.md`.
 
 Not done in TSS-002 by design: code, migrations, scraping, agents, complaints, budgets, tenders, RTI submission, contact with officials.
 
-## Milestone: TSS-003 (planned) and the zero-cost architecture rules
+## Milestone: TSS-003 zero-cost architecture rules
 
-**State:** The owner's *Zero Paid API and SaaS Dependency* rule was recorded as D-009 to D-015 and the architecture documents were revised (branch `feature/TSS-003-zero-cost-architecture`, documentation only).
+**State:** Completed and merged into `main` (PR #3). Documentation and CI only: the owner's *Zero Paid API and SaaS Dependency* rule (D-009 to D-015), `DEPENDENCY_REGISTER.md` and a partial-denylist dependency tripwire with its own tests.
+
+## Milestone: TSS-003 application foundation
+
+**State:** Implemented on branch `feature/TSS-003-application-foundation`; PR open, **not merged**. It is an engineering foundation, not a civic platform release.
+
+### Implemented
 
 | Item | Status |
 | --- | --- |
-| Dependency register | Drafted (`DEPENDENCY_REGISTER.md`); licences of npm and PyPI packages checked against registry metadata on 2026-12-11; non-package software licences are "expected" and must be checked at adoption |
-| Architecture and decision log updated to the Vue-based stack, single-VPS hosting, optional-AI policy | Drafted, pending architecture review |
-| Dependency tripwire check in CI | Added (denylist of known paid-service packages in manifests; not a full review) |
-| TSS-003 implementation | **Not started.** No frontend, backend, migrations or LLM integration exists |
-| TSS-003 acceptance criterion | Must build and run locally from open-source dependencies without paid API credentials |
+| FastAPI app (`services/api`): settings, request ID, error envelope, CORS, OpenAPI | Done |
+| `GET /api/v1/health/live` (no database dependency) | Done |
+| `GET /api/v1/health/ready` (real `SELECT 1` and `PostGIS_Version()` queries; 503 when unhealthy) | Done |
+| SQLAlchemy engine management; Alembic configured with **no revisions** | Done |
+| PostgreSQL 16 + PostGIS via local Docker image, persistent volume, health checks | Done |
+| Vue 3 dashboard shell (Vuetify, Pinia, Vue Router, strict TypeScript) | Done |
+| Overview page shows real API, database and PostGIS status | Done |
+| Seven module pages as honest "Not implemented yet" placeholders | Done |
+| Backend tests (pytest), frontend component tests (Vitest), Playwright end-to-end tests | Done; results in the PR |
+| CI: repository, dependency tripwire, backend, frontend and integration jobs | Done |
+| Dependency register entries for everything installed | Done; licences verified against upstream licence files where marked |
+| Node 26 LTS evaluated and adopted for Docker, CI and `engines` | Done; full frontend toolchain passed on Node 26.15 |
+| Production-safe structured logging (request ID and exception type only; tracebacks local opt-in) with tests | Done |
+| Known dev-only `npm audit` findings and psycopg LGPL disclosure | Documented (register 3a, Q-034, Q-035); no downgrade applied |
+
+### Not implemented (by design)
+
+Authentication and user management, complaints, jurisdiction or Ward 70 data, department routing, scraping, budgets, tenders, expenditure, RTI submission, AI agents or any LLM integration, production deployment, reverse proxy, and **any civic database table or migration**. `DATABASE_SCHEMA.md` is still an unapproved conceptual proposal.
+
+### Proposed, awaiting architecture review
+
+D-016 (toolchain versions incl. Node 26, answers Q-008), D-017 (API foundation conventions), D-018 (local development stack); open questions Q-033 (TypeScript 7), Q-034 (psycopg LGPL), Q-035 (dev-only npm audit findings).
+
+### Known limitations
+
+- Local development only. No production image, TLS, reverse proxy or hosting choice.
+- The dev web server and API run with auto-reload and are not hardened.
+- The PostGIS image is built from the Debian package because the community image has no arm64 build.
+- `alembic upgrade head` creates an empty `alembic_version` table; no application table exists.

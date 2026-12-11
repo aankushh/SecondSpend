@@ -1,0 +1,72 @@
+# Local development stack: PostgreSQL/PostGIS + FastAPI + Vue dev server.
+# Run from the repository root:
+#   cp infrastructure/docker/.env.example infrastructure/docker/.env   (then edit the password)
+#   docker compose -f infrastructure/docker/compose.yaml --env-file infrastructure/docker/.env up --build
+# No production deployment, reverse proxy or paid service is configured here.
+name: second-spend
+
+services:
+  db:
+    build: ./postgis
+    environment:
+      POSTGRES_DB: ${SS_DB_NAME:-secondspend}
+      POSTGRES_USER: ${SS_DB_USER:-secondspend}
+      POSTGRES_PASSWORD: ${SS_DB_PASSWORD:?Set SS_DB_PASSWORD in infrastructure/docker/.env}
+    ports:
+      - "127.0.0.1:${SS_DB_HOST_PORT:-55432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ../database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  api:
+    build: ../../services/api
+    environment:
+      SS_ENV: local
+      SS_LOG_FORMAT: text
+      SS_LOG_DIAGNOSTICS: ${SS_LOG_DIAGNOSTICS:-false}
+      SS_DB_HOST: db
+      SS_DB_PORT: "5432"
+      SS_DB_NAME: ${SS_DB_NAME:-secondspend}
+      SS_DB_USER: ${SS_DB_USER:-secondspend}
+      SS_DB_PASSWORD: ${SS_DB_PASSWORD:?Set SS_DB_PASSWORD in infrastructure/docker/.env}
+      SS_API_CORS_ORIGINS: http://localhost:${SS_WEB_HOST_PORT:-5173},http://127.0.0.1:${SS_WEB_HOST_PORT:-5173}
+    ports:
+      - "127.0.0.1:${SS_API_HOST_PORT:-8000}:8000"
+    volumes:
+      - ../../services/api/app:/app/app:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health/live', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  web:
+    build: ../../apps/web
+    environment:
+      VITE_API_BASE_URL: http://127.0.0.1:${SS_API_HOST_PORT:-8000}
+    ports:
+      - "127.0.0.1:${SS_WEB_HOST_PORT:-5173}:5173"
+    volumes:
+      - ../../apps/web/src:/app/src:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  db-data:

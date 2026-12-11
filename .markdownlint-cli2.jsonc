@@ -1,0 +1,4 @@
+{
+  // Rules stay in .markdownlint.json. This file only excludes installed third-party packages.
+  "ignores": ["**/node_modules/**", "**/.venv/**"]
+}

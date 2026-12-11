@@ -2,7 +2,7 @@
 
 Reserved for cross-cutting tests (integration, end-to-end, contract). Unit tests live beside the code they test.
 
-> **Status:** Application unit, integration and end-to-end tests **do not exist yet**, because there is no application code (see [IMPLEMENTATION_STATUS](../docs/IMPLEMENTATION_STATUS.md)). The only tests that exist are the **dependency-tripwire tests** described below, which are implemented and run in CI.
+> **Status:** This directory holds only the **dependency-tripwire tests** below. Application tests live beside the code: backend unit and integration tests in `services/api/tests` (pytest), frontend component tests next to the components in `apps/web/src` (Vitest), and end-to-end tests in `apps/web/e2e` (Playwright). Cross-cutting contract tests do not exist yet (see [IMPLEMENTATION_STATUS](../docs/IMPLEMENTATION_STATUS.md)).
 
 ## Dependency tripwire tests
 

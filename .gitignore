@@ -37,3 +37,9 @@ coverage/
 *.sqlite
 *.dump
 *.sql.gz
+
+# Test and tool output
+test-results/
+playwright-report/
+.pytest_cache/
+.ruff_cache/

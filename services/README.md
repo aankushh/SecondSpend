@@ -1,5 +1,9 @@
 # services/
 
-Reserved for backend services (for example the Python/FastAPI modular monolith). Each service will live in its own subdirectory.
+Backend services. The project is a modular monolith, so there is one service.
 
-> **Status:** Placeholder. Nothing is implemented here yet (see [IMPLEMENTATION_STATUS](../docs/IMPLEMENTATION_STATUS.md)).
+| Service | Status |
+| --- | --- |
+| [`api/`](api/README.md) | FastAPI application foundation (TSS-003): health endpoints only |
+
+> **Status:** Foundation implemented in TSS-003. No domain endpoints, tables or migrations exist (see [IMPLEMENTATION_STATUS](../docs/IMPLEMENTATION_STATUS.md)).
