@@ -133,9 +133,9 @@ Whether an MCD-only colony lies inside the SEC enumeration blocks is **unresolve
 1. ~~Obtain the Ward 70 map~~ Done in TSS-004A for reading only (hash recorded); reuse needs written permission (section 11).
 2. ~~Obtain Annexure-3 for EB extents~~ Done for AC 19 (`WARD_70_EB_REGISTER.md`); human second review of the transcription is still required.
 3. Decide how boundary geometry will be created (digitising official maps is an interpretation step requiring review; Q-013).
-4. Ask the owner what area "Shastri Nagar" should mean for the pilot (Ward 70 as an administrative unit, or the colloquial locality) (Q-014).
+4. Ask the owner what area "Shastri Nagar" should mean for the pilot (Ward 70 as an administrative unit, or the colloquial locality) (Q-014). **Done: owner chose Ward 70 (D-019).**
 
-## 10. TSS-004A: pilot scope recommendation (recommendation only, not a decision)
+## 10. TSS-004A: pilot scope (recommended, then approved by the owner as D-019)
 
 **Recommendation to the architect and owner:** define the pilot area as the **official MCD Ward 70 (Shastri Nagar) administrative unit under the 2022 delimitation**, documented through its 19 SEC locality rows and enumeration-block (EB) list (`WARD_70_EB_REGISTER.md`), rather than the colloquial locality "Shastri Nagar".
 
@@ -148,7 +148,7 @@ Reasons: it is the only definition with an official identifier (ward number 70, 
 - Records with an uncertain or out-of-scope result are **preserved** with an explicit scope status (for example `in_scope_confirmed`, `scope_uncertain`, `outside_ward_70`); no grievance is discarded solely because boundary matching is unknown.
 - The EB extents are census descriptions of 2011 enumeration areas. Matching a house number to an EB extent is a human-reviewed interpretation, not an automated routing rule.
 
-**Open and not closed by this milestone:** Q-001 (boundary verification process: map found but restricted), Q-013 (how geometry may be created: blocked on permission), **Q-014** (what "Shastri Nagar" means for the pilot: needs the owner's explicit approval; this recommendation does not close it), Q-021 (SRID). No product, database or routing behaviour changes.
+**Status:** the owner approved this scope as D-019, which answers Q-014. **Still open:** Q-001 (boundary verification process: map found but restricted), Q-013 (how geometry may be created: blocked on permission) and Q-021 (SRID). No product, database or routing behaviour changes.
 
 ## 11. DRAFT permission and data request (for owner review only - NOT SENT)
 

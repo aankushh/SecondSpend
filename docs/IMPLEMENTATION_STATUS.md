@@ -98,4 +98,4 @@ Research and evidence milestone. No application code, API, database table, migra
 - All extracted values are machine-transcribed (Annexure-3 by OCR plus page-by-page reading) and **pending human second review**; nothing is `human_verified` or `physically_verified`.
 - No usable boundary polygon: the official map is restricted and **no map PDF, image or derivative is committed or digitised** (G-009 open). Nothing was sent to any authority and no RTI was filed.
 - Annexure-3 pages for census-ward-74 EBs outside Ward 70 were not transcribed.
-- Q-001, Q-013, Q-014 and Q-021 remain open; the pilot-scope text is a recommendation, not a decision.
+- Q-001, Q-013 and Q-021 remain open. The owner approved the Ward 70 pilot scope as D-019 (answers Q-014).

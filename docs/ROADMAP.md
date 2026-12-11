@@ -33,4 +33,4 @@ All phases are bound by the owner's zero-paid-dependency rule (`DECISION_LOG.md`
 ## Update after TSS-004A
 
 - The Ward 70 map was found and read, but is restricted for reuse. Location-based features remain blocked on written permission or published reuse terms (GAP-001, draft request unsent in `GEOGRAPHY_AND_JURISDICTION.md` section 11). The textual EB register (`WARD_70_EB_REGISTER.md`) can support non-geometric scoping in the meantime, after human second review.
-- The pilot-scope recommendation (official Ward 70 unit) awaits the owner's decision on Q-014. No dates or commitments change.
+- The pilot-scope recommendation (official Ward 70 unit) was approved by the owner (D-019, answering Q-014). No dates or commitments change.
