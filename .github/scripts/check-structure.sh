@@ -19,6 +19,8 @@ required=(
   apps/web/README.md apps/web/package.json apps/web/package-lock.json apps/web/src/main.ts
   services/api/README.md services/api/pyproject.toml services/api/uv.lock services/api/app/main.py
   infrastructure/docker/compose.yaml infrastructure/docker/.env.example infrastructure/database/init/01-postgis.sql
+  docs/WARD_70_EB_REGISTER.md docs/research-data/ward-70/ward70_locality_rows.csv
+  docs/research-data/ward-70/ward70_eb_crossref.csv .github/scripts/check-ward70-register.py
   .github/workflows
 )
 for p in "${required[@]}"; do
@@ -28,5 +30,10 @@ done
 if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' | grep -q .; then
   echo "ERROR: a .env file is tracked"; missing=1
 fi
+# TSS-004A: restricted government map material must never be committed (SRC-005 restriction notice).
+if git ls-files | grep -iE '\.(pdf|geojson|gpkg|shp|shx|dbf|kml|kmz|png|jpe?g|tif{1,2})$' | grep -iE 'ward|shastri|annexure|delimitation|fdo_final|ac_19' | grep -q .; then
+  echo "ERROR: a ward map/PDF/geodata/image file appears to be tracked (see GOVERNMENT_SOURCE_REGISTER.md section 2b)"; missing=1
+fi
+if [ -x "$(command -v python3)" ]; then python3 .github/scripts/check-ward70-register.py || missing=1; fi
 [ "$missing" -eq 0 ] && echo "Repository structure OK"
 exit "$missing"

@@ -29,3 +29,8 @@
 ## Update: cost constraint
 
 All phases are bound by the owner's zero-paid-dependency rule (`DECISION_LOG.md` D-009). Phase 5 (agents) is therefore optional-AI work: it starts only after the VPS capacity is known, uses no commercial LLM API or metered AI service (not even optionally), and every earlier phase must work without it. The TSS-003 application foundation builds and runs locally without paid credentials (see `IMPLEMENTATION_STATUS.md`).
+
+## Update after TSS-004A
+
+- The Ward 70 map was found and read, but is restricted for reuse. Location-based features remain blocked on written permission or published reuse terms (GAP-001, draft request unsent in `GEOGRAPHY_AND_JURISDICTION.md` section 11). The textual EB register (`WARD_70_EB_REGISTER.md`) can support non-geometric scoping in the meantime, after human second review.
+- The pilot-scope recommendation (official Ward 70 unit) awaits the owner's decision on Q-014. No dates or commitments change.
