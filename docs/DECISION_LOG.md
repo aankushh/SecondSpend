@@ -29,6 +29,16 @@ Source for all rows: project owner directive "TSS Project Rule: Zero Paid API an
 | D-014 | **Scraping:** official downloads, public datasets, official APIs and manual uploads first. Automation must follow each source's terms, licence and law. No paid proxies, CAPTCHA solvers or scraping platforms, and no bypassing of protections. |
 | D-015 | **Dependency control:** `DEPENDENCY_REGISTER.md` records name, purpose, licence, self-hosting, key requirement, cost and privacy for every dependency and external service. TSS-003 must build and run locally from open-source dependencies without paid credentials. |
 
+## Decisions proposed in TSS-003 (application foundation)
+
+Engineering proposals; they stay **proposed** until the architecture lead confirms them. None changes D-009.
+
+| ID | Decision |
+| --- | --- |
+| D-016 | **Toolchain versions (proposed, answers Q-008).** Node.js 24 (LTS, supported to 2028-04) in Docker and CI, with `engines >=22.12` because Vite 8 and Vitest 5 need it; Python 3.12 (security support to 2028-10), pinned `>=3.12,<3.14`; PostgreSQL 16 (supported to 2028-11) with PostGIS 3.x from the Debian package; TypeScript `~6.0` (typescript-eslint supports `<6.1`; TypeScript 7 is not yet supported by the lint toolchain, see Q-033); npm for the frontend; uv for Python with a committed `uv.lock`. Support dates from endoflife.date, read 2026-12-11. Node 26 is the newer LTS and is a candidate once the owner prefers it. |
+| D-017 | **API foundation conventions.** All routes live under `/api/v1`. `GET /health/live` never touches the database. `GET /health/ready` runs `SELECT 1` and `SELECT PostGIS_Version()` and returns 503 with a body naming which check failed (machine reason only, no exception text). Every response carries `X-Request-ID` (a valid incoming one is kept, otherwise a UUID is generated). Errors use the envelope in `API_SPECIFICATION.md` section 5. CORS allows only explicit origins, never `*`, no credentials. The API never creates tables on startup. |
+| D-018 | **Local development stack.** Docker Compose runs PostGIS, API and Vue dev server on `127.0.0.1` only. The database image is built from `postgres:16` plus the Debian `postgresql-16-postgis-3` package because the community `postgis/postgis` image has no arm64 build. Local development only; no production image, reverse proxy or deployment is chosen (D-012 stays open). |
+
 ## Unresolved questions (need project-owner / architecture-lead decision)
 
 | ID | Question |
@@ -40,7 +50,7 @@ Source for all rows: project owner directive "TSS Project Rule: Zero Paid API an
 | Q-005 | Privacy and DPDP Act obligations; whether anonymous complaints are allowed. |
 | Q-006 | Supported languages (English, Hindi, others). |
 | Q-007 | Repository licence and public/private visibility. |
-| Q-008 | Python/Node version targets, package managers and linters. |
+| Q-008 | Python/Node version targets, package managers and linters. **Proposed answer in D-016 (TSS-003); awaiting architecture review.** |
 | Q-009 | Git branching model beyond feature branches; required reviewers / CODEOWNERS handles. |
 | Q-010 | Evidence classification scheme in `DATA_GOVERNANCE.md` (A-F is a proposal). |
 | Q-011 | ~~LLM provider(s) and data-handling terms~~ **Closed by D-009 and D-013:** no commercial LLM API or metered AI service is used, not even as an optional adapter. Nothing remains to decide about providers. Only local inference stays open: feasibility on the VPS (Q-030) and the licence terms of any local model. A commercial provider could be considered again only if the owner explicitly changes D-009. |
@@ -81,4 +91,7 @@ These are findings from official sources, pending human second review. They do n
 | Q-030 | VPS specification (RAM, CPU, GPU, disk): needed before judging local model inference. |
 | Q-031 | Whether LangGraph is still wanted at the agent phase, and whether its tracing features stay disabled. |
 | Q-032 | Whether continued use of GitHub Actions is acceptable given its free allowance is not guaranteed (checks also run locally). |
+| Q-033 | TypeScript 7 (native compiler) is current but the lint toolchain supports only `<6.1`. When should the project move, and is the TypeScript 6 pin acceptable meanwhile (D-016)? |
+| Q-034 | psycopg 3 is LGPL-3.0-only. Is use of the unmodified library acceptable, and what review applies if the application is ever redistributed or the driver is bundled? |
+| Q-035 | Dev-only npm audit findings (moderate, transitive via `@vue/test-utils` > `js-beautify` > `editorconfig`/`glob` > `minimatch`) have no non-breaking fix. Accept for development use, or replace the test utility? |
 | Q-024 | Resolved: TSS-001 (PR #1) was merged into `main`; PR #2 now targets `main`. Q-024 can be closed on owner confirmation. |

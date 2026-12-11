@@ -28,4 +28,4 @@
 
 ## Update: cost constraint
 
-All phases are bound by the owner's zero-paid-dependency rule (`DECISION_LOG.md` D-009). Phase 5 (agents) is therefore optional-AI work: it starts only after the VPS capacity is known, uses no commercial LLM API or metered AI service (not even optionally), and every earlier phase must work without it. TSS-003 must build and run locally without paid credentials.
+All phases are bound by the owner's zero-paid-dependency rule (`DECISION_LOG.md` D-009). Phase 5 (agents) is therefore optional-AI work: it starts only after the VPS capacity is known, uses no commercial LLM API or metered AI service (not even optionally), and every earlier phase must work without it. The TSS-003 application foundation builds and runs locally without paid credentials (see `IMPLEMENTATION_STATUS.md`).

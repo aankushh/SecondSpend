@@ -2,7 +2,7 @@
 
 An AI-assisted civic intelligence and governance platform, in early foundation stage.
 
-> **Project status:** TSS-001 (foundation) and TSS-002 (Shastri Nagar civic data research) are merged. TSS-002's research findings remain **subject to human second review** and are not fully verified. **TSS-003 implementation has not started**; a zero-paid-dependency rule and a revised architecture are documented (see [DEPENDENCY_REGISTER](docs/DEPENDENCY_REGISTER.md)). There is no application, API, database, AI agent, ingested government dataset or filed RTI. Everything described as architecture or capability below is **proposed**, not implemented. The research documents record what official sources say and what remains **unresolved**: Ward 70's boundary geometry, streets and most authority responsibilities are **not** established, and no research fact has yet had human second review. See [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md).
+> **Project status:** TSS-001 (foundation) and TSS-002 (Shastri Nagar civic data research) are merged. TSS-002's research findings remain **subject to human second review** and are not fully verified. The **TSS-003 application foundation** (health endpoints, dashboard shell, local PostGIS stack) is implemented on its own branch and awaiting review; it has no civic functionality. A zero-paid-dependency rule governs everything (see [DEPENDENCY_REGISTER](docs/DEPENDENCY_REGISTER.md)). There is no authentication, domain endpoint, civic database table, AI agent, ingested government dataset or filed RTI. Everything described as architecture or capability below is **proposed**, not implemented. The research documents record what official sources say and what remains **unresolved**: Ward 70's boundary geometry, streets and most authority responsibilities are **not** established, and no research fact has yet had human second review. See [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md).
 
 ## What it is
 
@@ -37,15 +37,26 @@ Modular monolith on a single VPS: Vue 3/TypeScript/Vite/Vuetify frontend; Python
 ## Repository structure
 
 ```text
-apps/            Future user-facing applications
-services/        Future backend services
+apps/            User-facing apps (apps/web: Vue dashboard shell)
+services/        Backend (services/api: FastAPI foundation)
 agents/          Future AI agents
 packages/        Future shared libraries
-infrastructure/  Docker, database and monitoring (placeholders)
+infrastructure/  Local Docker stack and database init (no production setup)
 tests/           Cross-cutting tests
 docs/            Project documentation
 .github/         CI workflows and scripts
 ```
+
+## Run locally
+
+Needs Docker with Compose. From the repository root:
+
+```bash
+cp infrastructure/docker/.env.example infrastructure/docker/.env   # then set SS_DB_PASSWORD
+docker compose -f infrastructure/docker/compose.yaml --env-file infrastructure/docker/.env up --build
+```
+
+Open `http://127.0.0.1:5173`. The Overview page shows real API, PostgreSQL and PostGIS status. Ports, variables, running without Docker and all checks are in [infrastructure/docker](infrastructure/docker/README.md), [apps/web](apps/web/README.md) and [services/api](services/api/README.md). No paid API key or account is needed.
 
 ## Documentation
 

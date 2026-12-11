@@ -51,5 +51,11 @@ A change that alters behaviour, architecture, data or process must update the re
 
 ```bash
 bash .github/scripts/check-structure.sh
+bash tests/dependency-check/run-tests.sh
+bash .github/scripts/check-dependencies.sh
 npx --yes markdownlint-cli2@0.13.0 "**/*.md"
+(cd services/api && uv run ruff check . && uv run ruff format --check . && uv run pytest)
+(cd apps/web && npm ci && npm run lint && npm run typecheck && npm test && npm run build)
 ```
+
+Integration tests and end-to-end tests need the local stack; see `infrastructure/docker/README.md`.

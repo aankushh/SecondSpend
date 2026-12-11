@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status:** Proposed initial direction, supplied by the project owner and **revised on 2026-12-11** to follow the owner's *Zero Paid API and SaaS Dependency* rule (`DECISION_LOG.md` D-009 to D-014). **Nothing in this document is implemented.** Detailed designs are owned by the architecture lead (ChatGPT) and will be recorded in `DECISION_LOG.md` when approved.
+> **Status:** Proposed initial direction, supplied by the project owner and **revised on 2026-12-11** to follow the owner's *Zero Paid API and SaaS Dependency* rule (`DECISION_LOG.md` D-009 to D-014). **Only the TSS-003 application foundation is implemented (section 6a); everything else in this document is proposed.** Detailed designs are owned by the architecture lead (ChatGPT) and will be recorded in `DECISION_LOG.md` when approved.
 
 ## 0. Cost constraint (permanent)
 
@@ -26,7 +26,7 @@ A single deployable backend organised into well-bounded modules (jurisdiction, g
 | AI | Optional and provider-independent; no LLM integration planned for TSS-003; local open-source inference investigated later; source-grounded retrieval; structured agent messages; LangGraph to be re-evaluated at the agent phase |
 | Infrastructure | Single VPS; Nginx or Caddy; Let's Encrypt; environment-based configuration; automated tests. Docker Engine optional; GitHub Actions for development checks only |
 
-This list supersedes the original React-based list (D-002 amended). It is a proposal for the architecture review. No dependency from it is installed yet. Licences, costs and privacy notes are in `DEPENDENCY_REGISTER.md`.
+This list supersedes the original React-based list (D-002 amended). It is a proposal for the architecture review. The TSS-003 foundation installs the subset marked in `DEPENDENCY_REGISTER.md`. Licences, costs and privacy notes are in `DEPENDENCY_REGISTER.md`.
 
 ## 2a. Hosting model (single VPS)
 
@@ -65,6 +65,17 @@ An orchestrator coordinates specialised agents via structured messages, with hum
 ## 6. Cross-cutting concerns
 
 Security (`SECURITY.md`), data governance (`DATA_GOVERNANCE.md`), audit history (`DATABASE_SCHEMA.md`), legal review (`LEGAL_FRAMEWORK.md`).
+
+## 6a. Implemented in TSS-003: application foundation
+
+```text
+Browser -> Vue 3 dev server (apps/web) --HTTP /api/v1--> FastAPI (services/api) --psycopg 3--> PostgreSQL + PostGIS
+```
+
+- `apps/web`: Vue 3, strict TypeScript, Vite, Vuetify, Pinia (one small connectivity store), Vue Router; API access only through `src/services/api`; shared loading, error and empty-state components; eight module pages, seven of them honest "Not implemented yet" placeholders; the Overview page shows real API, database and PostGIS status.
+- `services/api`: `app/main.py` application factory, `core` (settings, errors, request ID), `db` (engine, probes, empty declarative base), `api/v1` (health routes), `modules` (empty), Alembic configured with no revisions.
+- `infrastructure/docker/compose.yaml` runs the three parts locally; `infrastructure/database/init` enables PostGIS on first start.
+- Not implemented: authentication, domain endpoints, domain tables, AI, scraping, production deployment, reverse proxy. `DATABASE_SCHEMA.md` remains an unapproved conceptual proposal.
 
 ## 7. Open architecture questions
 

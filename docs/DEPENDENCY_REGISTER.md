@@ -1,6 +1,6 @@
 # Dependency and External Service Register
 
-> **Status:** Proposal register under the owner's **Zero Paid API and SaaS Dependency** rule (`DECISION_LOG.md` D-009). **Nothing in this register is installed.** No manifest (`package.json`, `pyproject.toml`) exists yet. Every new dependency or external service must be added here in the same pull request that introduces it.
+> **Status:** Proposal register under the owner's **Zero Paid API and SaaS Dependency** rule (`DECISION_LOG.md` D-009). **The packages marked "TSS-003" below are installed** in `apps/web` and `services/api` (versions pinned in `package-lock.json` and `uv.lock`); everything else is still proposed. Every new dependency or external service must be added here in the same pull request that introduces it.
 
 ## 1. The rule (summary)
 
@@ -36,7 +36,7 @@ These are costs of the machine the application runs on. They are not application
 
 | Field | Meaning |
 | --- | --- |
-| Licence | Licence identifier. "Verified (licence file)" = read from the project's own licence file on 2026-12-11. "Checked" = read from package registry metadata on 2026-12-11 (not the licence file). "Expected" = recalled, **must be checked against the project's own licence file before adoption** |
+| Licence | Licence identifier. "Verified (licence file)" = read from the project's own licence file on 2026-12-11. "Checked" = read from package registry metadata on 2026-12-11 (not the licence file). "Verified (licence file)" also applies to TSS-003 packages whose upstream licence file was read on 2026-12-11. "Expected" = recalled, **must be checked against the project's own licence file before adoption** |
 | Self-host | Can run on the project's own host without a vendor account |
 | API key | Whether a key or account is needed |
 | Cost | Recurring or usage-based cost |
@@ -54,6 +54,13 @@ These are costs of the machine the application runs on. They are not application
 | Pinia | State management | MIT (checked) | Yes | No | None | None | Mandatory |
 | Vue Router | Routing | MIT (checked) | Yes | No | None | None | Mandatory |
 | Leaflet | Map rendering only | BSD-2-Clause (checked) | Yes | No (library) | None for the library | Map **tiles** are a separate dependency; a tile request reveals user IP and viewed area to the tile host | Mandatory (library) |
+| @mdi/font (TSS-003) | Icon font, bundled locally (no CDN) | Apache-2.0 for the icons, per the Pictogrammers Free License file (verified, licence file in `Templarian/MaterialDesign-Webfont`; npm metadata agrees) | Yes | No | None | None; served from the app itself | Mandatory |
+| vue-router, pinia, vue, vuetify (TSS-003) | Installed at the versions in `apps/web/package-lock.json` | MIT (checked) | Yes | No | None | None | Mandatory |
+| @vitejs/plugin-vue, vite-plugin-vuetify (TSS-003) | Vite plugins | MIT (plugin-vue verified, licence file; vite-plugin-vuetify checked, registry metadata) | Yes | No | None | None | Dev |
+| vue-tsc (TSS-003) | Type checking for `.vue` files | MIT (verified, licence file in `vuejs/language-tools`) | Yes | No | None | None | Dev |
+| @vue/test-utils, jsdom (TSS-003) | Component tests | MIT (verified, licence files in `vuejs/test-utils` and `jsdom/jsdom`) | Yes | No | None | None | Dev. `npm audit` reports moderate dev-only findings in transitive dependencies of `@vue/test-utils`; see Q-035 |
+| ESLint, @eslint/js, eslint-plugin-vue, typescript-eslint (TSS-003) | Linting | MIT (ESLint and typescript-eslint verified, licence files; the others checked, registry metadata) | Yes | No | None | None | Dev |
+| @types/node (TSS-003) | Node type definitions | MIT (verified, licence file in `DefinitelyTyped/DefinitelyTyped`) | Yes | No | None | None | Dev |
 | Map tile provider | Background map imagery | **Undecided** | Possible but resource-heavy | Must **not** need a key tied to a billable account | Must be genuinely free or self-hosted; any metered provider is excluded | Third-party tile hosts see user requests | **Not approved** (Q-026) |
 
 ## 4. Backend
@@ -67,14 +74,16 @@ These are costs of the machine the application runs on. They are not application
 | Alembic | Database migrations | MIT (checked) | Yes | No | None | None; no migrations exist yet | Mandatory |
 | pydantic-settings | Environment-based configuration (reads `SS_*` variables) | MIT (verified, licence file `LICENSE` in `pydantic/pydantic-settings`; PyPI metadata agrees) | Yes | No | None | Reads local environment and `.env` files only; `.env` must stay out of Git | Mandatory |
 | psycopg 3 (`psycopg`, optionally `psycopg[binary]`) | PostgreSQL driver | **LGPL-3.0-only** (verified, `LICENSE.txt` in `psycopg/psycopg`; PyPI metadata agrees) | Yes | No | None | Talks only to the local database | Mandatory. The LGPL is a weak copyleft licence; using the unmodified library is the intended case, but redistributing a bundled application would carry LGPL obligations that need review. Do not modify or vendor it without checking |
+| uvicorn (TSS-003) | ASGI server (`uvicorn[standard]`) | BSD-3-Clause (verified, `LICENSE.md` in `encode/uvicorn`; PyPI metadata agrees) | Yes | No | None | None | Mandatory |
+| httpx2 (TSS-003) | HTTP client used only by Starlette's `TestClient` in tests (replaces `httpx`, whose use by Starlette is deprecated) | BSD-3-Clause (verified, `LICENSE.md` in `pydantic/httpx2`) | Yes | No | None | None | Dev |
 | uv | Python environment and dependency manager, lockfile (`uv.lock`) | MIT OR Apache-2.0 (verified, `LICENSE-MIT` and `LICENSE-APACHE` in `astral-sh/uv`; PyPI metadata agrees). The MIT file's copyright lines name Astral Software Inc. and OpenAI; licence terms are unchanged | Yes | No | None | Downloads packages from the Python package index; no account | Dev tooling only; replaceable by `venv` and `pip`. Not a runtime dependency |
 
 ## 5. Database
 
 | Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PostgreSQL | Primary database | PostgreSQL Licence (expected) | Yes, same host initially | No | None | Data stays on host | Mandatory |
-| PostGIS | Spatial extension | GPL-2.0-or-later (expected; check obligations if ever redistributed) | Yes | No | None | None | Mandatory |
+| PostgreSQL 16 (TSS-003, official `postgres:16` Docker image) | Primary database | PostgreSQL Licence (expected) | Yes, same host initially | No | None | Data stays on host | Mandatory |
+| PostGIS 3.x (TSS-003, Debian package `postgresql-16-postgis-3` inside the local image) | Spatial extension | GPL-2.0-or-later (expected; check obligations if ever redistributed) | Yes | No | None | None | Mandatory |
 | pgvector | Vector similarity (duplicate detection) | PostgreSQL Licence (expected) | Yes | No | None | Embeddings require a **locally run** model; none planned yet | Future, only when required |
 | pg_trgm | Fuzzy name search | Ships with PostgreSQL contrib (expected) | Yes | No | None | None | Optional |
 
@@ -113,10 +122,10 @@ Rules: official downloads, public datasets, official APIs and manual uploads com
 
 | Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| pytest | Python tests | MIT (checked) | Yes | No | None | None | Dev |
-| Vitest | Frontend unit tests | MIT (checked) | Yes | No | None | None | Dev |
-| Playwright Test | End-to-end tests | Apache-2.0 (checked) | Yes | No | None | None | Dev |
-| Ruff | Python lint and format | MIT (checked) | Yes | No | None | None | Dev |
+| pytest (TSS-003) | Python tests | MIT (checked) | Yes | No | None | None | Dev |
+| Vitest (TSS-003) | Frontend unit tests | MIT (checked) | Yes | No | None | None | Dev |
+| Playwright Test (TSS-003) | End-to-end tests; `npx playwright install chromium` downloads a browser binary (Chromium, BSD-style, via the Playwright CDN; no account or key) | Apache-2.0 (checked) | Yes | No | None | None | Dev |
+| Ruff (TSS-003) | Python lint and format | MIT (checked) | Yes | No | None | None | Dev |
 | ESLint | JavaScript/TypeScript lint | MIT (checked) | Yes | No | None | None | Dev |
 | markdownlint-cli2 | Markdown lint (already used) | MIT (expected) | Yes | No | None | None | Dev |
 
@@ -130,7 +139,7 @@ Rules: official downloads, public datasets, official APIs and manual uploads com
 | Local logs | Operational logging | n/a | Yes | No | Disk | May contain personal data; retention to be set (Q-004) | Mandatory |
 | Scheduled backups to local disk | Database and document backups | Tools to be chosen (for example `pg_dump`, standard archive tools) | Yes | No | Disk | Backups contain personal data and must be protected | Mandatory |
 | Off-host backup location | Protects against losing the VPS | **Undecided**; must be self-hosted or genuinely free | Yes, or free storage with no billing path | No billable account | A paid backup service, including a hosting add-on, is excluded | Personal data would leave the host; must be encrypted | **Not approved** (Q-029) |
-| Docker Engine and Compose | Packaging and local development | Apache-2.0 (Engine, expected). Docker Desktop has separate commercial terms for some organisations | Yes | No | None for Engine | None | Optional; prefer Engine |
+| Docker Engine and Compose (TSS-003) | Packaging and local development; base images `postgres:16`, `python:3.12-slim`, `node:24-alpine` (all pulled from Docker Hub without an account) | Apache-2.0 (Engine, expected). Docker Desktop has separate commercial terms for some organisations | Yes | No | None for Engine | None | Optional; prefer Engine |
 | GitHub Actions | CI for Markdown and structure checks | Hosted service; free allowances depend on repository visibility and plan and may change | No | Repo permissions only | **Free allowance not guaranteed** | Code and logs processed by GitHub | Dev only, **never a runtime dependency**. All checks are plain scripts that also run locally |
 | Managed databases, hosted monitoring, hosted queues, paid object storage, external paid backup services | n/a | n/a | n/a | n/a | n/a | n/a | **Excluded**, even when offered as hosting add-ons |
 

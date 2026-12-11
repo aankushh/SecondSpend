@@ -23,3 +23,107 @@ jobs:
         uses: DavidAnson/markdownlint-cli2-action@v16
         with:
           globs: "**/*.md"
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: secondspend
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d secondspend"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    env:
+      SS_DB_HOST: 127.0.0.1
+      SS_DB_PORT: "5432"
+      SS_DB_USER: ci
+      SS_DB_NAME: secondspend
+      SS_DB_PASSWORD: ci-only-password
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv and dependencies (locked)
+        run: |
+          pip install uv
+          uv sync --frozen
+      - name: Enable PostGIS in the CI database
+        run: PGPASSWORD=ci-only-password psql -h 127.0.0.1 -U ci -d secondspend -c 'CREATE EXTENSION IF NOT EXISTS postgis'
+      - name: Ruff lint
+        run: uv run ruff check .
+      - name: Ruff format check
+        run: uv run ruff format --check .
+      - name: pytest (unit and PostGIS integration)
+        run: uv run pytest -ra
+      - name: Alembic runs against the database
+        run: uv run alembic upgrade head
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Component tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+
+  integration:
+    # Starts the documented local workflow (Docker Compose) and tests the real stack.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Prepare the Compose environment file
+        run: |
+          cp infrastructure/docker/.env.example infrastructure/docker/.env
+          sed -i 's/change-me-local-only/ci-only-password/' infrastructure/docker/.env
+      - name: Start the stack (documented workflow)
+        run: docker compose -f infrastructure/docker/compose.yaml --env-file infrastructure/docker/.env up -d --build --wait --wait-timeout 300
+      - name: Liveness and readiness (real PostGIS query)
+        run: |
+          curl -fsS http://127.0.0.1:8000/api/v1/health/live
+          curl -fsS http://127.0.0.1:8000/api/v1/health/ready | grep -q '"status":"ready"'
+      - name: Install Playwright browser and dependencies
+        working-directory: apps/web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: End-to-end tests (frontend reads backend health)
+        working-directory: apps/web
+        env:
+          E2E_BASE_URL: http://127.0.0.1:5173
+        run: npm run test:e2e
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose -f infrastructure/docker/compose.yaml --env-file infrastructure/docker/.env logs --no-color
+      - name: Stop the stack
+        if: always()
+        run: docker compose -f infrastructure/docker/compose.yaml --env-file infrastructure/docker/.env down -v

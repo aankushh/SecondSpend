@@ -24,6 +24,17 @@ URL-prefix versioning: `/api/v1/...`. Breaking changes require a new major versi
 - Authorisation is role-based and enforced on the server (see `SECURITY.md`).
 - Mechanism (e.g. OIDC vs. first-party) is undecided: `DECISION_LOG.md` Q-002.
 
+## 4a. Implemented in TSS-003
+
+Only two endpoints exist. Everything else in this document is proposed.
+
+| Endpoint | Behaviour |
+| --- | --- |
+| `GET /api/v1/health/live` | `200 {"status":"ok","request_id":"..."}` while the process runs. Does not touch the database |
+| `GET /api/v1/health/ready` | `200` with `"status":"ready"` when PostgreSQL answers `SELECT 1` and `SELECT PostGIS_Version()` succeeds; `503` with `"status":"unavailable"` otherwise. Body: `checks.database` and `checks.postgis`, each `{status, reason, version}`. `reason` is a short code (`unreachable`, `unavailable`, `skipped`), never an exception message |
+
+Also implemented: `X-Request-ID` on every response (a valid incoming value of 8-64 characters `[A-Za-z0-9._-]` is kept, otherwise a UUID is generated), the error envelope in section 5, explicit-origin CORS (no wildcard, no credentials, `GET` and `OPTIONS` only), and OpenAPI at `/api/v1/openapi.json` with interactive docs at `/api/v1/docs`. Authentication is not implemented. See `DECISION_LOG.md` D-017.
+
 ## 5. Error response convention
 
 Problem-details style JSON:
@@ -39,7 +50,7 @@ Problem-details style JSON:
 }
 ```
 
-Standard HTTP status codes; error codes are stable, machine-readable strings. Errors never leak stack traces, secrets or personal data.
+Standard HTTP status codes; error codes are stable, machine-readable strings. Errors never leak stack traces, secrets or personal data. TSS-003 implements this envelope for HTTP errors, validation errors (`details` hold field and rule names, never submitted values) and unexpected errors (`internal_error`, generic message; the cause is logged server-side only).
 
 ## 6. Other conventions
 
