@@ -26,7 +26,15 @@ The first build downloads base images and installs the PostGIS package. Wait unt
 | API | 8000 | `http://127.0.0.1:8000` (docs at `/api/v1/docs`) | `SS_API_HOST_PORT` |
 | PostgreSQL/PostGIS | 5432 | `127.0.0.1:55432` | `SS_DB_HOST_PORT` |
 
-Required: `SS_DB_PASSWORD` (Compose refuses to start without it). Optional: `SS_DB_NAME`, `SS_DB_USER` and the three ports. All ports are bound to `127.0.0.1` only. If another program already uses 5173, set `SS_WEB_HOST_PORT` to a free port before starting; the API's CORS origins follow it automatically.
+Required: `SS_DB_PASSWORD` (Compose refuses to start without it). Optional: `SS_DB_NAME`, `SS_DB_USER` and the three ports. All ports are bound to `127.0.0.1` only. If another program already uses 5173, set `SS_WEB_HOST_PORT` to a free port before starting; inside Compose the API's CORS origins follow it automatically (outside Compose you set `SS_API_CORS_ORIGINS` yourself).
+
+## Variables passed to the API
+
+Compose sets `SS_ENV=local`, `SS_LOG_FORMAT=text`, the `SS_DB_*` connection values and `SS_API_CORS_ORIGINS` from the web port. To see tracebacks in `docker compose logs api` while debugging, start with `SS_LOG_DIAGNOSTICS=true` in your shell or `.env` (local only; never share those logs).
+
+## Run the web or API outside Docker against this database
+
+Start only the database (`docker compose -f infrastructure/docker/compose.yaml --env-file infrastructure/docker/.env up -d db`) and follow the two-terminal steps in [apps/web](../../apps/web/README.md) and [services/api](../../services/api/README.md). Use host `127.0.0.1` and port `55432` (or your `SS_DB_HOST_PORT`). When the Vite port is not 5173, set `SS_API_CORS_ORIGINS` for the API as described there. Stop the Compose `api` and `web` containers first, or their ports clash.
 
 ## Verify
 

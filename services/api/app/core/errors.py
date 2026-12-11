@@ -1,7 +1,10 @@
 """Consistent JSON error responses (docs/API_SPECIFICATION.md section 5).
 
 Errors never include stack traces, credentials or personal data. Unexpected
-exceptions are logged server-side and answered with a generic message.
+exceptions are answered with a generic message. The server log records only the
+request ID, exception type, method and path (never the exception message or
+request body); tracebacks are logged only when local diagnostics are enabled
+(see app/core/logging.py).
 """
 
 import logging
@@ -51,7 +54,7 @@ def error_response(
     return JSONResponse(status_code=status_code, content=body, headers=headers)
 
 
-def register_error_handlers(app: FastAPI) -> None:
+def register_error_handlers(app: FastAPI, diagnostics: bool = False) -> None:
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         code = _STATUS_CODES.get(exc.status_code, "http_error")
@@ -72,8 +75,14 @@ def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(Exception)
     async def unexpected_error(request: Request, exc: Exception) -> JSONResponse:
         logger.error(
-            "Unhandled error (request_id=%s)",
-            request_id_of(request),
-            exc_info=(type(exc), exc, exc.__traceback__),
+            "unhandled_exception",
+            extra={
+                "request_id": request_id_of(request),
+                "exception_type": type(exc).__name__,
+                "method": request.method,
+                "path": request.url.path,
+            },
+            # Traceback text may contain secrets; local opt-in only.
+            exc_info=(type(exc), exc, exc.__traceback__) if diagnostics else None,
         )
         return error_response(request, 500, "internal_error", "An internal error occurred")

@@ -63,6 +63,9 @@ Not done in TSS-002 by design: code, migrations, scraping, agents, complaints, b
 | Backend tests (pytest), frontend component tests (Vitest), Playwright end-to-end tests | Done; results in the PR |
 | CI: repository, dependency tripwire, backend, frontend and integration jobs | Done |
 | Dependency register entries for everything installed | Done; licences verified against upstream licence files where marked |
+| Node 26 LTS evaluated and adopted for Docker, CI and `engines` | Done; full frontend toolchain passed on Node 26.15 |
+| Production-safe structured logging (request ID and exception type only; tracebacks local opt-in) with tests | Done |
+| Known dev-only `npm audit` findings and psycopg LGPL disclosure | Documented (register 3a, Q-034, Q-035); no downgrade applied |
 
 ### Not implemented (by design)
 
@@ -70,7 +73,7 @@ Authentication and user management, complaints, jurisdiction or Ward 70 data, de
 
 ### Proposed, awaiting architecture review
 
-D-016 (toolchain versions, answers Q-008), D-017 (API foundation conventions), D-018 (local development stack); open questions Q-033 (TypeScript 7), Q-034 (psycopg LGPL), Q-035 (dev-only npm audit findings).
+D-016 (toolchain versions incl. Node 26, answers Q-008), D-017 (API foundation conventions), D-018 (local development stack); open questions Q-033 (TypeScript 7), Q-034 (psycopg LGPL), Q-035 (dev-only npm audit findings).
 
 ### Known limitations
 

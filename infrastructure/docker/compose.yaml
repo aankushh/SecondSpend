@@ -28,6 +28,8 @@ services:
     build: ../../services/api
     environment:
       SS_ENV: local
+      SS_LOG_FORMAT: text
+      SS_LOG_DIAGNOSTICS: ${SS_LOG_DIAGNOSTICS:-false}
       SS_DB_HOST: db
       SS_DB_PORT: "5432"
       SS_DB_NAME: ${SS_DB_NAME:-secondspend}

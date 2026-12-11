@@ -63,6 +63,21 @@ These are costs of the machine the application runs on. They are not application
 | @types/node (TSS-003) | Node type definitions | MIT (verified, licence file in `DefinitelyTyped/DefinitelyTyped`) | Yes | No | None | None | Dev |
 | Map tile provider | Background map imagery | **Undecided** | Possible but resource-heavy | Must **not** need a key tied to a billable account | Must be genuinely free or self-hosted; any metered provider is excluded | Third-party tile hosts see user requests | **Not approved** (Q-026) |
 
+## 3a. Known audit findings (development only)
+
+`npm audit` on `apps/web`, rechecked 2026-12-11: **5 moderate, 0 high, 0 critical**. `npm audit --omit=dev` reports **0**, and `npm ls --omit=dev` shows none of these packages, so nothing here is in the production bundle or any runtime dependency.
+
+| Package (installed) | Advisory | Path |
+| --- | --- | --- |
+| minimatch 10.2.6 | GHSA-g3hv-75wg-m249 (denial of service via globparts amplification, `>=7.0.0 <11.0.1`); GHSA-c859-jr93-m5j4 (`minimatch.escape()` output, `>=7.4.0 <=11.0.7`) | `@vue/test-utils` 2.6.0 > `js-beautify` 2.0.3 > `editorconfig` 3.0.2 and `glob` 13.0.7 > `minimatch` |
+| glob 13.0.7 | GHSA-qxr8-q827-836c (`ignore` patterns lack the brace-expansion limit); GHSA-c6wh-w8c3-cv3g (absolute `ignore` pattern bypassed when the path contains braces); range `<=14.0.5` | `@vue/test-utils` > `js-beautify` > `glob` |
+| editorconfig 3.0.2, js-beautify 2.0.3, `@vue/test-utils` 2.6.0 | Reported only because they depend on the packages above | direct dev dependency `@vue/test-utils` |
+
+- **Why accepted for now:** the affected code runs only in a developer's or CI's test run, on file patterns the project controls, never on user input. `@vue/test-utils` uses `js-beautify` only to pretty-print HTML in `wrapper.html()`.
+- **Fix offered by npm:** downgrade `@vue/test-utils` to 2.4.11 (a breaking change). **Not applied**; a silent downgrade would trade a theoretical dev-time risk for an older, unreviewed test library.
+- **Other options, not applied:** an npm `overrides` entry forcing newer `minimatch`/`glob`, or replacing `@vue/test-utils`. Both are for the architecture lead to choose (Q-035). No paid tooling is involved in any option.
+- Re-run `npm audit` when `@vue/test-utils` or `js-beautify` publishes a release.
+
 ## 4. Backend
 
 | Name | Purpose | Licence | Self-host | API key | Cost | Privacy | Role |
@@ -73,7 +88,7 @@ These are costs of the machine the application runs on. They are not application
 | SQLAlchemy | ORM and SQL toolkit | MIT (checked) | Yes | No | None | None | Mandatory |
 | Alembic | Database migrations | MIT (checked) | Yes | No | None | None; no migrations exist yet | Mandatory |
 | pydantic-settings | Environment-based configuration (reads `SS_*` variables) | MIT (verified, licence file `LICENSE` in `pydantic/pydantic-settings`; PyPI metadata agrees) | Yes | No | None | Reads local environment and `.env` files only; `.env` must stay out of Git | Mandatory |
-| psycopg 3 (`psycopg`, optionally `psycopg[binary]`) | PostgreSQL driver | **LGPL-3.0-only** (verified, `LICENSE.txt` in `psycopg/psycopg`; PyPI metadata agrees) | Yes | No | None | Talks only to the local database | Mandatory. The LGPL is a weak copyleft licence; using the unmodified library is the intended case, but redistributing a bundled application would carry LGPL obligations that need review. Do not modify or vendor it without checking |
+| psycopg 3 (`psycopg`, optionally `psycopg[binary]`) | PostgreSQL driver | **LGPL-3.0-only** (verified, `LICENSE.txt` in `psycopg/psycopg`; PyPI metadata agrees; disclosure and Q-034 kept) | Yes | No | None | Talks only to the local database | Mandatory. The LGPL is a weak copyleft licence; using the unmodified library is the intended case, but redistributing a bundled application would carry LGPL obligations that need review. Do not modify or vendor it without checking |
 | uvicorn (TSS-003) | ASGI server (`uvicorn[standard]`) | BSD-3-Clause (verified, `LICENSE.md` in `encode/uvicorn`; PyPI metadata agrees) | Yes | No | None | None | Mandatory |
 | httpx2 (TSS-003) | HTTP client used only by Starlette's `TestClient` in tests (replaces `httpx`, whose use by Starlette is deprecated) | BSD-3-Clause (verified, `LICENSE.md` in `pydantic/httpx2`) | Yes | No | None | None | Dev |
 | uv | Python environment and dependency manager, lockfile (`uv.lock`) | MIT OR Apache-2.0 (verified, `LICENSE-MIT` and `LICENSE-APACHE` in `astral-sh/uv`; PyPI metadata agrees). The MIT file's copyright lines name Astral Software Inc. and OpenAI; licence terms are unchanged | Yes | No | None | Downloads packages from the Python package index; no account | Dev tooling only; replaceable by `venv` and `pip`. Not a runtime dependency |
@@ -139,7 +154,7 @@ Rules: official downloads, public datasets, official APIs and manual uploads com
 | Local logs | Operational logging | n/a | Yes | No | Disk | May contain personal data; retention to be set (Q-004) | Mandatory |
 | Scheduled backups to local disk | Database and document backups | Tools to be chosen (for example `pg_dump`, standard archive tools) | Yes | No | Disk | Backups contain personal data and must be protected | Mandatory |
 | Off-host backup location | Protects against losing the VPS | **Undecided**; must be self-hosted or genuinely free | Yes, or free storage with no billing path | No billable account | A paid backup service, including a hosting add-on, is excluded | Personal data would leave the host; must be encrypted | **Not approved** (Q-029) |
-| Docker Engine and Compose (TSS-003) | Packaging and local development; base images `postgres:16`, `python:3.12-slim`, `node:24-alpine` (all pulled from Docker Hub without an account) | Apache-2.0 (Engine, expected). Docker Desktop has separate commercial terms for some organisations | Yes | No | None for Engine | None | Optional; prefer Engine |
+| Docker Engine and Compose (TSS-003) | Packaging and local development; base images `postgres:16`, `python:3.12-slim`, `node:26-alpine` (all pulled from Docker Hub without an account) | Apache-2.0 (Engine, expected). Docker Desktop has separate commercial terms for some organisations | Yes | No | None for Engine | None | Optional; prefer Engine |
 | GitHub Actions | CI for Markdown and structure checks | Hosted service; free allowances depend on repository visibility and plan and may change | No | Repo permissions only | **Free allowance not guaranteed** | Code and logs processed by GitHub | Dev only, **never a runtime dependency**. All checks are plain scripts that also run locally |
 | Managed databases, hosted monitoring, hosted queues, paid object storage, external paid backup services | n/a | n/a | n/a | n/a | n/a | n/a | **Excluded**, even when offered as hosting add-ons |
 

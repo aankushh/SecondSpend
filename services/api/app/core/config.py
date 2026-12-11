@@ -7,7 +7,7 @@ is never committed). No setting requires a paid service or an API key.
 from functools import lru_cache
 from typing import Annotated, Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -22,6 +22,11 @@ class Settings(BaseSettings):
 
     env: Literal["local", "test", "staging", "production"] = "local"
     log_level: Literal["debug", "info", "warning", "error"] = "info"
+    # "json" (default) suits production; "text" is easier to read locally.
+    log_format: Literal["json", "text"] = "json"
+    # Local debugging only: include tracebacks in logs. Tracebacks can contain
+    # secrets or personal data. Refused when env is staging or production.
+    log_diagnostics: bool = False
 
     db_host: str = "localhost"
     db_port: int = Field(default=5432, ge=1, le=65535)
@@ -50,6 +55,12 @@ class Settings(BaseSettings):
         if any("*" in origin for origin in value):
             raise ValueError("wildcard CORS origins are not allowed; list explicit origins")
         return value
+
+    @model_validator(mode="after")
+    def _diagnostics_only_locally(self) -> "Settings":
+        if self.log_diagnostics and self.env in ("staging", "production"):
+            raise ValueError("SS_LOG_DIAGNOSTICS is only allowed when SS_ENV is local or test")
+        return self
 
     @property
     def database_url(self) -> URL:

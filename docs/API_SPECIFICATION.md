@@ -50,7 +50,7 @@ Problem-details style JSON:
 }
 ```
 
-Standard HTTP status codes; error codes are stable, machine-readable strings. Errors never leak stack traces, secrets or personal data. TSS-003 implements this envelope for HTTP errors, validation errors (`details` hold field and rule names, never submitted values) and unexpected errors (`internal_error`, generic message; the cause is logged server-side only).
+Standard HTTP status codes; error codes are stable, machine-readable strings. Errors never leak stack traces, secrets or personal data. TSS-003 implements this envelope for HTTP errors, validation errors (`details` hold field and rule names, never submitted values) and unexpected errors (`internal_error`, generic message; the server log keeps only request ID, exception type, method and path; tracebacks only with the local `SS_LOG_DIAGNOSTICS` opt-in).
 
 ## 6. Other conventions
 

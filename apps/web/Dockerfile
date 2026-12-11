@@ -1,5 +1,5 @@
 # Local development image for the web app (TSS-003). Not a production image.
-FROM node:24-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
