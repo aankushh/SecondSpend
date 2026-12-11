@@ -24,13 +24,13 @@ Human second-review of "Verified (primary)" entries is still pending (see `EVIDE
 | G-003 | Ward 70 total population **78,483**; SC population **7,232**, as printed in the order. | SRC-002; SRC-004; SRC-003 (excerpt) | as above | Annexure-2 "Total Population" row for Ward 70; order Note 1-2 | Verified (primary) for what is printed. The order's Note 2 says ward boundaries are drawn on tentative Census-2011 EB maps, and Note 1 says Census-2011 figures prevail if a clerical error is found. These are 2011 figures, not current population |
 | G-004 | MCD's property-tax colony mapping places the 17 colonies whose post-delimitation ward is named SHASTRI NAGAR in **City S.P. Zone**. | SRC-007 `https://mcdonline.nic.in/ptrmcd/web/citizen/property/downloadPdfFile/New_colony_ward_zone_mapping` | PDF cites MHA notifications dated 17/10/2022 and 06/12/2022; PDF publication date not stated | Rows where "After Delimitation New Ward" = SHASTRI NAGAR | Verified (primary) for the ward **name** to zone link. The PDF does not print ward numbers, so the link to "Ward 70" is by name match; a number-to-zone statement was seen only in a search excerpt of SRC-008 (Partial) |
 | G-005 | MCD's own zone names (exact spellings) are listed at the zones page; "City-SP Zone" is one of 12. | SRC-009 `https://mcdonline.nic.in/portal/zones` | not stated | Zones list | Verified (primary) |
-| G-006 | Ward 70 has **19 locality rows** in the official enumeration-block (EB) list (table in section 3). | SRC-002; SRC-004 | as above | Annexure-2, S.No 1-19 | Verified (primary). Re-checked in the review: all 19 rows (locality, census ward, EB list, population, SC) are identical in SRC-002 and SRC-004, which are the **same order** (same origin, not independent corroboration). PDF extraction laid out rows 17-19 differently in the two files; the values agree |
+| G-006 | Ward 70 has **19 locality rows** in the official enumeration-block (EB) list (table in section 3). | SRC-002; SRC-004 | as above | Annexure-2, S.No 1-19 | Verified (primary). Re-checked in the review: all 19 rows (locality, census ward, EB list, population, SC) are identical in SRC-002 and SRC-004, which are the **same order** (same origin, not independent corroboration). PDF extraction laid out rows 17-19 differently in the two files; the values agree. **TSS-004A update:** full EB lists, the Annexure-3 cross-reference and population reconciliation are in `WARD_70_EB_REGISTER.md` |
 | G-007 | The delimitation order defines wards by EB lists and maps, not by a written boundary description. No "bounded by" text was found in the order text retrieved. | SRC-004 | 17 Oct 2022 | Whole text searched | Partial (text search of extracted PDF only) |
-| G-008 | A ward-level map for Ward 70 is listed by the SEC. | SRC-005 `http://sec.delhi.gov.in/sites/default/files/Ward_70%20SHASTRI%20NAGAR.pdf` (as listed on SEC page) | not stated | SEC "Final individual maps" page | **Lead: file not retrievable** from the research environment (https returned 404; http connection failed) |
-| G-009 | Official **boundary geometry** (polygon) for Ward 70. | none retrieved | n/a | n/a | **Unresolved** |
-| G-010 | Whether **all of the locality commonly called Shastri Nagar** is inside Ward 70. | n/a | n/a | n/a | **Unresolved** (see section 4) |
-| G-011 | Street and road names inside the ward. | n/a | n/a | EB-level detail is in Annexure-3 (Volumes 1-7), not retrieved | **Unresolved** |
-| G-012 | Neighbouring wards and exact adjacency. | n/a | n/a | requires boundary geometry | **Unresolved** |
+| G-008 | The SEC publishes an individual map sheet for Ward 70, retrievable by direct URL. It is **access-restricted**: footer text says restricted for departmental use only, not for export, reproduction in whole or part prohibited without written permission of Geospatial Delhi Limited, Government of Delhi copyright, print date 13-10-2022. | SRC-005 direct PDF `https://sec.delhi.gov.in/sites/default/files/SEC/universal-tab/ward_70_shastri_nagar.pdf`; listing SRC-030 | PDF created 13 Oct 2022; server Last-Modified 14 Nov 2022 (listing gives no per-file date) | Retrieved 2026-12-11 (HTTP 200, 1 page A3); footer text read; hash in `GOVERNMENT_SOURCE_REGISTER.md` section 2b | Verified (primary) for existence, identity and restriction notice. **Reuse not permitted**: the file is not stored in this repository and no boundary is traced from it. This **corrects** TSS-002 (G-008 previously said the file was not retrievable; the URL recorded then was outdated) |
+| G-009 | A **reusable, authorised** boundary geometry (polygon) for Ward 70. | none: the only official map found (SRC-005) is restricted and no official machine-readable boundary with a reuse licence was found | n/a | `GOVERNMENT_SOURCE_REGISTER.md` section 2b | **Unresolved.** Blocked on written permission or published reuse terms (draft request in section 11; not sent) |
+| G-010 | Whether **all of the locality commonly called Shastri Nagar** is inside Ward 70. | n/a | n/a | EB extents (SRC-029) describe Shastri Nagar blocks A, B, E, E2, F, FK, L, L2, M and Lalita block inside Ward 70, but say nothing about Shastri Nagar areas elsewhere | **Unresolved** (see section 4). Not answerable from textual EB extents alone |
+| G-011 | Street and road names inside the ward. | n/a | n/a | SRC-029 gives block/house-number/gali (lane) numbers and some landmarks per EB, **not** a road list | **Unresolved**. EB extents are census descriptions; no street, road-ownership or service-responsibility statement is derived from them |
+| G-012 | Neighbouring wards and exact adjacency. | n/a | n/a | requires boundary geometry (restricted, see G-009) | **Unresolved** |
 
 ## 3. Official locality list for Ward 70
 
@@ -130,7 +130,38 @@ Whether an MCD-only colony lies inside the SEC enumeration blocks is **unresolve
 
 ## 9. Required next steps
 
-1. Obtain the Ward 70 map (SRC-005) by a lawful route (browser download by a human, or SEC request) and record its hash.
-2. Obtain Annexure-3 volumes for EB extents and street-level detail.
+1. ~~Obtain the Ward 70 map~~ Done in TSS-004A for reading only (hash recorded); reuse needs written permission (section 11).
+2. ~~Obtain Annexure-3 for EB extents~~ Done for AC 19 (`WARD_70_EB_REGISTER.md`); human second review of the transcription is still required.
 3. Decide how boundary geometry will be created (digitising official maps is an interpretation step requiring review; Q-013).
-4. Ask the owner what area "Shastri Nagar" should mean for the pilot (Ward 70 as an administrative unit, or the colloquial locality) (Q-014).
+4. Ask the owner what area "Shastri Nagar" should mean for the pilot (Ward 70 as an administrative unit, or the colloquial locality) (Q-014). **Done: owner chose Ward 70 (D-019).**
+
+## 10. TSS-004A: pilot scope (recommended, then approved by the owner as D-019)
+
+**Recommendation to the architect and owner:** define the pilot area as the **official MCD Ward 70 (Shastri Nagar) administrative unit under the 2022 delimitation**, documented through its 19 SEC locality rows and enumeration-block (EB) list (`WARD_70_EB_REGISTER.md`), rather than the colloquial locality "Shastri Nagar".
+
+Reasons: it is the only definition with an official identifier (ward number 70, AC 19, City S.P. Zone), an official EB list and official map; the colloquial name is ambiguous (several "Shastri Nagar" places exist in official sources, G-010, section 4).
+
+**Proposed handling of records (if the owner approves):**
+
+- A record that mentions only "Shastri Nagar" must **not** be assigned to Ward 70 automatically.
+- Assignment to Ward 70 needs a sufficiently precise match: a street address or house/block reference that matches an EB extent, an EB reference, or equivalent official evidence.
+- Records with an uncertain or out-of-scope result are **preserved** with an explicit scope status (for example `in_scope_confirmed`, `scope_uncertain`, `outside_ward_70`); no grievance is discarded solely because boundary matching is unknown.
+- The EB extents are census descriptions of 2011 enumeration areas. Matching a house number to an EB extent is a human-reviewed interpretation, not an automated routing rule.
+
+**Status:** the owner approved this scope as D-019, which answers Q-014. **Still open:** Q-001 (boundary verification process: map found but restricted), Q-013 (how geometry may be created: blocked on permission) and Q-021 (SRID). No product, database or routing behaviour changes.
+
+## 11. DRAFT permission and data request (for owner review only - NOT SENT)
+
+> **Status:** Draft text only. It has not been sent, no RTI has been filed and no official has been contacted. The owner decides whether, to whom and by what route to send anything. Legal review of the wording is recommended (Q-020).
+
+*To: the appropriate public authority (to be chosen by the owner: State Election Commission, NCT of Delhi, and/or Geospatial Delhi Limited, and/or Municipal Corporation of Delhi).*
+
+Subject line: Request for authorised Ward 70 (Shastri Nagar) boundary data and written reuse permission - non-commercial civic transparency project
+
+1. The final individual map of MCD Ward 70 (Shastri Nagar) under the Municipal Wards Delimitation 2022 (SEC Annexure-4) is published on the SEC website with the notice "Restricted for departmental use only - not for export" and a statement that reproduction in whole or part requires written permission of Geospatial Delhi Limited.
+2. Please provide, or confirm the correct route to obtain, an authorised copy of the Ward 70 boundary in a machine-readable form (for example shapefile, GeoJSON or KML), with its coordinate reference system, and with any applicable licence.
+3. Please state the licence or written permission that applies to this boundary data, in particular whether it may be (a) digitised or traced from the published map, (b) transformed and stored in a database, (c) displayed on a public civic-information website, and (d) redistributed in a public civic platform, with or without attribution.
+4. If permission is not available, please state the reason and any alternative lawful route.
+5. Please also confirm whether a corrected or later version of the Ward 70 map or of the Annexure-2/Annexure-3 enumeration-block lists has been issued.
+
+The project is non-commercial, uses no paid services, and will not publish the data until permitted terms are confirmed. (Wording on whether this is an ordinary request or an RTI application is for the owner and legal review.)

@@ -81,3 +81,21 @@ D-016 (toolchain versions incl. Node 26, answers Q-008), D-017 (API foundation c
 - The dev web server and API run with auto-reload and are not hardened.
 - The PostGIS image is built from the Debian package because the community image has no arm64 build.
 - `alembic upgrade head` creates an empty `alembic_version` table; no application table exists.
+
+## Milestone: TSS-004A Ward 70 geographic evidence and scope verification
+
+Research and evidence milestone. No application code, API, database table, migration or frontend change.
+
+### Done
+
+- 19 Ward 70 locality rows with complete EB lists recorded (`WARD_70_EB_REGISTER.md`, `docs/research-data/ward-70/*.csv`); totals reconcile to the printed 78,483 and 7,232.
+- Cross-reference to AC 19 Annexure-3 (SEC): 146 EB rows matched on a composite key; all 19 row populations reconcile exactly; ambiguities and source anomalies reported, not repaired.
+- SRC-005 corrected (map is retrievable) and its reuse restrictions recorded; SRC-028 to SRC-030 added; GAP-001 and GAP-003 reassessed; G-008 corrected; scope recommendation and a **draft, unsent** permission request added to `GEOGRAPHY_AND_JURISDICTION.md`.
+- `check-ward70-register.py` consistency check wired into `check-structure.sh`, which also fails if map/PDF/geodata/image files are tracked.
+
+### Not done / limits
+
+- All extracted values are machine-transcribed (Annexure-3 by OCR plus page-by-page reading) and **pending human second review**; nothing is `human_verified` or `physically_verified`.
+- No usable boundary polygon: the official map is restricted and **no map PDF, image or derivative is committed or digitised** (G-009 open). Nothing was sent to any authority and no RTI was filed.
+- Annexure-3 pages for census-ward-74 EBs outside Ward 70 were not transcribed.
+- Q-001, Q-013 and Q-021 remain open. The owner approved the Ward 70 pilot scope as D-019 (answers Q-014).
