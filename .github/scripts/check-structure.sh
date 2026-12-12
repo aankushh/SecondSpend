@@ -19,6 +19,10 @@ required=(
   apps/web/README.md apps/web/package.json apps/web/package-lock.json apps/web/src/main.ts
   services/api/README.md services/api/pyproject.toml services/api/uv.lock services/api/app/main.py
   infrastructure/docker/compose.yaml infrastructure/docker/.env.example infrastructure/database/init/01-postgis.sql
+  docs/WARD_70_EB_REGISTER.md docs/research-data/ward-70/ward70_locality_rows.csv
+  docs/research-data/ward-70/ward70_eb_crossref.csv .github/scripts/check-ward70-register.py
+  .github/scripts/check-restricted-map-files.py tests/ward70-register/run-tests.sh
+  tests/ward70-register/test_check_ward70_register.py tests/ward70-register/test_restricted_map_guard.py
   .github/workflows
 )
 for p in "${required[@]}"; do
@@ -27,6 +31,13 @@ done
 # Guard against committed secrets-style files.
 if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' | grep -q .; then
   echo "ERROR: a .env file is tracked"; missing=1
+fi
+# TSS-004A: Python 3 (standard library only) is mandatory for the register and restricted-map checks.
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "ERROR: python3 is required for the Ward 70 register and restricted-map checks"; missing=1
+else
+  python3 .github/scripts/check-restricted-map-files.py || missing=1
+  python3 .github/scripts/check-ward70-register.py || missing=1
 fi
 [ "$missing" -eq 0 ] && echo "Repository structure OK"
 exit "$missing"

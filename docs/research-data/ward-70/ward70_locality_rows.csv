@@ -1,0 +1,20 @@
+sno,mcd_ward_no,mcd_ward_name,ac_no,ac_name,census_ward_no,census_town_code,eb_list_as_printed,locality_as_printed,total_pop_as_printed,sc_pop_as_printed,source,annexure2_pdf_page,extraction_status,review_status
+1,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"77,78,79,80,81,82,83,84,85,86,87,88,89",Gulabi Bagh Delhi Admn. Flats,7475,1566,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+2,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"19,75_1,75_2,76,90,91,92","Nimri village House no. WZ, and shastri nagar block A,B",3129,206,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+3,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"10,7,8,9",Shastri nagar block F,1721,226,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+4,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,94,Shastri nagar block FK,307,0,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+5,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"17,18,20,21,22,23,24",Shastri nagar block L,4535,293,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+6,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"11,12,13,14_1,14_2",Shastri nagar block L2,2744,286,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+7,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"55_1,55_2,56,57_1,57_2,58,59,60,61,62,63,64,65,66_1,66_2,67,68_1,68_2,69_1,69_2,70,71,72,73_1,73_2,74",Shastri nagar block A,13391,975,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+8,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"35,37_1,37_2,38,39_1,39_2,40_1,40_2,41,42,43,44,45,46,47,48,49_1,49_2,50,51,52_1,52_2,53,54",Shastri nagar Block B,12986,1010,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+9,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"25,26,27,28,36",Shastri nagar block E,3186,250,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+10,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"29,30,31,32_1,32_2,33,34_1,34_2,93",Shastri nagar block E2,4129,147,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+11,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,"1,2_1,2_2,3,4,5,6",Shastri nagar Block no. M,3817,235,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+12,70,SHASTRI NAGAR,19,SADAR BAZAR,73,800441,15-16,Shastri nagar Lalita block,1057,169,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+13,70,SHASTRI NAGAR,19,SADAR BAZAR,74,800441,77-78,Anand Nagar,1443,11,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+14,70,SHASTRI NAGAR,19,SADAR BAZAR,74,800441,"39,40,85,86,87,88","DDA Four Storey Flat Inderlok, BLOCK A, B, BLOCK 1 TO 12",3781,751,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+15,70,SHASTRI NAGAR,19,SADAR BAZAR,74,800441,70-76,"Inderlok Colony BLOCK - A1 TO A22 , Chappal Mkt",5112,0,SRC-002 fdo_final.pdf,115,machine_transcribed,pending_human_second_review
+16,70,SHASTRI NAGAR,19,SADAR BAZAR,74,800441,79-84,"Inderlok Colony BLOCK - A1 TO A22 , Chappal Mkt, Tulsi Nagar",3443,173,SRC-002 fdo_final.pdf,116,machine_transcribed,pending_human_second_review
+17,70,SHASTRI NAGAR,19,SADAR BAZAR,74,800441,35-38,Sarai Rohilla Sarai Basti,2026,424,SRC-002 fdo_final.pdf,116,machine_transcribed,pending_human_second_review
+18,70,SHASTRI NAGAR,19,SADAR BAZAR,74,800441,"31,32,33,34","Subhadra Colony Sarai Rohilla Block B, A",2041,18,SRC-002 fdo_final.pdf,116,machine_transcribed,pending_human_second_review
+19,70,SHASTRI NAGAR,19,SADAR BAZAR,74,800441,27-30,West Moti Bagh,2160,492,SRC-002 fdo_final.pdf,116,machine_transcribed,pending_human_second_review
