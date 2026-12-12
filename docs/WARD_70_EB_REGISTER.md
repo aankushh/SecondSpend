@@ -1,6 +1,6 @@
 # Ward 70 Enumeration-Block (EB) Register
 
-> **Status:** TSS-004A research evidence. Every value below is **machine-transcribed from official State Election Commission (SEC) PDFs and is pending human second review**. Nothing here is `human_verified` or `physically_verified`. No field inspection was done. This register does not approve any decision (Q-001, Q-013, Q-014 and Q-021 stay open).
+> **Status:** TSS-004A research evidence. Every value below is **machine-transcribed from official State Election Commission (SEC) PDFs and is pending human second review**. Nothing here is `human_verified` or `physically_verified`. No field inspection was done. This register does not approve any decision: Q-001, Q-013, Q-014 and Q-021 stay open, and **no owner approval of the pilot scope (Q-014) is recorded**; the scope text in `GEOGRAPHY_AND_JURISDICTION.md` section 10 is a recommendation only.
 
 **Scope:** the 19 locality rows for MCD Ward 70 "Shastri Nagar" (AC 19 Sadar Bazar) in the SEC Delimitation 2022 annexures, their enumeration-block (EB) lists, and the matching detailed EB extents in the AC 19 annexure. **Retrieved:** 2026-12-11. Source IDs and file hashes are in `GOVERNMENT_SOURCE_REGISTER.md` (SRC-002, SRC-028, SRC-029).
 
