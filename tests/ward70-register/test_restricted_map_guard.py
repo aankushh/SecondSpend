@@ -81,6 +81,27 @@ class Guard(unittest.TestCase):
         self.put("data/bundle.dat", b"PK\x03\x04rest")
         self.assertEqual(self.run_guard()[0], 1)
 
+    def test_webp_with_generic_name_is_blocked(self):
+        self.put("assets/blob", b"RIFF\x24\x00\x00\x00WEBPVP8 " + b"\x00" * 20)
+        rc, out = self.run_guard()
+        self.assertEqual(rc, 1)
+        self.assertIn("binary signature (WebP)", out)
+
+    def test_bmp_with_generic_name_is_blocked(self):
+        header = b"BM" + (70).to_bytes(4, "little") + b"\x00\x00\x00\x00" + (54).to_bytes(4, "little") + (40).to_bytes(4, "little")
+        self.put("assets/blob2.dat", header + b"\x00" * 40)
+        rc, out = self.run_guard()
+        self.assertEqual(rc, 1)
+        self.assertIn("binary signature (BMP)", out)
+
+    def test_plain_text_starting_with_bm_is_not_flagged(self):
+        self.put("docs/bm.txt", b"BM is an abbreviation used in this note.\n")
+        self.assertEqual(self.run_guard()[0], 0)
+
+    def test_riff_non_webp_is_not_flagged(self):
+        self.put("docs/riff.txt", b"RIFF notes that are plain text\n")
+        self.assertEqual(self.run_guard()[0], 0)
+
     def test_outside_git_repository_cannot_run(self):
         outside = Path(tempfile.mkdtemp())
         try:
