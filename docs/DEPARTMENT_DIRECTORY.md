@@ -26,7 +26,8 @@ Each authority below records: official name, parent, civic responsibilities (as 
 | Zone office / Deputy Commissioner, ward office, councillor | Not retrieved | Unresolved |
 | TSS-004B: constitution | Single corporation constituted 22 May 2022 (SRC-039, SRC-040). Principal Act functions list not retrieved (India Code HTTP 403) | Partial; mandate unverified |
 | TSS-004B: grievance | MCD zones page links a complaint submission/tracking service on a third-party host (SRC-009) | Existence only |
-| TSS-004B: asset sources | Notified-roads portal (SRC-044) located, not queried | Lead |
+| TSS-004B: asset sources | Notified-roads portal (SRC-044) located | Lead |
+| TSS-004C: queried roads | 2,244 notified stretches read; 242 carry names equal to printed Ward 70 locality rows (name match only). The portal does not state what its categories or coverage mean; ownership, construction and maintenance are not distinguished. Overlaps with PWD listings preserved (`AUTHORITY_RESPONSIBILITY_REGISTER.md` 6.3) | Listed; responsibility not stated |
 
 Note: the councillor elected for the ward is a matter of election records and is not collected here (no personal data beyond what a task needs).
 
@@ -52,7 +53,9 @@ Note: the councillor elected for the ward is a matter of election records and is
 | --- | --- | --- |
 | Ward 70 mapping | None. Which roads in Ward 70 (if any) are PWD roads vs MCD roads is **not established** | Unresolved |
 | Website | `https://pwd.delhi.gov.in` (reachable; content not read) | Lead |
-| TSS-004B: asset source | PWD maintenance inventory of PWD roads, an interactive table by zone/circle/division (SRC-041); not queried for Ward 70. Menu also lists drains and maps | Lead |
+| TSS-004B: asset source | PWD maintenance inventory of PWD roads, an interactive table by zone/circle/division (SRC-041) | Lead |
+| TSS-004C: queried roads | 1,326 roads read (SRC-050). Candidates near Shastri Nagar, Inderlok and Sarai Rohilla are listed under North West Road Division 1 (landmark references only; none matches a printed Ward 70 locality). `handed_over_to` and `constructed_by` are empty; `road_taken_by_pwd_year` is 2012 or 2013 on most | Listed; Ward 70 location not shown |
+| TSS-004C: drains | PWD drain dataset (SRC-048, SRC-049): segments by road name with no owner, division or date field; five road-name groups near Ward 70 landmarks | Listed; responsibility not stated |
 | Grievance, RTI, datasets | Not retrieved | Unresolved |
 
 ### AUTH-004: Delhi Police

@@ -2,7 +2,7 @@
 
 > **Status:** Research register (TSS-004B). **No Ward 70 asset-level responsibility is established by this register.** Every record below has routing eligibility `no`. Findings are research findings from official documents that were retrieved and read by an automated research assistant; **none has been independently reviewed by a human** and none is labelled human-verified. Nothing here may drive complaint routing (Q-015 remains open).
 
-**Research dates:** 2026-12-11 to 2026-12-13. Source IDs refer to `GOVERNMENT_SOURCE_REGISTER.md` (SRC-031 onward were added in TSS-004B; see its section 2c).
+**Research dates:** 2026-12-11 to 2026-12-15 (TSS-004C asset-level road and drain queries added 2026-12-15; see section 6 and `docs/research-data/ward-70/ward70_road_evidence.csv`). Source IDs refer to `GOVERNMENT_SOURCE_REGISTER.md` (SRC-031 onward were added in TSS-004B; see its section 2c).
 
 ## 1. How to read this register
 
@@ -57,12 +57,12 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 | Candidate authorities | MCD (parent: local government under the DMC Act); Delhi PWD (Government of NCT of Delhi); other land owners (DDA, railways) not evidenced |
 | Mandate | MCD: the single Municipal Corporation of Delhi was constituted from 22 May 2022 (SRC-039, SRC-040). The **principal DMC Act functions list was not retrieved** (India Code returned HTTP 403, SRC-018), so MCD's statutory road function is **unverified in this project**. PWD: no statute read. Status: `unresolved` |
 | Area jurisdiction | MCD City S.P. Zone by ward name only (SRC-007/008). PWD zone/circle/division for Ward 70: PWD directory is a JavaScript page that returned no data (SRC-042). `unresolved` |
-| Asset-level | Two lead sources exist: the PWD "roads maintained by PWD" inventory, an interactive table by zone/circle/division (SRC-041), and the MCD "List of Notified Roads" portal (SRC-044). **Neither was queried for Ward 70 roads** (doing so would need the interactive forms or an internal API; not done). No road in Ward 70 is attributed to any body |
+| Asset-level | TSS-004C queried both lists (section 6). The MCD notified-roads portal lists 2,244 stretches and the PWD inventory 1,326 roads. Name matches to printed Ward 70 localities exist in both lists (MCD: 242 stretches whose block or locality name equals a printed Ward 70 locality row; PWD: roads whose printed start, end or via points are landmarks near Ward 70, none with a printed Ward 70 locality). Both lists were preserved, they conflict on at least three stretches, and **no road is attributed to any body for Ward 70** |
 | Applicable locality/zone/division | Not established |
-| Evidence status | `unresolved` |
+| Evidence status | `partial` (both lists read; responsibility for any Ward 70 road unresolved) |
 | Effective date | Not stated |
 | Grievance mechanism | MCD zones page links a complaint facility on a third-party host (SRC-009; link and key not recorded). Mechanism existence only; not an assignment |
-| Remaining uncertainty | Whether each Ward 70 road is MCD, PWD or other. Needs a human to query SRC-041 and SRC-044 for Ward 70 road names (GAP-004) |
+| Remaining uncertainty | The MCD and PWD lists have been queried (section 6). Outstanding work is human review of the name matches, the MCD/PWD conflicts, location precision (no geometry; names and landmarks only) and any evidence that separates ownership, construction and maintenance for each road (GAP-004, GAP-020, GAP-024) |
 | Provenance | Unresolved |
 
 ### AR-002: Stormwater drainage
@@ -73,7 +73,7 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 | Candidate authorities | MCD; PWD; DJB (conditional); others |
 | Mandate | DJB Act 1998 s.9(1) (SRC-031, PDF p.11; the section opens "the Board may perform the following functions"). Official assertion, two separate parts. **(i) s.9(1)(d), conditional takeover:** if so directed by the Government or the Central Government, the Board may take over and carry out functions relating to the management and regulation of sewerage and ground water or the drains of any area, hitherto carried out by the Government, the Delhi Development Authority or any other agency. **(ii) Proviso to s.9(1)(d), separate:** the Board shall, as far as may be, take over the management of all drains fed wholly or in part by drains under the Board's management. Neither part is read as making DJB responsible for any particular Ward 70 drain: no Ward 70 drain-network evidence, no government direction and no list of DJB-managed drains has been found, so whether any Ward 70 drain is fed by a DJB-managed drain is unknown. MCD and PWD drain mandates: not read |
 | Area jurisdiction | None evidenced |
-| Asset-level | PWD site menus list "Drains at Map" and "PWD Road/Drain Map" (SRC-041 menu); not opened. No drain is attributed |
+| Asset-level | TSS-004C read the PWD Drain Map dataset (SRC-048, SRC-049). It lists box-drain segments by road name with type, material, width, length and a block label (Najafgarh, Alipur or Kanjhawala); it has **no owner, division, transfer or effective-date field**. Segments named Road No.40, Swami Narayan Marg, Old Rohtak Road and Kalidass Marg (Sarai Rohilla Flyover) exist; each name also appears as a PWD-maintained road in SRC-041, but the match is by text only and the block labels do not locate the segments in Ward 70. No drain is attributed |
 | Applicable locality/zone/division | Not established |
 | Evidence status | `partial` (DJB statutory text read: conditional takeover power and the "fed by Board drains" proviso; responsible body for Ward 70 drains unresolved) |
 | Effective date | DJB Act 1998; file Last-Modified 3 Apr 2025 (the date of the web file, not of the law) |
@@ -246,8 +246,8 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 
 | Record | Category | Mandate evidence | Area evidence | Asset evidence | Status | Routing |
 | --- | --- | --- | --- | --- | --- | --- |
-| AR-001 | Roads | Not read (MCD principal Act unretrieved) | Zone by name only | Lead sources, not queried | `unresolved` | no |
-| AR-002 | Stormwater | DJB s.9(1)(d) conditional takeover and separate "fed by Board drains" proviso (no Ward 70 drain evidence) | None | None | `partial` | no |
+| AR-001 | Roads | Not read (MCD principal Act unretrieved) | Zone by name only | Both lists queried (TSS-004C); name matches only, lists conflict on 3+ stretches | `partial` (listings read; responsibility unresolved) | no |
+| AR-002 | Stormwater | DJB s.9(1)(d) conditional takeover and separate "fed by Board drains" proviso (no Ward 70 drain evidence) | None | PWD drain dataset lists segments by road name; no owner field | `partial` | no |
 | AR-003 | Water | DJB s.9(1)(a) with its three-part proviso (cost, unlawful premises, internal supply/storage) | AC-level division (scope unstated); billing ZRO only | None | `partial` | no |
 | AR-004 | Sewerage | DJB s.9(1)(e); bulk-only proviso for NDMC, Cantonment Board and MES areas | As AR-003 | None | `partial` | no |
 | AR-005 | Garbage | Not read | Zone by name only | None | `unresolved` | no |
@@ -267,13 +267,70 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 - **MCD City S.P. Zone** is a ward-name mapping (SRC-007/008), not asset ownership.
 - **DJB ZRO 14 Pratap Nagar** is billing-only and unchanged. Its footer date "23/11/26" remains unclear (GAP-017); the DJB engineering page footer shows 11/12/2026, a different page.
 - **DJB revenue-zone PDFs** (SRC-010) link election-office products dated 2008-2011; not DJB operational jurisdiction (SRC-033, SRC-034).
-- **PWD vs MCD** for individual roads: unresolved.
+- **PWD vs MCD** for individual roads: unresolved. TSS-004C found the two lists overlap or conflict on several stretches (section 6.3); both are preserved.
+- **PWD drain dataset** has no owner or division field and its block labels do not fit Ward 70 (section 6.4).
+- **Principal DMC Act** still unretrieved (section 6.5).
 - **Electricity**: licence schedules use zone codes without locality names and date from 2003-2004; BRPL licence unread.
 - **Police-station jurisdiction**: not established.
 - **DDA ownership/maintenance** of any asset: not demonstrated.
 - The DJB Act copy is a scanned file whose web Last-Modified date (3 Apr 2025) is not the date of enactment. Whether amendments after 1998 apply was not checked.
 - `India Code` returned HTTP 403 to a plain request; access control was not bypassed.
 
-## 6. Human review status
+## 6. TSS-004C road and drain evidence (2026-12-15)
 
-No record has been reviewed by a human. A reviewer should open each cited source and confirm (a) that the quoted section says what is recorded, (b) that no record states more than its source supports, and (c) that the OCR-read scanned documents (SRC-031, SRC-036, SRC-037) were read correctly. Until then every record stays an unreviewed research finding.
+Records are in `docs/research-data/ward-70/ward70_road_evidence.csv` (291 rows: 271 MCD stretches, 14 PWD roads, 6 PWD drain groups). All 291 rows are machine-extracted from the portals and `pending_human_review`. Schema: `ward70_locality_row_sno` holds **Annexure-2 locality row serial numbers (1-19)** from `ward70_locality_rows.csv`; `eb_reference` is **blank for every record** because no source establishes an actual enumeration-block identifier for any road or drain, and an EB is never derived from a row serial, block letter, house number or locality name (a row serial is not an EB number: for example West Moti Bagh is row 19 but its printed EB list is 27-30). PWD road records cite SRC-041 (page) and SRC-050 (records feed); MCD records cite SRC-044; drain records cite SRC-048 and SRC-049. `.github/scripts/check-ward70-road-evidence.py` and its tests enforce this. Every location match is a **name-based research interpretation, not a geometric boundary determination**, and no EB number is assigned from a house number.
+
+### 6.1 MCD notified-roads portal (SRC-044)
+
+| Item | Finding |
+| --- | --- |
+| Query | Form submitted once per road type (MLU, Commercial, PSS): 775, 924 and 545 rows |
+| Fields returned | S.No, Road Status, Road name, Row, Stretch. No ward, zone, date, owner or maintainer field |
+| What the list covers | **Not stated.** The portal does not define the three road-status values or "Row" (no unit). It is a list of notified roads; it is **not** assumed to be a complete inventory of MCD-maintained roads, and a road's absence is not evidence about anyone |
+| Matches | 242 stretches carry a block or locality name equal to a printed Ward 70 locality row (mostly Shastri Nagar A, B, E, E-2, F, FK, L, L-2, M and Lalita blocks, Inderlok, Subhadra Colony, West Moti Bagh, Nimri); 2 name only "Shastri Nagar"; 7 are ambiguous (Tulsi Nagar, Anand Nagar, D-Block); 26 rows (7 MCD, 13 PWD road and drain-group rows) are landmark references only; 13 MCD rows are not matched (Shastri Park, Laxmi Nagar, Lalita Park, Kabir Basti, Padam Nagar, Sarojni Park) |
+| Status | `listed_by_authority_responsibility_not_stated`. A listing is not proof of ownership, maintenance or construction responsibility |
+
+### 6.2 PWD roads-with-PWD inventory (SRC-041, SRC-050)
+
+| Item | Finding |
+| --- | --- |
+| Query | Whole inventory retrieved in 14 pages of 100 (1,326 records, all "active"), then filtered locally on printed text; 14 candidate roads' detail records read |
+| Fields | Asset code, name, start, end, via, length, lanes, right of way, category, status; zone, circle, division, subdivision; detail adds `road_taken_by_pwd_year`, `constructed_by`, `handed_over_to` |
+| Division printed for the candidates | "North West Road Division 1" (zone "North Maintenance Zone", circle "North West Maintenance Circle"; subdivision AE(C) North West Road 12 or 13) for the roads near Shastri Nagar, Inderlok and Sarai Rohilla |
+| Candidates (all name or landmark only) | Road No.40 (Bir Bandha Bairagi Marg) RD-01903 via Shastri Nagar Metro Station; Old Rohtak Road RD-01904, RD-01906; Swamy Narayan Marg RD-01905; Nand Lal Marg RD-01907 via Gulabi Bagh police station; Haji Abdul Salam Qureshi Marg RD-01914 from Inderlok Metro Station; Kalidass marg (Sarai Rohilla Flyover) RD-01320 from Shastri Nagar Metro Station Chowk; Azad Road RD-00715; Link Road (east Moti Bagh) RD-01324; Bhagat Singh Road RD-01323; Road No. 38 RD-02146; Road No. 37 RD-01292 |
+| Handover data | `road_taken_by_pwd_year` is 2012 or 2013 on most candidates and 0 on RD-01903 and RD-01292; `constructed_by` and `handed_over_to` are empty everywhere examined. No transfer order is cited. A year printed in an inventory is not a handover order |
+| Ward 70 match | **None by printed locality.** The PWD records name landmarks (metro stations, flyover, police station) and long roads that may cross several wards, so a PWD road is not shown to lie inside Ward 70 |
+| Status | `listed_in_authority_inventory_maintenance_stated_by_inventory_scope` |
+
+### 6.3 Conflicts between the two lists (preserved, none resolved)
+
+| MCD record | PWD record | Why they conflict |
+| --- | --- | --- |
+| MCDROAD-MLU-231 "Link Road Adjoining East Moti Bagh", Azad Road to Old Rohtak Road | PWDROAD-RD-01324 "Link Road (east Moti Bagh)", Azad Road to Old Rohtak Road | Same stretch description in both lists |
+| MCDROAD-MLU-230 "Bhagat singh Road", Azad Road to Old Rohtak Road | PWDROAD-RD-01323 "Bhagat Singh Road", Azad Road to Old Rohtak Road | Same stretch description in both lists |
+| MCDROAD-MLU-234 "Azad Road", Sarai Rohilla Flyover to Road no-40 | PWDROAD-RD-00715 "Azad Road", Police Station Sarai Rohilla to Road No. 40 | Overlapping stretches |
+| MCDROAD-MLU-223, COM-700, COM-91 (Shastri Nagar metro / Zakhira RUB / Road No-40) | PWDROAD-RD-01903 Road No.40 via Shastri Nagar Metro Station | Overlapping corridor; may be different sections |
+
+Possible explanations (not tested): different dates of the two lists, split of one road between agencies, or a transfer. None is established. An absence from one list is not proof that the other body owns the road.
+
+### 6.4 Drains (SRC-048, SRC-049)
+
+| Item | Finding |
+| --- | --- |
+| Dataset | 3,558 line features, about 429 distinct road names, blocks limited to Najafgarh, Alipur and Kanjhawala |
+| Candidate groups | Road No.40 (Vir Banda Bairagi Marg): 45 segments; Swami Narayan Marg: 29; Swami Narayan Underpass Road (two spellings): 9; Old Rohtak Road: 2; Kalidass Marg (Sarai Rohilla Flyover): 1 |
+| Missing | Owner, maintainer, division, effective date, handover order, connection to a named locality or EB |
+| DJB link | None found. DJB Act s.9(1)(d) (SRC-031) is a statutory provision, not evidence that any DJB-managed drain feeds any of these segments. The drain dataset names PWD as its publisher and says nothing about DJB |
+| Conclusion | PWD publishes drain segments along roads near Ward 70; **drain ownership or operation is not established** for any Ward 70 drain. No Ward 70 DJB or MCD drain record was found |
+
+### 6.5 Delhi Municipal Corporation Act, 1957
+
+The principal Act was **not** retrieved. India Code (SRC-018) now returns HTTP 200 but only a JavaScript application shell with no statute text; no hidden interface was probed. A search-engine request was challenged and not pursued. No official Gazette copy or government-hosted statutory PDF was located. No third-party summary was used. MCD's section 42 functions remain unverified (GAP-018).
+
+### 6.6 Assets with sufficiently precise responsibility evidence
+
+**None.** No road or drain meets the standard "evidence for the specific Ward 70 location". Routing eligibility stays `no` (Q-015 open).
+
+## 7. Human review status
+
+No record has been reviewed by a human. A reviewer should also open `ward70_road_evidence.csv` and confirm each name match and each conflict pair against the portals (SRC-044, SRC-041, SRC-048). A reviewer should open each cited source and confirm (a) that the quoted section says what is recorded, (b) that no record states more than its source supports, and (c) that the OCR-read scanned documents (SRC-031, SRC-036, SRC-037) were read correctly. Until then every record stays an unreviewed research finding.

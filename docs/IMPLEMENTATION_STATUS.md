@@ -102,9 +102,18 @@ Research and evidence milestone. No application code, API, database table, migra
 - Annexure-3 pages for census-ward-74 EBs outside Ward 70 were not transcribed.
 - Q-001, Q-013, Q-014 and Q-021 remain open; the pilot-scope text is a recommendation, not a decision, and no owner approval of Q-014 is recorded.
 
+## Milestone: TSS-004C Ward 70 road and drain responsibility evidence
+
+**State:** Research milestone on branch `feature/TSS-004C-road-drain-responsibility` (started from `main` after TSS-004B PR #6 merged, merge commit `82bc9207a7f86a40379437894e8541d9a57108e7`); PR #7 open, **not merged** (under review). No application code, API, database table or migration, and **no automated routing**.
+
+- CSV schema corrected in review: `ward70_locality_row_sno` (locality row serials) and `eb_reference` (blank everywhere); a standard-library validator and tests (`check-ward70-road-evidence.py`, 15 tests including negative tests) run in `check-structure.sh` and `tests/ward70-register/run-tests.sh`.
+- MCD notified-roads portal queried for all three road types (2,244 rows); PWD roads inventory (1,326 roads) and PWD drain dataset (3,558 segments) read; results in `docs/research-data/ward-70/ward70_road_evidence.csv` (291 rows, all pending human review).
+- **No road or drain has sufficiently precise responsibility evidence.** Name matches exist; lists conflict on several stretches; ownership, construction and maintenance are not distinguished by either portal.
+- Principal DMC Act still not retrieved (GAP-018). GAP-004 and GAP-005 narrowed, not closed; GAP-023 to GAP-025 added. Q-001, Q-013, Q-014, Q-015 and Q-021 remain open; human second review pending.
+
 ## Milestone: TSS-004B Ward 70 authority and service responsibility evidence research
 
-**State:** Research milestone on branch `feature/TSS-004B-authority-responsibility-research`; PR open, **not merged**. No application code, API, database table or migration. **Not complete:** substantial responsibilities remain unverified.
+**State:** Merged into `main` (PR #6, merge commit `82bc9207a7f86a40379437894e8541d9a57108e7`). Research milestone. No application code, API, database table or migration. **Not complete:** substantial responsibilities remain unverified.
 
 ### Done
 
