@@ -34,3 +34,9 @@ All phases are bound by the owner's zero-paid-dependency rule (`DECISION_LOG.md`
 
 - The Ward 70 map was found and read, but is restricted for reuse. Location-based features remain blocked on written permission or published reuse terms (GAP-001, draft request unsent in `GEOGRAPHY_AND_JURISDICTION.md` section 11). The textual EB register (`WARD_70_EB_REGISTER.md`) can support non-geometric scoping in the meantime, after human second review.
 - The pilot-scope recommendation (official Ward 70 unit) awaits the owner's explicit decision on Q-014 (not yet approved). No dates or commitments change.
+
+## Update after TSS-004B
+
+- TSS-003 application foundation is merged (PR #4); TSS-004A is merged (PR #5, merge commit `aa162fd2b35d3b80cd062ff9dc6ea0c84ff87fc6`). TSS-004B is **research work**, not application implementation.
+- Authority routing (phase 3) stays blocked: no Ward 70 authority-to-asset mapping met the evidence needed (Q-015 open). Next preconditions: human second review of TSS-004A and TSS-004B findings; a human query of the PWD and MCD road lists; retrieval of the principal DMC Act; DJB and DERC area confirmation (GAP-018 to GAP-022).
+- Q-014 remains pending owner approval. No dates or commitments change.

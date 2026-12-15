@@ -1,6 +1,6 @@
 # Implementation Status
 
-Last updated: 2026-12-11 (TSS-003 application foundation, pending review)
+Last updated: 2026-12-13 (TSS-004B authority and responsibility research, pending review)
 
 ## Milestone: TSS-001 Project Foundation
 
@@ -46,7 +46,7 @@ Not done in TSS-002 by design: code, migrations, scraping, agents, complaints, b
 
 ## Milestone: TSS-003 application foundation
 
-**State:** Implemented on branch `feature/TSS-003-application-foundation`; PR open, **not merged**. It is an engineering foundation, not a civic platform release.
+**State:** Completed and merged into `main` (PR #4, merge commit `8dff98b5ea1adc60b9730f9a312fca53903d9422`). It is an engineering foundation, not a civic platform release.
 
 ### Implemented
 
@@ -84,6 +84,8 @@ D-016 (toolchain versions incl. Node 26, answers Q-008), D-017 (API foundation c
 
 ## Milestone: TSS-004A Ward 70 geographic evidence and scope verification
 
+**State:** Merged into `main` (PR #5, merge commit `aa162fd2b35d3b80cd062ff9dc6ea0c84ff87fc6`). Human second review of its transcribed values is still pending.
+
 Research and evidence milestone. No application code, API, database table, migration or frontend change.
 
 ### Done
@@ -99,3 +101,21 @@ Research and evidence milestone. No application code, API, database table, migra
 - No usable boundary polygon: the official map is restricted and **no map PDF, image or derivative is committed or digitised** (G-009 open). Nothing was sent to any authority and no RTI was filed.
 - Annexure-3 pages for census-ward-74 EBs outside Ward 70 were not transcribed.
 - Q-001, Q-013, Q-014 and Q-021 remain open; the pilot-scope text is a recommendation, not a decision, and no owner approval of Q-014 is recorded.
+
+## Milestone: TSS-004B Ward 70 authority and service responsibility evidence research
+
+**State:** Research milestone on branch `feature/TSS-004B-authority-responsibility-research`; PR open, **not merged**. No application code, API, database table or migration. **Not complete:** substantial responsibilities remain unverified.
+
+### Done
+
+- `AUTHORITY_RESPONSIBILITY_REGISTER.md`: 15 records across the requested issue categories, each keeping mandate, area jurisdiction and asset responsibility separate; routing eligibility `no` for all.
+- 17 sources added (SRC-031 to SRC-047) with retrieval dates and SHA-256 values; 14 retrieved and read at least in part (SRC-038 retrieval incomplete, SRC-047 unreachable, SRC-041 to SRC-044 are lead pages not queried).
+- Mandate evidence verified for DJB (Act s.9(1)); the 2022 constitution of the single MCD verified; DERC licence schedules read (zone codes only).
+- Directory and gap register updated; five new gaps added (GAP-018 to GAP-022); **no gap closed**.
+
+### Not established
+
+- Which authority owns or operates any specific Ward 70 asset.
+- MCD statutory functions (principal Act not retrievable), PWD, DDA, DUSIB, DPCC, education, health, police, streetlight and sanitation responsibility.
+- The distribution licensee for Ward 70 localities.
+- All findings are unreviewed by a human. Q-001, Q-013, Q-014, Q-015 and Q-021 remain open.

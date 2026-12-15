@@ -2,7 +2,7 @@
 
 > **Status:** Research register (TSS-002). A source being **identified** is different from a dataset being **retrieved**. Each row says which. No dataset has been ingested, no site was crawled, and no restricted site was scraped. Pages and PDFs were fetched individually and read.
 
-**Last checked (all rows):** 2026-12-11.
+**Last checked:** SRC-001 to SRC-030 on 2026-12-11; SRC-031 to SRC-047 on 2026-12-13.
 
 ## 1. Column notes
 
@@ -24,7 +24,7 @@
 | SRC-007 | Municipal Corporation of Delhi | Details of zones/wards/colonies after Delimitation 2022 | `https://mcdonline.nic.in/ptrmcd/web/citizen/property/downloadPdfFile/New_colony_ward_zone_mapping` | PDF table: colony to ward to zone, before and after | All MCD colonies | Unknown | Retrieved and read | Verified | M1, M3 |
 | SRC-008 | Municipal Corporation of Delhi | Zone and ward map of MCD | `https://mcdonline.nic.in/portal/downloadFile/mcd_map_full_zone_image_cd_23030712390030_230322122342342.pdf` | Map PDF | All MCD | Unknown | Retrieved 2026-12-11; text layer read (ward/zone table lists 70 SHASTRI NAGAR = City S.P.Zone); same Geospatial Delhi Limited restriction notice; not stored in repo | Verified (ward 70 to zone name link; restricted for reuse) | M1 |
 | SRC-009 | Municipal Corporation of Delhi | Zones page | `https://mcdonline.nic.in/portal/zones` | List of 12 zones | MCD | Unknown | Retrieved and read | Verified | M1, M3 |
-| SRC-010 | Delhi Jal Board | Revenue zones according to assembly constituencies | `https://delhijalboard.delhi.gov.in/jalboard/revenue-zones-according-assembly-constituencies` | Table of AC with map PDFs | Delhi | Unknown | Page retrieved; linked PDFs not read | Partial | M1, M3 |
+| SRC-010 | Delhi Jal Board | Revenue zones according to assembly constituencies | `https://delhijalboard.delhi.gov.in/jalboard/revenue-zones-according-assembly-constituencies` | Table of AC with map PDFs | Delhi | Unknown | Page retrieved; two AC 19 PDFs read in TSS-004B (SRC-033, SRC-034): election-office products, not DJB jurisdiction | Partial | M1, M3 |
 | SRC-011 | Delhi Jal Board | Contact directory (ZRO offices, water-bill areas) | `https://djb.gov.in/StaticContent/ContactUs.pdf` | PDF directory | Delhi | Unknown | Retrieved and read | Verified (billing scope only) | M3 |
 | SRC-012 | Municipal Corporation of Delhi | MCD portal | `https://mcdonline.nic.in` | Portal | MCD | Continuous | Reachable only | Lead | M2, M3, M5 |
 | SRC-013 | Municipal Corporation of Delhi | RTI page | `https://mcdonline.nic.in/portal/rti` | Portal page | MCD | n/a | Reachable only | Lead | M6 |
@@ -32,7 +32,7 @@
 | SRC-015 | Government of India | RTI Online (central) | `https://rtionline.gov.in` | RTI filing portal | Central public authorities | n/a | Reachable only | Lead | M6 |
 | SRC-016 | Government of India (DARPG) | Public grievance portal | `https://pgportal.gov.in` (reachable). `https://cpgrams.gov.in` did **not** respond | Grievance portal | Central and some state bodies | n/a | Reachable only / Not reachable | Lead | M2, M3 |
 | SRC-017 | Government of India | Central Public Procurement Portal | `https://eprocure.gov.in/eprocure/app` | Tender portal | Central bodies | Continuous | Reachable only | Lead | M5 |
-| SRC-018 | Government of India | India Code | `https://www.indiacode.nic.in` | Legislation repository | National and state | Continuous | Reachable only | Lead | M6 |
+| SRC-018 | Government of India | India Code | `https://www.indiacode.nic.in` | Legislation repository | National and state | Continuous | Reachable only; **TSS-004B: principal DMC Act pages returned HTTP 403, access control not bypassed, text not retrieved** | Lead | M6 |
 | SRC-019 | Government of India | Open Government Data Platform | `https://data.gov.in` | Datasets | National | Continuous | Reachable only | Lead | M5 |
 | SRC-020 | Delhi Police | Website | `https://delhipolice.gov.in` | Portal | Delhi | Continuous | Reachable only | Lead | M3 |
 | SRC-021 | PWD, Government of NCT of Delhi | Website | `https://pwd.delhi.gov.in` | Portal | Delhi | Continuous | Reachable only | Lead | M3, M5 |
@@ -40,11 +40,28 @@
 | SRC-023 | Government of NCT of Delhi | Delhi government portal | `https://delhi.gov.in` | Portal | Delhi | Continuous | Reachable only | Lead | all |
 | SRC-024 | Government of NCT of Delhi | Environment department | `https://environment.delhi.gov.in` | Portal | Delhi | Continuous | Reachable only | Lead | M3 |
 | SRC-025 | Delhi Pollution Control Committee | Website | `https://dpcc.delhigovt.nic.in` | Portal | Delhi | n/a | Not reachable from research environment | Unresolved | M3 |
-| SRC-026 | Delhi Traffic Police | Website | `https://delhitrafficpolice.gov.in` | Portal | Delhi | n/a | Not reachable; URL unconfirmed | Unresolved | M3 |
+| SRC-026 | Delhi Traffic Police | Website | `https://delhitrafficpolice.gov.in` | Portal | Delhi | n/a | Not reachable; URL unconfirmed. TSS-004B: the Delhi Police home page links a Traffic Unit site at `https://traffic.delhipolice.gov.in/` (reachable, HTTP 200; content not read) | Unresolved | M3 |
 | SRC-027 | Delhi State Election Commission | Final individual maps index | `https://sec.delhi.gov.in/sec/final-individual-maps-newly-delimited-wards` | Index page | 240 wards listed | One-off | Retrieved and read | Verified | M1 |
 | SRC-028 | State Election Commission, NCT of Delhi | Annexure-3 index: Detailed AC-wise EB extent and localities (Volumes 1-7) | `https://sec.delhi.gov.in/sec/detailed-ac-wise-eb-extent-and-localities-volume-1-7-0` | Index page listing one PDF per Assembly Constituency (`ac_1_0.pdf` ... `ac_70.pdf`) | 70 ACs | One-off (2022) | Retrieved 2026-12-11 (HTTP 200) | Verified | M1 |
 | SRC-029 | State Election Commission, NCT of Delhi | Annexure-3, AC 19 Sadar Bazar: E.B. No. and extent | `https://sec.delhi.gov.in/sites/default/files/SEC/universal-tab/ac_19_0.pdf` | PDF, 36 pages, scanned images only (no text layer); columns: census ward, town code, EB No, EB extent, total pop, SC pop, EB locality | AC 19 | One-off (2022) | Retrieved 2026-12-11 (HTTP 200); pages 1-11 read by OCR plus visual check (see `WARD_70_EB_REGISTER.md`). File not stored in repo | Verified (primary) for pages used; machine-transcribed, pending human second review | M1 |
 | SRC-030 | State Election Commission, NCT of Delhi | Annexure-4 index: final individual maps of newly delimited wards (1-240 maps) | `https://sec.delhi.gov.in/sec/annexure-4-final-individual-maps-newly-delimited-wards-1-240-maps-0` | Index page; exactly one link for Ward 70 (`ward_70_shastri_nagar.pdf`) | Wards 1-240 listed | One-off (2022) | Retrieved 2026-12-11 (HTTP 200) | Verified | M1 |
+| SRC-031 | Delhi Jal Board | Delhi Jal Board Act, 1998 (scanned PDF) | `https://delhijalboard.delhi.gov.in/sites/default/files/Jalboard/generic_multiple_files/djb_act_1998.pdf` | Statute (50 pages, scanned images) | NCT of Delhi | One-off | Retrieved 2026-12-13; Chapter III, s.9(1)-(2) (PDF p.11) read by OCR plus visual check | Verified (primary; mandate only) | M3 |
+| SRC-032 | Delhi Jal Board | Engineering Department telephone directory page | `https://delhijalboard.delhi.gov.in/jalboard/engineering-department` | HTML table of SE/EE designations with assembly-constituency assignments | Delhi | Unknown | Retrieved 2026-12-13; read (EE (Civil) rows for AC-19 located). Footer "Last Updated: 11/12/2026" | Partial (AC-level only; function scope not stated) | M3 |
+| SRC-033 | Delhi Jal Board (hosting); content is a Chief Electoral Officer map | `19_SADAR+BAZAR+Model+(1).pdf` linked from SRC-010 | `https://delhijalboard.delhi.gov.in/jalboard/revenue-zones-according-assembly-constituencies` (linked file) | Map PDF, 1 page A0 | AC 19 | One-off (Last-Modified 8 Jan 2019) | Retrieved 2026-12-13; viewed at low resolution; not stored | Verified as an election-office constituency map; **not** DJB jurisdiction | M1 |
+| SRC-034 | Delhi Jal Board (hosting); content is Election Commission of India roll data | `19_C-II+Sadar+Bazar.pdf` linked from SRC-010 | As SRC-033 (linked file) | PDF, 26 pages, AC/locality list | AC 19 | One-off (PDF 2011) | Retrieved 2026-12-13; read; not stored | Verified as electoral-roll locality list; **not** DJB jurisdiction | M1 |
+| SRC-035 | Delhi Electricity Regulatory Commission | Licences issued to utilities | `https://www.derc.gov.in/license-issued-to-utilities` | HTML list of licensees with licence PDFs | Delhi | Unknown | Retrieved 2026-12-13; read | Verified (licensee list) | M3 |
+| SRC-036 | Delhi Electricity Regulatory Commission | Distribution licence, North Delhi Power Limited (predecessor of Tata Power Delhi Distribution Limited) | `https://www.derc.gov.in/sites/default/files/NDPL.pdf` | Licence, 69 pages, scanned | North Delhi licence area | Licence terms refer to 2004 | Retrieved 2026-12-13; Schedule I "Area of Supply" (PDF p.67) read by OCR plus visual check | Verified (primary; zone codes only, no locality names) | M3 |
+| SRC-037 | Delhi Electricity Regulatory Commission | Distribution licence, BSES Yamuna Power Limited | `https://www.derc.gov.in/sites/default/files/BYPL.pdf` | Licence, 71 pages, scanned | East/Central licence area | Licence terms refer to 2004 | Retrieved 2026-12-13; Schedule I (PDF p.69) read by visual check | Verified (primary; zone codes only, no locality names) | M3 |
+| SRC-038 | Delhi Electricity Regulatory Commission | Distribution licence, BSES Rajdhani Power Limited | `https://www.derc.gov.in/sites/default/files/BRPL_7.pdf` | Licence PDF | South/West licence area | Unknown | **Retrieval incomplete**: server returned a truncated, corrupt file on two attempts. **Not read** | Unresolved | M3 |
+| SRC-039 | Government of India (Delhi Municipal Corporation (Amendment) Act, 2022, Act No. 10 of 2022), via SEC | DMC (Amendment) Act, 2022 | `https://sec.delhi.gov.in/sites/default/files/2023-10/amendment_in_dmc_act_1957.pdf` | Act amending the DMC Act (4 pages, text) | MCD | One-off (18 Apr 2022) | Retrieved 2026-12-13; read | Verified (primary; does not reproduce the s.42 functions list) | M6 |
+| SRC-040 | Ministry of Home Affairs (notifications S.O. 2303(E) and 2304(E)), via SEC | Notification bringing the 2022 Amendment into force | `https://sec.delhi.gov.in/sites/default/files/2023-10/enforcement_of_dmc_amendment_act.pdf` | Gazette notification (2 pages, text) | MCD | One-off (18 May 2022) | Retrieved 2026-12-13; read. Appoints 22 May 2022 as the date of the single corporation | Verified (primary) | M6 |
+| SRC-041 | PWD, Government of NCT of Delhi | Maintenance inventory: roads with PWD | `https://pwddelhi.gov.in/maintenance-inventory/roads-with-pwd` | Interactive table (JavaScript) filtered by zone/circle/division; menu also lists drains, flyovers, maps | PWD roads | Unknown | Page retrieved 2026-12-13; page text read; **table not queried** (no internal API calls made) | Lead (asset-level source; Ward 70 not checked) | M3, M5 |
+| SRC-042 | PWD, Government of NCT of Delhi | PWD telephone directory / office locations page | `https://pwddelhi.gov.in/Home/OfficeLocation` | Interactive zone/circle/division directory | PWD | Unknown | Page retrieved 2026-12-13; no directory data in the static page | Lead | M3 |
+| SRC-043 | Delhi Police | Know Your Police Station page | `https://delhipolice.gov.in/kyps` | Interactive district-selection form | Delhi | Unknown | Page retrieved 2026-12-13; read; **form not driven** | Lead (Ward 70 station not established) | M3 |
+| SRC-044 | Municipal Corporation of Delhi | List of Notified Roads portal | `https://info.mcd.gov.in/road` | Interactive form (road type: MLU/Commercial/PSS) | MCD | Unknown | Page retrieved 2026-12-13; read; **not queried** | Lead (asset-level source; Ward 70 not checked) | M3, M5 |
+| SRC-045 | Delhi Development Authority | DDA website | `https://dda.gov.in` | Portal; pages on land management, adopt a park | Delhi | Continuous | Retrieved 2026-12-13; home page read; no Ward 70 asset data | Lead | M3 |
+| SRC-046 | Delhi Electricity Regulatory Commission | Transmission licence, Delhi Transco Limited | `https://www.derc.gov.in/sites/default/files/DTL_License.pdf` | Licence, 51 pages, text | Delhi (transmission) | Unknown | Retrieved 2026-12-13; identified as transmission only, not read for Ward 70 | Partial (not relevant to local distribution) | M3 |
+| SRC-047 | Delhi Urban Shelter Improvement Board | DUSIB website | `https://dusib.delhi.gov.in` | Portal | Delhi | n/a | Not reachable from the research environment (2026-12-13) | Unresolved | M3 |
 
 ## 2a. Verification scope notes (review)
 
@@ -78,6 +95,34 @@ Listing pages (SRC-001, SRC-028, SRC-030) state only a site-wide "Last Updated: 
 
 **Search for reusable boundary data (official sources only):** the SEC listings, the MCD zone map, `data.gov.in` and the Survey of India administrative-boundary portal (state/district/sub-district level only) were checked. No official source was found that publishes a machine-readable Ward 70 boundary with an explicit reuse licence. Third-party copies (community GitHub, Kaggle and ArcGIS-user datasets of Delhi wards) appeared in web search; they were **not** downloaded or adopted: their provenance, delimitation vintage (pre- or post-2022) and the right to redistribute the underlying official geometry are unverified. This absence is a research gap (GAP-001), not proof that no such data exists.
 
+## 2c. TSS-004B retrieval record (2026-12-13)
+
+Single-page plain HTTP GETs only; no crawling, proxies, paid services or access-control bypass. Files are held in a scratch area outside the repository; **none is committed**. Hashes let a reviewer confirm they are reading the same bytes.
+
+| Source | Bytes | Pages | Dates | SHA-256 |
+| --- | --- | --- | --- | --- |
+| SRC-031 DJB Act | 5,627,324 | 50 (scanned) | Last-Modified 3 Apr 2025 | `4761afb12ea28dff7dd3f14c6fe207057ed29645bcf83fdfde0d3e4d9632cbd6` |
+| SRC-032 DJB engineering page | 102,476 | HTML | Footer 11/12/2026 | `393044e3c17028360e952159a0ed811aad5c1b46dbbb958f101f2b247847a071` |
+| SRC-033 AC 19 map | 1,676,223 | 1 | Last-Modified 8 Jan 2019 | `c5314b5a8940e1b3dacb8ce919bc2d7e4dd5b07a8c0d44f37e21de5fcdd47ec9` |
+| SRC-034 AC 19 locality list | 79,413 | 26 | Last-Modified 8 Jan 2019 | `a5adaaa55927f2e5998a465b0bec4c52f2012da163e506c95836ecd7c8e0cc9e` |
+| SRC-035 DERC licences page | 40,309 | HTML | n/a | `2cc3755dd045af486de7d78e581b5b18630f7aafe6fa0aa0cb71b592b5e1da50` |
+| SRC-036 NDPL licence | 8,751,916 | 69 (scanned) | Last-Modified 21 Nov 2019 | `461d6b1587372177a0d86f18abde87f76c14da99c0109a7b1e058ccad0eccd3e` |
+| SRC-037 BYPL licence | 4,187,798 | 71 (scanned) | Last-Modified 21 Nov 2019 | `5b230d86e6bfb5ceb86e83c325245033503b65b19496b33e8c864b05b95c6cb7` |
+| SRC-046 DTL licence | 233,151 | 51 | n/a | `feff60dc8189945414b4ed5cfb258e947d79147a16ade65fc736dc7157b8abca` |
+| SRC-039 DMC (Amendment) Act 2022 | 310,142 | 4 | 18 Apr 2022 | `d725b319159c499867b6278001a99c53254485fabd5b162fd2e57fcd2216416f` |
+| SRC-040 MHA notification | 1,208,267 | 2 | 18 May 2022 | `e9df4802fa822dd18ab21cc06e6d95af73be4d66796ff7b178e6714eaa6786f6` |
+| SRC-009 MCD zones page (re-read) | 943,083 | HTML | n/a | `891478c07dc424fa1c8887d2e684143bbeac9798be3ccaafac450b771b697f2f` |
+| SRC-041 PWD roads-with-PWD page | 106,523 | HTML | n/a | `dc8d523f0e9ec49f089803c85dec6ecfee9cab5dd3e7bef01f0ed3831653a70b` |
+| SRC-043 Delhi Police KYPS page | n/a | HTML | n/a | `aab85503ccec696fe37b32eaace6b1518a1eb0cbe260aa6a2a754a4060036d75` |
+| SRC-044 MCD notified-roads page | 7,173 | HTML | n/a | `93361e644b53ede2ded06de5e765283091c0c80ea8824d67f7da5d1787e1cb48` |
+
+Notes:
+
+- SRC-038 (BRPL licence): two attempts returned truncated, corrupt files (about 2.5 MB, then 32 KB). Not read; no content is claimed. The first NDPL download was also truncated and was re-fetched in full before use.
+- SRC-031, SRC-036 and SRC-037 are scanned images without a text layer. They were read by OCR and by viewing the relevant page images. Quoted section content should be human-checked against the PDF.
+- The MCD zones page links a complaint facility whose URL carries an access key. The key is deliberately not recorded here.
+- Officer names, phone numbers and e-mail addresses appear in SRC-032. They are deliberately not recorded in this repository.
+
 ## 3. Datasets actually retrieved
 
 | Dataset | Source | What was extracted | Stored in repo? |
@@ -96,4 +141,4 @@ Commercial directories, election-results aggregators, population aggregators and
 
 ## 5. Not yet identified
 
-Budget documents, MCD tender and expenditure data, MCD complaint portal terms, Delhi Police station jurisdiction lists, DERC licence-area information, school and health facility registers, MCD ward committee records. Each is a research task, not an existing dataset in this project.
+Budget documents, MCD tender and expenditure data, MCD complaint portal terms, Delhi Police station jurisdiction for Ward 70 localities, DERC licence-area-to-locality mapping, the principal DMC Act text, school and health facility registers, MCD ward committee records. Each is a research task, not an existing dataset in this project.
