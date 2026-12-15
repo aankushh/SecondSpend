@@ -2,7 +2,7 @@
 
 > **Status:** Research register (TSS-002). A source being **identified** is different from a dataset being **retrieved**. Each row says which. No dataset has been ingested, no site was crawled, and no restricted site was scraped. Pages and PDFs were fetched individually and read.
 
-**Last checked:** SRC-001 to SRC-030 on 2026-12-11; SRC-031 to SRC-047 on 2026-12-13.
+**Last checked:** SRC-001 to SRC-030 on 2026-12-11; SRC-031 to SRC-047 on 2026-12-13; SRC-048 to SRC-050 and the re-queries of SRC-041 and SRC-044 on 2026-12-15.
 
 ## 1. Column notes
 
@@ -32,7 +32,7 @@
 | SRC-015 | Government of India | RTI Online (central) | `https://rtionline.gov.in` | RTI filing portal | Central public authorities | n/a | Reachable only | Lead | M6 |
 | SRC-016 | Government of India (DARPG) | Public grievance portal | `https://pgportal.gov.in` (reachable). `https://cpgrams.gov.in` did **not** respond | Grievance portal | Central and some state bodies | n/a | Reachable only / Not reachable | Lead | M2, M3 |
 | SRC-017 | Government of India | Central Public Procurement Portal | `https://eprocure.gov.in/eprocure/app` | Tender portal | Central bodies | Continuous | Reachable only | Lead | M5 |
-| SRC-018 | Government of India | India Code | `https://www.indiacode.nic.in` | Legislation repository | National and state | Continuous | Reachable only; **TSS-004B: principal DMC Act pages returned HTTP 403, access control not bypassed, text not retrieved** | Lead | M6 |
+| SRC-018 | Government of India | India Code | `https://www.indiacode.nic.in` | Legislation repository | National and state | Continuous | Reachable only; **TSS-004B: principal DMC Act pages returned HTTP 403, access control not bypassed. TSS-004C (2026-12-15): the same URLs now return HTTP 200 but only a JavaScript application shell with no statute text; no hidden or internal API was probed; text not retrieved** | Lead | M6 |
 | SRC-019 | Government of India | Open Government Data Platform | `https://data.gov.in` | Datasets | National | Continuous | Reachable only | Lead | M5 |
 | SRC-020 | Delhi Police | Website | `https://delhipolice.gov.in` | Portal | Delhi | Continuous | Reachable only | Lead | M3 |
 | SRC-021 | PWD, Government of NCT of Delhi | Website | `https://pwd.delhi.gov.in` | Portal | Delhi | Continuous | Reachable only | Lead | M3, M5 |
@@ -55,13 +55,16 @@
 | SRC-038 | Delhi Electricity Regulatory Commission | Distribution licence, BSES Rajdhani Power Limited | `https://www.derc.gov.in/sites/default/files/BRPL_7.pdf` | Licence PDF | South/West licence area | Unknown | **Retrieval incomplete**: server returned a truncated, corrupt file on two attempts. **Not read** | Unresolved | M3 |
 | SRC-039 | Government of India (Delhi Municipal Corporation (Amendment) Act, 2022, Act No. 10 of 2022), via SEC | DMC (Amendment) Act, 2022 | `https://sec.delhi.gov.in/sites/default/files/2023-10/amendment_in_dmc_act_1957.pdf` | Act amending the DMC Act (4 pages, text) | MCD | One-off (18 Apr 2022) | Retrieved 2026-12-13; read | Verified (primary; does not reproduce the s.42 functions list) | M6 |
 | SRC-040 | Ministry of Home Affairs (notifications S.O. 2303(E) and 2304(E)), via SEC | Notification bringing the 2022 Amendment into force | `https://sec.delhi.gov.in/sites/default/files/2023-10/enforcement_of_dmc_amendment_act.pdf` | Gazette notification (2 pages, text) | MCD | One-off (18 May 2022) | Retrieved 2026-12-13; read. Appoints 22 May 2022 as the date of the single corporation | Verified (primary) | M6 |
-| SRC-041 | PWD, Government of NCT of Delhi | Maintenance inventory: roads with PWD | `https://pwddelhi.gov.in/maintenance-inventory/roads-with-pwd` | Interactive table (JavaScript) filtered by zone/circle/division; menu also lists drains, flyovers, maps | PWD roads | Unknown | Page retrieved 2026-12-13; page text read; **table not queried** (no internal API calls made) | Lead (asset-level source; Ward 70 not checked) | M3, M5 |
+| SRC-041 | PWD, Government of NCT of Delhi | Maintenance inventory: roads with PWD | `https://pwddelhi.gov.in/maintenance-inventory/roads-with-pwd` | Interactive table (JavaScript) filtered by zone/circle/division; menu also lists drains, flyovers, maps | PWD roads | Unknown | Page retrieved 2026-12-13; **queried 2026-12-15 (TSS-004C)** through its data feed (SRC-050) | Verified as published inventory; matches to Ward 70 by name/landmark only | M3, M5 |
 | SRC-042 | PWD, Government of NCT of Delhi | PWD telephone directory / office locations page | `https://pwddelhi.gov.in/Home/OfficeLocation` | Interactive zone/circle/division directory | PWD | Unknown | Page retrieved 2026-12-13; no directory data in the static page | Lead | M3 |
 | SRC-043 | Delhi Police | Know Your Police Station page | `https://delhipolice.gov.in/kyps` | Interactive district-selection form | Delhi | Unknown | Page retrieved 2026-12-13; read; **form not driven** | Lead (Ward 70 station not established) | M3 |
-| SRC-044 | Municipal Corporation of Delhi | List of Notified Roads portal | `https://info.mcd.gov.in/road` | Interactive form (road type: MLU/Commercial/PSS) | MCD | Unknown | Page retrieved 2026-12-13; read; **not queried** | Lead (asset-level source; Ward 70 not checked) | M3, M5 |
+| SRC-044 | Municipal Corporation of Delhi | List of Notified Roads portal | `https://info.mcd.gov.in/road` | Interactive form (road type: MLU/Commercial/PSS); results table columns S.No, Road Status, Road name, Row, Stretch | MCD | Unknown | Page retrieved 2026-12-13; **queried 2026-12-15 (TSS-004C)** by submitting each of the three road types, as the page does; 2,244 rows | Verified as published list; what the list covers is not stated; Ward 70 matches by name only | M3, M5 |
 | SRC-045 | Delhi Development Authority | DDA website | `https://dda.gov.in` | Portal; pages on land management, adopt a park | Delhi | Continuous | Retrieved 2026-12-13; home page read; no Ward 70 asset data | Lead | M3 |
 | SRC-046 | Delhi Electricity Regulatory Commission | Transmission licence, Delhi Transco Limited | `https://www.derc.gov.in/sites/default/files/DTL_License.pdf` | Licence, 51 pages, text | Delhi (transmission) | Unknown | Retrieved 2026-12-13; identified as transmission only, not read for Ward 70 | Partial (not relevant to local distribution) | M3 |
 | SRC-047 | Delhi Urban Shelter Improvement Board | DUSIB website | `https://dusib.delhi.gov.in` | Portal | Delhi | n/a | Not reachable from the research environment (2026-12-13) | Unresolved | M3 |
+| SRC-048 | PWD, Government of NCT of Delhi | PWD drain dataset behind the "Drains at Map" page (GeoJSON file) | `https://pwddelhi.gov.in/assets/data/pwd-drain.geojson` | Line features with attributes: id, type, material, block, width, length, road (3,558 features; geometry present but **not extracted, not stored, not digitised**) | Blocks labelled Najafgarh (2,384), Alipur (976), Kanjhawala (198) | Unknown (file Last-Modified 11 Dec 2026) | Retrieved 2026-12-15; attribute fields read only | Verified (attributes); responsibility not stated | M3 |
+| SRC-049 | PWD, Government of NCT of Delhi | PWD Drain Map page | `https://pwddelhi.gov.in/pwd-drain-map` | Interactive map and table page; block filter lists only Alipur, Kanjhawala and Najafgarh blocks | PWD drains | Unknown | Retrieved 2026-12-15; read | Verified (page); coverage of Ward 70 not established | M3 |
+| SRC-050 | PWD, Government of NCT of Delhi | Roads-with-PWD data feed used by SRC-041 (`/api/maintenance/roads/search` and `/api/maintenance/roads/<id>`) | `https://pwddelhi.gov.in/maintenance-inventory/roads-with-pwd` (page that calls the feed) | JSON: 1,326 road records (asset code, name, start, end, via, length, lanes, right of way, status, zone/circle/division/subdivision); detail records add fields such as road_taken_by_pwd_year, constructed_by, handed_over_to | PWD roads | Unknown (records created 2026-02-23) | Retrieved 2026-12-15 through the same calls the public page makes (14 paged requests plus 14 detail requests; `robots.txt` allows all; no authentication) | Verified (inventory content); responsibility beyond "listed as PWD road" not stated | M3, M5 |
 
 ## 2a. Verification scope notes (review)
 
@@ -122,6 +125,26 @@ Notes:
 - SRC-031, SRC-036 and SRC-037 are scanned images without a text layer. They were read by OCR and by viewing the relevant page images. Quoted section content should be human-checked against the PDF.
 - The MCD zones page links a complaint facility whose URL carries an access key. The key is deliberately not recorded here.
 - Officer names, phone numbers and e-mail addresses appear in SRC-032. They are deliberately not recorded in this repository.
+
+## 2d. TSS-004C retrieval record (2026-12-15)
+
+Plain HTTP requests, one at a time, with the same calls the public pages make. No authentication, no CAPTCHA, no proxies, no paid tools. Files stay in a scratch area; **only the derived CSV `docs/research-data/ward-70/ward70_road_evidence.csv` is committed**. The drain GeoJSON geometry was neither stored nor extracted.
+
+| Query | Result | SHA-256 of response body |
+| --- | --- | --- |
+| SRC-044 form POST `road_type=MLU` | 775 rows; columns S.No, Road Status, Road name, Row, Stretch | `7dd7e91dc30b64828aa7922aa12478016305d8e4f51ef1ebae2b63c6887d6dfd` |
+| SRC-044 form POST `road_type=Commercial` | 924 rows | `0dfe8c41375f081bf4f2236d03b2047dae9829274e2d4dbcde34cc44f9a7270e` |
+| SRC-044 form POST `road_type=PSS` | 545 rows | `80509751f19718c065fc7ff6ba627dc72929756b029612156110f4dd30bfa702` |
+| SRC-050 roads feed, 14 pages of 100, no filter | 1,326 road records, all status "active" (merged JSON file) | `f6dfc614b9860ce8381ebbc0bb0a2daee504fe261a8476df84c1169a6fe01a37` |
+| SRC-050 detail feed for 14 candidate road ids | detail fields (merged JSON file) | `c2b0f6dceeee47bd542e0220387e94127348a899d1b90edad62aa2b0f0aa7ce9` |
+| SRC-048 `pwd-drain.geojson` | 3,558 features, 2,007,245 bytes | `129f87af79b0d47c75052b04be9d4c4157c33e6b398e3ec47977c94832fc1f68` |
+| SRC-049 PWD drain map page | 157,825 bytes | `1f7c97b83f702d0d52d4b767f52a67a385a2086313dd90b07e071405965771d3` |
+
+Notes:
+
+- The MCD portal does not define "MLU", "Commercial" or "PSS", does not define "Row" (no unit printed), and carries no ward, zone or date field.
+- The PWD inventory page says the listed roads are those maintained by PWD, with the division in charge. Per-record "created" dates are 2026-02-23. Fields `constructed_by` and `handed_over_to` are empty on every record examined; `road_taken_by_pwd_year` is printed as 0, 2012 or 2013.
+- India Code was re-tried once (TSS-004C): HTTP 200, JavaScript shell only. A search-engine request received a challenge response (HTTP 202) and was not pursued. No Act text was obtained.
 
 ## 3. Datasets actually retrieved
 
