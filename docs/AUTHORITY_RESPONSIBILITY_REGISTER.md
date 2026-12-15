@@ -71,14 +71,14 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 | --- | --- |
 | Issue category | Stormwater drains |
 | Candidate authorities | MCD; PWD; DJB (conditional); others |
-| Mandate | DJB Act 1998 s.9(1)(d): DJB may take over "functions relating to the management and regulation of sewerage and ground water or the drains of any area, hitherto being carried out by the Government, the DDA or any other agency" **only "if so directed by the Government or the Central Government"** (SRC-031, PDF p.11). Official assertion. This is a **conditional** power: it does not make DJB the stormwater authority by default, and no direction was found. MCD and PWD drain mandates: not read |
+| Mandate | DJB Act 1998 s.9(1) (SRC-031, PDF p.11; the section opens "the Board may perform the following functions"). Official assertion, two separate parts. **(i) s.9(1)(d), conditional takeover:** if so directed by the Government or the Central Government, the Board may take over and carry out functions relating to the management and regulation of sewerage and ground water or the drains of any area, hitherto carried out by the Government, the Delhi Development Authority or any other agency. **(ii) Proviso to s.9(1)(d), separate:** the Board shall, as far as may be, take over the management of all drains fed wholly or in part by drains under the Board's management. Neither part is read as making DJB responsible for any particular Ward 70 drain: no Ward 70 drain-network evidence, no government direction and no list of DJB-managed drains has been found, so whether any Ward 70 drain is fed by a DJB-managed drain is unknown. MCD and PWD drain mandates: not read |
 | Area jurisdiction | None evidenced |
 | Asset-level | PWD site menus list "Drains at Map" and "PWD Road/Drain Map" (SRC-041 menu); not opened. No drain is attributed |
 | Applicable locality/zone/division | Not established |
-| Evidence status | `partial` (DJB conditional mandate read; responsible body for Ward 70 drains unresolved) |
+| Evidence status | `partial` (DJB statutory text read: conditional takeover power and the "fed by Board drains" proviso; responsible body for Ward 70 drains unresolved) |
 | Effective date | DJB Act 1998; file Last-Modified 3 Apr 2025 (the date of the web file, not of the law) |
 | Grievance mechanism | Not verified |
-| Remaining uncertainty | Competing authorities MCD, PWD, DJB all remain. Any government direction under s.9(1)(d) not located (GAP-005) |
+| Remaining uncertainty | Competing authorities MCD, PWD, DJB all remain. Any government direction under s.9(1)(d) not located; the Board's drain network (needed to apply the proviso) not located (GAP-005) |
 | Provenance | Official assertion (conditional mandate); remainder unresolved |
 
 ### AR-003: Water supply
@@ -87,7 +87,7 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 | --- | --- |
 | Issue category | Water supply (treatment, distribution, mains) |
 | Candidate authority | Delhi Jal Board (parent: Government of NCT of Delhi) |
-| Mandate | DJB Act 1998 s.9(1)(a): to treat, supply and distribute water for household and other consumption, with a proviso excusing supply where impracticable or where premises contravene the law; s.9(1)(b)-(c) ground water and conservation; s.9(2) entrusting tasks (SRC-031, PDF p.11). Official assertion. Read from a scanned copy by OCR with visual check |
+| Mandate | DJB Act 1998 s.9(1)(a): to treat, supply and distribute water for household and other consumption, (through pipes or other means) to those parts of Delhi where there are houses. The proviso says the clause shall not be construed to require the Board (1) to do anything which is not, in the Board's opinion, practicable at a reasonable cost, or (2) to supply any premises constructed in contravention of any law, or (3) to supply premises in which adequate arrangement for internal water supply, including internal storage, as may be required by the Board, does not exist. s.9(1)(b)-(c) ground water and conservation; s.9(2) entrusting tasks (SRC-031, PDF p.11). Official assertion. Read from a scanned copy by OCR with visual check. This is mandate only: it does not say that any Ward 70 premises is or is not supplied, or by which office |
 | Area jurisdiction | (a) **Billing**: ZRO 14 Pratap Nagar lists "Shastri Nagar" among localities **for water-bill issues only** (SRC-011). (b) **Operational**: the DJB engineering telephone directory lists an Executive Engineer (Civil) division "13" under Superintending Engineer (Circle)-5 against "AC-22 Balimaran, AC-19 Sadar Bazar" (SRC-032). It names constituencies only; it does not say whether the division handles water, sewers or both, and AC 19 is larger than Ward 70. Research inference: a Ward 70 water complaint *might* fall under that division. Not established |
 | Asset-level | None. No main, pump or line is attributed |
 | Applicable locality/zone/division | AC 19 Sadar Bazar (SE Circle-5, EE (Civil) 13), function scope unstated; billing ZRO 14 (billing only) |
@@ -103,7 +103,7 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 | --- | --- |
 | Issue category | Sewer lines, sewage collection and treatment |
 | Candidate authorities | DJB; MCD (for any sewers it retains); others |
-| Mandate | DJB Act s.9(1)(e): to collect, treat and dispose of sewage from any part of Delhi and carry out works including planning, design, construction, operation and maintenance; bulk-only for NDMC and Cantonment areas (SRC-031, PDF p.11). Official assertion. MCD's own sewerage role: principal Act not retrieved |
+| Mandate | DJB Act s.9(1)(e): to collect, treat and dispose of sewage from any part of Delhi and carry out works connected with sewerage, sewage treatment and sewage disposal, including the planning, design, construction, operation and maintenance of works relating thereto. Proviso: unless otherwise directed by the Central Government, the Board collects sewage only in bulk from areas within the jurisdiction of the New Delhi Municipal Council (NDMC), the Delhi Cantonment Board and the Military Engineering Services (SRC-031, PDF p.11). Official assertion. This is mandate only, and nothing in it attributes any Ward 70 sewer to DJB. MCD's own sewerage role: principal Act not retrieved |
 | Area jurisdiction | Same AC-level directory listing as AR-003 (EE (Civil) 13, SE Circle-5), function scope unstated; billing ZRO 14 is not operational |
 | Asset-level | None |
 | Applicable locality/zone/division | AC 19 (see AR-003) |
@@ -247,9 +247,9 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 | Record | Category | Mandate evidence | Area evidence | Asset evidence | Status | Routing |
 | --- | --- | --- | --- | --- | --- | --- |
 | AR-001 | Roads | Not read (MCD principal Act unretrieved) | Zone by name only | Lead sources, not queried | `unresolved` | no |
-| AR-002 | Stormwater | DJB conditional s.9(1)(d) | None | None | `partial` | no |
-| AR-003 | Water | DJB s.9(1)(a) | AC-level division (scope unstated); billing ZRO only | None | `partial` | no |
-| AR-004 | Sewerage | DJB s.9(1)(e) | As AR-003 | None | `partial` | no |
+| AR-002 | Stormwater | DJB s.9(1)(d) conditional takeover and separate "fed by Board drains" proviso (no Ward 70 drain evidence) | None | None | `partial` | no |
+| AR-003 | Water | DJB s.9(1)(a) with its three-part proviso (cost, unlawful premises, internal supply/storage) | AC-level division (scope unstated); billing ZRO only | None | `partial` | no |
+| AR-004 | Sewerage | DJB s.9(1)(e); bulk-only proviso for NDMC, Cantonment Board and MES areas | As AR-003 | None | `partial` | no |
 | AR-005 | Garbage | Not read | Zone by name only | None | `unresolved` | no |
 | AR-006 | Streetlights | Not read | None | None | `unresolved` | no |
 | AR-007 | Electricity | Licensee list; schedules by zone code | Not mappable | None | `unresolved` | no |
