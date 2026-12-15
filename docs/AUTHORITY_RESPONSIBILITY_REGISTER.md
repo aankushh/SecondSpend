@@ -62,7 +62,7 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 | Evidence status | `partial` (both lists read; responsibility for any Ward 70 road unresolved) |
 | Effective date | Not stated |
 | Grievance mechanism | MCD zones page links a complaint facility on a third-party host (SRC-009; link and key not recorded). Mechanism existence only; not an assignment |
-| Remaining uncertainty | Whether each Ward 70 road is MCD, PWD or other. Needs a human to query SRC-041 and SRC-044 for Ward 70 road names (GAP-004) |
+| Remaining uncertainty | The MCD and PWD lists have been queried (section 6). Outstanding work is human review of the name matches, the MCD/PWD conflicts, location precision (no geometry; names and landmarks only) and any evidence that separates ownership, construction and maintenance for each road (GAP-004, GAP-020, GAP-024) |
 | Provenance | Unresolved |
 
 ### AR-002: Stormwater drainage
@@ -278,7 +278,7 @@ Common fields for every record: **Routing eligibility: `no`**. **Human-verified:
 
 ## 6. TSS-004C road and drain evidence (2026-12-15)
 
-Records are in `docs/research-data/ward-70/ward70_road_evidence.csv` (291 rows: 271 MCD stretches, 14 PWD roads, 6 PWD drain groups). All rows are `pending_human_review`; every location match is a **name-based research interpretation, not a geometric boundary determination**, and no EB number is assigned from a house number.
+Records are in `docs/research-data/ward-70/ward70_road_evidence.csv` (291 rows: 271 MCD stretches, 14 PWD roads, 6 PWD drain groups). All 291 rows are machine-extracted from the portals and `pending_human_review`. Schema: `ward70_locality_row_sno` holds **Annexure-2 locality row serial numbers (1-19)** from `ward70_locality_rows.csv`; `eb_reference` is **blank for every record** because no source establishes an actual enumeration-block identifier for any road or drain, and an EB is never derived from a row serial, block letter, house number or locality name (a row serial is not an EB number: for example West Moti Bagh is row 19 but its printed EB list is 27-30). PWD road records cite SRC-041 (page) and SRC-050 (records feed); MCD records cite SRC-044; drain records cite SRC-048 and SRC-049. `.github/scripts/check-ward70-road-evidence.py` and its tests enforce this. Every location match is a **name-based research interpretation, not a geometric boundary determination**, and no EB number is assigned from a house number.
 
 ### 6.1 MCD notified-roads portal (SRC-044)
 

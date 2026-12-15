@@ -37,7 +37,7 @@ All phases are bound by the owner's zero-paid-dependency rule (`DECISION_LOG.md`
 
 ## Update after TSS-004C
 
-- TSS-004B (PR #6) is merged. TSS-004C is research only: road and drain listings from MCD and PWD were read for Ward 70 localities by name. No responsibility is established; routing (phase 3) stays blocked (Q-015). Next preconditions: human review of the name matches and list conflicts, retrieval of the principal DMC Act, and written statements on handover (GAP-018, GAP-023 to GAP-025).
+- TSS-004B (PR #6) is merged. TSS-004C (PR #7) is under review and research only: road and drain listings from MCD and PWD were read for Ward 70 localities by name. No responsibility is established; routing (phase 3) stays blocked (Q-015). Next preconditions: human review of the name matches and list conflicts, retrieval of the principal DMC Act, and written statements on handover (GAP-018, GAP-023 to GAP-025).
 
 ## Update after TSS-004B
 

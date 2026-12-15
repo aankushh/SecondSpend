@@ -2,7 +2,7 @@
 
 > **Status:** Register of information not established by public sources checked so far (TSS-002). **No RTI has been drafted for filing or submitted.** "Proposed RTI question" entries are drafts for human and legal review only. The RTI Act, 2005 has not been read or verified by this project (`LEGAL_FRAMEWORK.md` L-1); procedural details (fees, authorities, exemptions) are therefore deliberately absent. Questions are about records and processes, not about individuals.
 
-**Checked on:** 2026-12-11 (TSS-002, TSS-004A) and 2026-12-13 (TSS-004B). **No gap was closed in TSS-004B or TSS-004C**: no responsibility was established at area or asset level for Ward 70. "Sources checked" use IDs from `GOVERNMENT_SOURCE_REGISTER.md`.
+**Checked on:** 2026-12-15 (latest; TSS-004C). Earlier checks: 2026-12-11 (TSS-002, TSS-004A) and 2026-12-13 (TSS-004B). **No gap was closed in TSS-004B or TSS-004C**: no responsibility was established at area or asset level for Ward 70. "Sources checked" use IDs from `GOVERNMENT_SOURCE_REGISTER.md`.
 
 Legal review status for every row: **Not started** (counsel review pending; Q-020).
 

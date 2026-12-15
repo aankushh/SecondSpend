@@ -128,7 +128,7 @@ Notes:
 
 ## 2d. TSS-004C retrieval record (2026-12-15)
 
-Plain HTTP requests, one at a time, with the same calls the public pages make. No authentication, no CAPTCHA, no proxies, no paid tools. Files stay in a scratch area; **only the derived CSV `docs/research-data/ward-70/ward70_road_evidence.csv` is committed**. The drain GeoJSON geometry was neither stored nor extracted.
+Plain HTTP requests, one at a time, with the same calls the public pages make. No authentication, no CAPTCHA, no proxies, no paid tools. Files stay in a scratch area; **only the derived CSV `docs/research-data/ward-70/ward70_road_evidence.csv` is committed** (PWD road rows cite SRC-041 and SRC-050; MCD rows SRC-044; drain rows SRC-048 and SRC-049; `eb_reference` is blank and `ward70_locality_row_sno` holds locality row serials only). The drain GeoJSON geometry was neither stored nor extracted.
 
 | Query | Result | SHA-256 of response body |
 | --- | --- | --- |
